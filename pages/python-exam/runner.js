@@ -566,7 +566,7 @@ const PySimulator = (() => {
           const pKw = consumeKw();
           if (!parent || parent.__tkType === "Tk") app.packUsedInRoot = true;
           if (app.packUsedInRoot && app.gridUsedInRoot && (!parent || parent.__tkType === "Tk")) {
-            warnings.push("⚠️ 警告：主窗体 root 中混合使用了 pack() 和 grid()，真实 Python 运行会报错！");
+            warnings.push("警告：主窗体 root 中混合使用了 pack() 和 grid()，真实 Python 运行会报错。");
           }
           w.layout = "pack";
           w.layoutOpts = pKw;
@@ -576,7 +576,7 @@ const PySimulator = (() => {
           const gKw = consumeKw();
           if (!parent || parent.__tkType === "Tk") app.gridUsedInRoot = true;
           if (app.packUsedInRoot && app.gridUsedInRoot && (!parent || parent.__tkType === "Tk")) {
-            warnings.push("⚠️ 警告：主窗体 root 中混合使用了 pack() 和 grid()，真实 Python 运行会报错！");
+            warnings.push("警告：主窗体 root 中混合使用了 pack() 和 grid()，真实 Python 运行会报错。");
           }
           w.layout = "grid";
           w.layoutOpts = gKw;
@@ -611,7 +611,7 @@ const PySimulator = (() => {
       };
 
       if (type === "Button" && "command" in kw && kw.command === null) {
-        warnings.push("⚠️ 检测到 Button 的 command=函数() 似乎加了括号（导致函数提前执行且返回了 None）！请去掉括号写成 command=函数名。");
+        warnings.push("检测到 Button 的 command=函数() 似乎加了括号，会导致函数提前执行且返回 None。请去掉括号写成 command=函数名。");
       }
 
       app.widgets.push(w);

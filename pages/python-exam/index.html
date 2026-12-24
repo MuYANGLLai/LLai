@@ -3,295 +3,419 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Python 期末极速刷题与模拟卷精讲（第1–8章）</title>
+  <title>Python 期末复习舱 · 第 1–8 章</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="header-top">
-        <div class="brand">
-          <h1>
-            🐍 Python 期末极速刷题舱
-            <span class="badge-scope">考纲：第 1–8 章 · 01月05日上机考</span>
-          </h1>
-          <p>整合《模拟卷2 / 3 / 4》+《课程复习PPT》+ 往期作业（含浏览器模拟运行器）</p>
+  <div class="app-shell">
+    <!-- ==================== 左侧导航栏 ==================== -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24">
+            <polyline points="8 6 2 12 8 18"></polyline>
+            <polyline points="16 6 22 12 16 18"></polyline>
+            <line x1="14" y1="4" x2="10" y2="20"></line>
+          </svg>
         </div>
-        <div class="header-stats">
-          <div class="stat-pill">已刷单选 <strong id="stat-done">0</strong>/<span id="stat-total">0</span></div>
-          <div class="stat-pill">正确率 <strong id="stat-acc">0%</strong></div>
-          <div class="stat-pill">错题本 <strong id="stat-wrong">0</strong></div>
-        </div>
-      </div>
-
-      <nav class="nav-tabs" role="tablist">
-        <button class="nav-tab active" data-tab="analysis">📊 模拟卷与诊断</button>
-        <button class="nav-tab" data-tab="bootcamp">🎯 三大弱项通关</button>
-        <button class="nav-tab" data-tab="mcq">⚡ 极速刷单选</button>
-        <button class="nav-tab" data-tab="blanks">🧩 程序填空特训</button>
-        <button class="nav-tab" data-tab="coding">💻 编程大题实战</button>
-        <button class="nav-tab" data-tab="cheatsheet">🗂️ 1–8章速记卡</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="main-container">
-    <!-- ==================== TAB 1: 模拟卷分析 ==================== -->
-    <section id="tab-analysis" class="tab-panel active">
-      <div class="alert alert-info">
-        <strong>📅 期末考场实战情报（来自老师最新《课程复习PPT》）：</strong>
-        时间 <strong>01月05日 12:30–14:00</strong> ｜ 地点 <strong>图文 5 号机房</strong> ｜ 平台 <strong>东华大学通用考试平台</strong>。<br>
-        • <strong>登录规则</strong>：拔掉所有 U 盘 → 准考证号 <code class="inline-code">3100621YYYYYYYYY</code>（学号有字母 <code class="inline-code">j</code> 去掉并在前补 <code class="inline-code">0</code>），再<strong>反序</strong>输一遍 → 开考密码 <code class="inline-code">20152015</code>（以现场为准）。<br>
-        • <strong>保命提醒</strong>：编程题务必保存至 <code class="inline-code">C:\KS</code> 指定文件名，中途随时按<strong>「保存答卷」</strong>防死机！交卷前先关闭 IDLE。
-      </div>
-
-      <div class="alert alert-warning">
-        <strong>🚨 模拟卷 2 & 3 考纲对齐提示：</strong>
-        两套模拟卷单选都含少量第 9–11 章题（如模拟卷 2 第 8–10 题，模拟卷 3 第 7、9、10 题），而老师复习 PPT 明确期末只考<strong>输入输出、数据类型、控制结构、函数、文件、GUI（第 1–8 章核心）</strong>，且特别强调了<strong>「跳过文件表头 `readline()`」「双组 `Radiobutton` 电影选票」「`sorted` 找最值」</strong>！
-      </div>
-
-      <div class="grid-4" style="margin-bottom: 18px;">
-        <div class="metric-box">
-          <div class="label">单选题（第 1–10 题）</div>
-          <div class="value">20 分</div>
-          <div class="sub">10 题 × 2 分 · 约每章 1 题概念</div>
-        </div>
-        <div class="metric-box">
-          <div class="label">程序填空（第 11–13 题）</div>
-          <div class="value">45 分</div>
-          <div class="sub">3 题 × 5 空 · 拿分基本盘！</div>
-        </div>
-        <div class="metric-box">
-          <div class="label">Tkinter GUI 编程（第 14 题）</div>
-          <div class="value">20 分</div>
-          <div class="sub">第 8 章压轴 · 套模板稳拿</div>
-        </div>
-        <div class="metric-box">
-          <div class="label">文件分析编程（第 15 题）</div>
-          <div class="value">15 分</div>
-          <div class="sub">第 6 章必考 · 读文件+筛选+均值</div>
+        <div class="brand-text">
+          <div class="brand-name">Python 期末复习舱</div>
+          <div class="brand-sub">第 1–8 章 · 闭卷上机</div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>🔥 《模拟卷4》（最新！）逐题考点透视表</span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-primary btn-sm" onclick="switchTab('blanks'); selectBlank(13);">练模拟卷4填空(11–13) →</button>
-            <button class="btn btn-success btn-sm" onclick="switchTab('coding'); selectCoding(7);">写模拟卷4大题(14–15) →</button>
+      <div>
+        <div class="nav-section-label">学习模块</div>
+        <nav class="nav-tabs" role="tablist" aria-label="复习模块导航">
+          <button type="button" class="nav-tab active" role="tab" id="tab-btn-analysis" aria-selected="true" data-tab="analysis">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+            <span>考情与模拟卷</span>
+          </button>
+          <button type="button" class="nav-tab" role="tab" id="tab-btn-bootcamp" aria-selected="false" data-tab="bootcamp">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>零基础通关</span>
+            <span class="nav-count">4</span>
+          </button>
+          <button type="button" class="nav-tab" role="tab" id="tab-btn-mcq" aria-selected="false" data-tab="mcq">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m9 12 2 2 4-4"></path></svg>
+            <span>极速刷单选</span>
+            <span class="nav-count" id="nav-mcq-count">52</span>
+          </button>
+          <button type="button" class="nav-tab" role="tab" id="tab-btn-blanks" aria-selected="false" data-tab="blanks">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+            <span>程序填空特训</span>
+            <span class="nav-count" id="nav-blanks-count">16</span>
+          </button>
+          <button type="button" class="nav-tab" role="tab" id="tab-btn-coding" aria-selected="false" data-tab="coding">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+            <span>编程大题实战</span>
+            <span class="nav-count" id="nav-coding-count">9</span>
+          </button>
+          <button type="button" class="nav-tab" role="tab" id="tab-btn-cheatsheet" aria-selected="false" data-tab="cheatsheet">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+            <span>速记与语法表</span>
+            <span class="nav-count">40</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-stats" aria-label="刷题进度">
+        <div class="sidebar-stat-row">
+          <span>已刷单选</span>
+          <strong><span id="stat-done">0</span> / <span id="stat-total">0</span></strong>
+        </div>
+        <div class="sidebar-stat-row">
+          <span>单选正确率</span>
+          <strong id="stat-acc">0%</strong>
+        </div>
+        <div class="sidebar-stat-row">
+          <span>错题本</span>
+          <strong id="stat-wrong">0</strong>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-title">考场信息</div>
+        <div>01 月 05 日 12:30–14:00</div>
+        <div>图文 5 号机房 · 东华通用考试平台</div>
+        <div style="margin-top:6px;">保存路径：<code class="inline-code">C:\KS</code></div>
+      </div>
+    </aside>
+
+    <!-- ==================== 右侧主工作区 ==================== -->
+    <main class="main-workspace">
+      <div class="main-container">
+        <!-- ==================== TAB 1: 考情与模拟卷 ==================== -->
+        <section id="tab-analysis" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-analysis">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">考情与模拟卷总览</h1>
+              <p class="page-desc">整合《模拟卷 2 / 3 / 4》、课程复习 PPT 与往期作业的考点分布与避坑要点</p>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn" onclick="switchTab('bootcamp')">零基础通关</button>
+              <button type="button" class="btn btn-primary" onclick="switchTab('coding'); selectCoding(7);">练最新大题</button>
+            </div>
           </div>
-        </div>
-        <div style="overflow-x:auto;">
-          <table class="styled-table">
-            <thead>
-              <tr><th>题号</th><th>题型</th><th>核心考点（必看新题型！）</th><th>考纲状态</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>1–10</td><td>单选</td><td><strong>与《模拟卷3》完全相同</strong>（高频复现：<code class="inline-code">5e-2</code>、<code class="inline-code">'r+'</code>、<code class="inline-code">find()</code>、条件逻辑、列表动态长度、函数可无返回值）</td><td><span class="tag tag-green">高复现必拿分</span></td></tr>
-              <tr><td>11</td><td>填空</td><td>随机整数列表求<strong>奇数之和</strong>（<code class="inline-code">n % 2 == 1</code>）与降序排序最大值（<code class="inline-code">sorted_nums[0]</code>）</td><td><span class="tag tag-blue">重点填空</span></td></tr>
-              <tr><td>12</td><td>填空</td><td>简易英汉字典查询与添加（<code class="inline-code">while True</code> + <code class="inline-code">break</code> + <code class="inline-code">d[word]</code> + <code class="inline-code">len(d)</code>）</td><td><span class="tag tag-blue">重点填空</span></td></tr>
-              <tr><td>13</td><td>填空</td><td><strong>双函数嵌套</strong>：阶乘函数 <code class="inline-code">f1(n)</code> + 列表阶乘和 <code class="inline-code">f2(lst)</code> + <code class="inline-code">split()</code></td><td><span class="tag tag-blue">函数必练</span></td></tr>
-              <tr><td>14</td><td>GUI 编程 (20分)</td><td><strong>游乐园门票计费</strong>：<strong>⚠️ 单选 Radiobutton + 复选 Checkbutton 混合！</strong>（票型共用 <code class="inline-code">var_type</code> + 快速通道独立 <code class="inline-code">var_vip</code>）</td><td><span class="tag tag-purple">可在线运行批改</span></td></tr>
-              <tr><td>15</td><td>文件编程 (15分)</td><td><strong>fruit.txt 水果销售额</strong>（逗号分隔 + 跳表头 <code class="inline-code">readline()</code>；⚠️ 原题写 <code class="inline-code">furit</code>，且参考输出含 <strong>4000.00</strong>，应用 <code class="inline-code">&gt;= 4000</code>）</td><td><span class="tag tag-purple">可在线运行批改</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>🆕 《模拟卷3》+《复习PPT》最新考点透视表</span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-primary btn-sm" onclick="switchTab('mcq'); setMcqFilter('mock3');">刷模拟卷3单选 →</button>
-            <button class="btn btn-success btn-sm" onclick="switchTab('coding'); selectCoding(4);">写模拟卷3大题 →</button>
+          <div class="metrics-strip">
+            <div class="metric-box">
+              <div class="label">单选题（1–10 题）</div>
+              <div class="value">20 分</div>
+              <div class="sub">每题 2 分 · 概念判断</div>
+            </div>
+            <div class="metric-box">
+              <div class="label">程序填空（11–13 题）</div>
+              <div class="value">45 分</div>
+              <div class="sub">每题 5 空 · 每空 3 分</div>
+            </div>
+            <div class="metric-box accent-metric">
+              <div class="label">Tkinter GUI 编程</div>
+              <div class="value">20 分</div>
+              <div class="sub">第 8 章压轴 · 套骨架拿分</div>
+            </div>
+            <div class="metric-box">
+              <div class="label">文件分析编程</div>
+              <div class="value">15 分</div>
+              <div class="sub">第 6 章必考 · 读/算/写</div>
+            </div>
           </div>
-        </div>
-        <div style="overflow-x:auto;">
-          <table class="styled-table">
-            <thead>
-              <tr><th>题号</th><th>题型</th><th>核心考点（必看新增！）</th><th>考纲状态</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>1–6, 8</td><td>单选</td><td>计算思维流程、科学计数法 <code class="inline-code">5e-2</code>（<code class="inline-code">2e3.5</code>非法）、条件逻辑、列表动态长度、读写模式 <code class="inline-code">'r+'</code>、函数可无返回值、查找子串 <code class="inline-code">find()</code></td><td><span class="tag tag-green">考纲核心</span></td></tr>
-              <tr><td>7, 9, 10</td><td>单选</td><td>Matplotlib 可视化、ML 训练步骤、大模型 Prompt</td><td><span class="tag tag-amber">超纲 · 了解即可</span></td></tr>
-              <tr><td>11</td><td>填空</td><td><code class="inline-code">random.randint</code> + <code class="inline-code">sum(data)/len(data)</code> + <code class="inline-code">math.sqrt(var)</code> 求均值与标准差</td><td><span class="tag tag-blue">重点填空</span></td></tr>
-              <tr><td>12</td><td>填空</td><td>英文句子删标点 <code class="inline-code">replace</code> + <code class="inline-code">lower().split()</code> + <code class="inline-code">word_count.get(w, 0) + 1</code></td><td><span class="tag tag-blue">重点填空</span></td></tr>
-              <tr><td>13</td><td>GUI 编程 (20分)</td><td><strong>图书借阅收费</strong>（4 档会员单选 <code class="inline-code">Radiobutton</code> + 本数 <code class="inline-code">Entry</code> + 计算按钮）</td><td><span class="tag tag-purple">可在线运行批改</span></td></tr>
-              <tr><td>14</td><td>文件编程 (15分)</td><td><strong>scores.txt → scored.txt</strong>（⚠️ 第一行是表头，必须先 <code class="inline-code">f1.readline()</code> 跳过再算 40%+60%！）</td><td><span class="tag tag-purple">可在线运行批改</span></td></tr>
-              <tr><td>PPT 70页</td><td>GUI 押题 (20分)</td><td><strong>电影选票</strong>（双组互斥 <code class="inline-code">Radiobutton</code>：影片 <code class="inline-code">var1</code> + 会员折扣 <code class="inline-code">var2</code>）</td><td><span class="tag tag-purple">极高概率考法</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>📋 《模拟卷2》逐题考点透视表</span>
-          <button class="btn btn-primary btn-sm" onclick="switchTab('mcq'); setMcqFilter('mock2');">直接去刷模拟卷2原题 →</button>
-        </div>
-        <div style="overflow-x: auto;">
-          <table class="styled-table">
-            <thead>
-              <tr>
-                <th>题号</th>
-                <th>题型</th>
-                <th>对应章节</th>
-                <th>核心考点</th>
-                <th>考纲状态</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>1</td><td>单选 (2分)</td><td>第1章</td><td>计算思维的「抽象」定义（符号表示与模型构建）</td><td><span class="tag tag-green">考纲内</span></td></tr>
-              <tr><td>2</td><td>单选 (2分)</td><td>第2章</td><td>合法变量名规则（数字开头/空格/保留字 class）</td><td><span class="tag tag-green">考纲内</span></td></tr>
-              <tr><td>3</td><td>单选 (2分)</td><td>第3章</td><td>Python 内置数值类型（int / float / complex / bool）</td><td><span class="tag tag-green">考纲内</span></td></tr>
-              <tr><td>4</td><td>单选 (2分)</td><td>第4章</td><td>循环结构分类（确定次数 for / 非确定次数 while）</td><td><span class="tag tag-green">考纲内</span></td></tr>
-              <tr><td>5</td><td>单选 (2分)</td><td>第5章</td><td>字典基本特征（键值对、无序、可变、支持删除）</td><td><span class="tag tag-green">考纲内</span></td></tr>
-              <tr><td>6</td><td>单选 (2分)</td><td>第6章</td><td>文件读取方法与打开模式（'a' 追加 / 'w' 覆盖）</td><td><span class="tag tag-green">考纲内</span></td></tr>
-              <tr><td>7</td><td>单选 (2分)</td><td>第7章</td><td>函数多值 return 自动返回元组</td><td><span class="tag tag-green">考纲内</span></td></tr>
-              <tr><td>8–10</td><td>单选 (6分)</td><td>第9–11章</td><td>Jupyter Notebook、文本分词、大语言模型</td><td><span class="tag tag-amber">超纲 · 了解即可</span></td></tr>
-              <tr><td>11</td><td>填空 (15分)</td><td>第3/4/5章</td><td><code class="inline-code">random</code> + <code class="inline-code">chr/ord</code> + 列表 <code class="inline-code">append</code> + <code class="inline-code">range(8)</code> + <code class="inline-code">randint(0,25)</code></td><td><span class="tag tag-blue">核心必会</span></td></tr>
-              <tr><td>12</td><td>填空 (15分)</td><td>第4/5章</td><td><code class="inline-code">while True</code> + <code class="inline-code">break</code> + <code class="inline-code">split()</code> + 字典录入与遍历</td><td><span class="tag tag-blue">核心必会</span></td></tr>
-              <tr><td>13</td><td>填空 (15分)</td><td>第5/7章</td><td><code class="inline-code">def</code> 函数参数/返回值 + <code class="inline-code">round(x,1)</code> + 字典查表</td><td><span class="tag tag-blue">核心必会</span></td></tr>
-              <tr><td>14</td><td>编程 (20分)</td><td>第8章</td><td>Tkinter GUI：单选按钮 <code class="inline-code">Radiobutton</code> + 输入框 <code class="inline-code">Entry</code> + 按钮计算</td><td><span class="tag tag-purple">压轴大题</span></td></tr>
-              <tr><td>15</td><td>编程 (15分)</td><td>第6章</td><td>读取 <code class="inline-code">record.txt</code>：筛选 &lt;60 且 L 开头 + 求平均成绩</td><td><span class="tag tag-purple">压轴大题</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="alert alert-info">
-        <strong>🌱 零基础专属提分通道：</strong>
-        如果你之前对<strong>函数、文件编程、Tkinter GUI</strong>完全没学明白，直接点顶部 <button class="btn btn-primary btn-sm" onclick="switchTab('bootcamp')">🎯 三大弱项通关</button> 看「大白话比喻 + 逐行动画演示」，然后再去 <button class="btn btn-success btn-sm" onclick="switchTab('coding')">💻 编程大题实战</button> 的网页代码框里亲手写、点<strong>「▶ 模拟运行」</strong>和<strong>「✅ 提交批改」</strong>！
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">🔥 考前 1 小时冲刺优先级</div>
-          <ol style="padding-left: 20px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 10px;">
-            <li><strong>第 1 优先级（35分大题模板）：</strong>背熟「Tkinter 四步模板（单选/复选 + Entry + Button + Label）」和「文件逐行读取 + strip().split() 统计模板」。这两题套路极固定，性价比最高！</li>
-            <li><strong>第 2 优先级（45分程序填空）：</strong>把本网页「程序填空特训」的 6 道题亲手敲一遍，掌握 <code class="inline-code">while True/break</code>、字典查重/计数、函数定义与 <code class="inline-code">return</code>、<code class="inline-code">random.randint</code> 边界。</li>
-            <li><strong>第 3 优先级（20分单选零失分）：</strong>用「极速刷单选」快速过完第 1–8 章全部 35 题，清空错题本即可。</li>
-          </ol>
-        </div>
-
-        <div class="card">
-          <div class="card-title">⚠️ 上机考场 6 大易错避坑清单</div>
-          <div class="pitfall-item"><strong>1. 审题拼写坑：</strong>模拟卷第 13 题下方 print 写的是 <code class="inline-code">coverted_money</code>（少了个 n），填空题必须严格按题目已有代码拼写！</div>
-          <div class="pitfall-item"><strong>2. Button 绑定坑：</strong><code class="inline-code">command=calc</code> 绝对不能加括号写成 <code class="inline-code">calc()</code>，否则一运行就直接触发！</div>
-          <div class="pitfall-item"><strong>3. randint 边界坑：</strong><code class="inline-code">random.randint(0, 25)</code> 两端都是闭区间，26 个字母最大下标是 25 不是 26！</div>
-          <div class="pitfall-item"><strong>4. 空集合 vs 空字典：</strong><code class="inline-code">{}</code> 是空字典，空集合必须写 <code class="inline-code">set()</code>。</div>
-          <div class="pitfall-item"><strong>5. 文件路径与编码：</strong>Windows 路径加 <code class="inline-code">r"C:\素材\record.txt"</code> 防止反斜杠转义；读报错时依次试无 encoding / <code class="inline-code">utf-8</code> / <code class="inline-code">gb2312</code>。</div>
-          <div class="pitfall-item"><strong>6. 保存位置要求：</strong>上机编程题务必保存到指定目录（如 <code class="inline-code">C:\KS\exam2_1.py</code>），否则可能 0 分！</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB: 三大弱项通关 ==================== -->
-    <section id="tab-bootcamp" class="tab-panel">
-      <div class="sub-tabs" id="bootcamp-tabs">
-        <button class="chip active" data-bctab="gui">🖥️ GUI 编程套路（最重点）</button>
-        <button class="chip" data-bctab="file">📂 文件编程流水线</button>
-        <button class="chip" data-bctab="func">🔧 函数编程黑盒</button>
-        <button class="chip" data-bctab="methods">🧠 方法/函数默写训练 (26题)</button>
-      </div>
-      <div id="bootcamp-container"></div>
-    </section>
-
-    <!-- ==================== TAB 2: 极速刷单选 ==================== -->
-    <section id="tab-mcq" class="tab-panel">
-      <div class="card">
-        <div class="filter-bar" id="mcq-filters">
-          <button class="chip active" data-filter="scope">🎯 1–8章考纲全部 (<span id="scope-chip-count">55</span>题)</button>
-          <button class="chip" data-filter="mock2">📄 模拟卷2 (10题)</button>
-          <button class="chip" data-filter="mock3">🆕 模拟卷3 (10题)</button>
-          <button class="chip" data-filter="wrong">❌ 仅刷错题本 (<span id="wrong-chip-count">0</span>)</button>
-          <button class="chip" data-filter="ch1">Ch1</button>
-          <button class="chip" data-filter="ch2">Ch2</button>
-          <button class="chip" data-filter="ch3">Ch3</button>
-          <button class="chip" data-filter="ch4">Ch4</button>
-          <button class="chip" data-filter="ch5">Ch5</button>
-          <button class="chip" data-filter="ch6">Ch6</button>
-          <button class="chip" data-filter="ch7">Ch7</button>
-          <button class="chip" data-filter="ch8">Ch8</button>
-        </div>
-
-        <div id="mcq-container"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: 程序填空特训 ==================== -->
-    <section id="tab-blanks" class="tab-panel">
-      <div class="sub-tabs" id="blank-tabs"></div>
-      <div id="blank-container"></div>
-    </section>
-
-    <!-- ==================== TAB 4: 编程大题实战 ==================== -->
-    <section id="tab-coding" class="tab-panel">
-      <div class="sub-tabs" id="coding-tabs"></div>
-      <div id="coding-container"></div>
-    </section>
-
-    <!-- ==================== TAB 5: 1-8章速记卡 ==================== -->
-    <section id="tab-cheatsheet" class="tab-panel">
-      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-        <div>
-          <strong>🧠 高频考点速记卡（已标明每个是「函数」还是「方法」及具体用法）</strong>
-          <div style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;">开启「背诵遮罩模式」后，点击灰色方块即可揭晓答案！看颜色徽章记住<strong>谁带点 <code class="inline-code">.</code>、谁不带点</strong>。</div>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-primary" id="btn-toggle-mask">🙈 开启背诵遮罩模式</button>
-          <button class="btn" id="btn-reset-mask" style="display:none;">全部重新遮挡</button>
-        </div>
-      </div>
-
-      <!-- 一秒分清 函数 vs 方法 vs 库函数 -->
-      <div class="card">
-        <div class="card-title">
-          <span>🔍 一秒分清：函数 vs 方法 vs 库函数（记住“有没有点 <code class="inline-code">.</code>”就够了！）</span>
-        </div>
-        <div class="grid-3" style="margin-bottom:14px;">
-          <div class="diff-card is-fn">
-            <h4><span class="kind-badge kind-fn">函数</span> 直接喊名字（前面没点！）</h4>
-            <div class="pattern">函数名(对象)</div>
-            <p style="font-size:0.84rem; color:var(--text-secondary);">把要处理的数据<strong>塞进括号里</strong>。常见如 <code class="inline-code">len(ls)</code>、<code class="inline-code">sorted(ls)</code>、<code class="inline-code">sum(data)</code>、<code class="inline-code">int('5')</code>、<code class="inline-code">open('a.txt')</code>。</p>
+          <div class="grid-asymmetric">
+            <div class="alert alert-info" style="margin-bottom:20px;">
+              <strong>上机考试保命流程（摘自复习 PPT）</strong><br>
+              1. 拔除所有 U 盘，等右下角网络加载图标消失后再点开考。<br>
+              2. 准考证号格式：<code class="inline-code">3100621YYYYYYYYY</code>（学号含字母 <code class="inline-code">j</code> 时去掉并在前补 <code class="inline-code">0</code>），再反序输入一次；开考密码 <code class="inline-code">20152015</code>（以现场通知为准）。<br>
+              3. 编程题务必保存在 <code class="inline-code">C:\KS</code> 指定文件名，中途随时点击「保存答卷」，交卷前关闭 IDLE。
+            </div>
+            <div class="alert alert-warning" style="margin-bottom:20px;">
+              <strong>考纲对齐说明</strong><br>
+              模拟卷 2 的第 8–10 题和模拟卷 3/4 的第 7、9、10 题涉及第 9–11 章。正式考只考到第 8 章（输入输出、数据类型、控制结构、函数、文件、GUI），刷题时优先掌握考纲内题目。
+            </div>
           </div>
-          <div class="diff-card is-mt">
-            <h4><span class="kind-badge kind-mt">方法</span> 挂在对象后面（前面必须有点！）</h4>
-            <div class="pattern">对象.方法名(参数)</div>
-            <p style="font-size:0.84rem; color:var(--text-secondary);">表示让“这个东西自己干活”。字符串用 <code class="inline-code">s.strip()</code>，列表用 <code class="inline-code">ls.append(x)</code>，文件用 <code class="inline-code">f.readlines()</code>，控件用 <code class="inline-code">lbl.config(text=...)</code>。</p>
-          </div>
-          <div class="diff-card is-mod">
-            <h4><span class="kind-badge kind-mod">库函数</span> 先 import，再“库名.”调用</h4>
-            <div class="pattern">库名.函数名(参数)</div>
-            <p style="font-size:0.84rem; color:var(--text-secondary);">Python 自带工具箱里的函数，开头必须先写 <code class="inline-code">import 库名</code>，再用 <code class="inline-code">random.randint(1,10)</code>、<code class="inline-code">math.sqrt(var)</code>。</p>
-          </div>
-        </div>
-        <div class="alert alert-warning" style="margin-bottom:0; font-size:0.86rem;">
-          <strong>🆚 最容易写反的 4 组“双胞胎”：</strong>
-          ① <strong>排序：</strong><code class="inline-code">ls.sort()</code>（<span class="kind-badge kind-mt">方法</span>原地改原列表，返回 None） vs <code class="inline-code">sorted(ls)</code>（<span class="kind-badge kind-fn">函数</span>不改原列表，返回新列表） ｜
-          ② <strong>追加：</strong><code class="inline-code">ls.append(x)</code>（列表） vs <code class="inline-code">s.add(x)</code>（集合） ｜
-          ③ <strong>创建空集合：</strong><code class="inline-code">set()</code>（函数），<code class="inline-code">{}</code> 是空字典！ ｜
-          ④ <strong>拼接：</strong><code class="inline-code">'、'.join(ls)</code>（字符串方法，<strong>分隔符在点前面，列表在括号里！</strong>）
-        </div>
-      </div>
 
-      <div class="grid-2" id="cheatsheet-grid"></div>
+          <div class="card">
+            <div class="card-title">
+              <span>《模拟卷 4》逐题考点透视（最新）</span>
+              <div class="card-actions">
+                <button type="button" class="btn btn-sm" onclick="switchTab('blanks'); selectBlank(13);">练填空 11–13</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('coding'); selectCoding(7);">写大题 14–15</button>
+              </div>
+            </div>
+            <div class="table-wrapper" role="region" tabindex="0" aria-label="模拟卷4考点表">
+              <table class="styled-table">
+                <thead>
+                  <tr><th>题号</th><th>题型</th><th>核心考点与细节</th><th>状态</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="tabular">1–10</td>
+                    <td>单选</td>
+                    <td>与《模拟卷 3》完全重合（高频：<code class="inline-code">5e-2</code>、<code class="inline-code">'r+'</code>、<code class="inline-code">s.find()</code>、条件逻辑、列表可变、函数可无返回值）</td>
+                    <td><span class="tag tag-green">高复现</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">11</td>
+                    <td>填空</td>
+                    <td>随机整数列表求奇数之和（<code class="inline-code">n % 2 == 1</code>）与降序排序最大值（<code class="inline-code">sorted_nums[0]</code>）</td>
+                    <td><span class="tag tag-blue">重点</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">12</td>
+                    <td>填空</td>
+                    <td>英汉字典查询与添加（<code class="inline-code">while True</code>、<code class="inline-code">break</code>、<code class="inline-code">d[word]</code>、<code class="inline-code">len(d)</code>）</td>
+                    <td><span class="tag tag-blue">重点</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">13</td>
+                    <td>填空</td>
+                    <td>双函数嵌套：阶乘函数 <code class="inline-code">f1(n)</code> 与列表阶乘和 <code class="inline-code">f2(lst)</code></td>
+                    <td><span class="tag tag-blue">函数必练</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">14</td>
+                    <td>GUI 编程</td>
+                    <td>游乐园门票计费：单选 <code class="inline-code">Radiobutton</code> + 复选 <code class="inline-code">Checkbutton</code> 混合使用（20 分）</td>
+                    <td><span class="tag tag-purple">可模拟运行</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">15</td>
+                    <td>文件编程</td>
+                    <td><code class="inline-code">fruit.txt</code> 逗号分隔跳表头（原题误拼 furit；参考输出含 4000.00，条件用 <code class="inline-code">&gt;= 4000</code>）</td>
+                    <td><span class="tag tag-purple">可模拟运行</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
 
-      <!-- 全量函数 & 方法用法对照表 -->
-      <div class="card" style="margin-top:18px;">
-        <div class="card-title">
-          <span>📖 期末高频「函数 & 方法」全量用法速查表（按写法分类）</span>
-        </div>
-        <div class="filter-bar" id="syntax-filters">
-          <button class="chip active" data-skind="all">全部</button>
-          <button class="chip" data-skind="fn">🟢 函数（无点）</button>
-          <button class="chip" data-skind="mt">🔵 方法（对象.xxx）</button>
-          <button class="chip" data-skind="mod">🟣 库函数（库名.xxx）</button>
-        </div>
-        <div style="overflow-x:auto;" id="syntax-table-wrap"></div>
+          <div class="card">
+            <div class="card-title">
+              <span>《模拟卷 3》与复习 PPT 考点透视</span>
+              <div class="card-actions">
+                <button type="button" class="btn btn-sm" onclick="switchTab('mcq'); setMcqFilter('mock3');">刷模拟卷 3 单选</button>
+                <button type="button" class="btn btn-sm" onclick="switchTab('coding'); selectCoding(4);">写模拟卷 3 大题</button>
+              </div>
+            </div>
+            <div class="table-wrapper" role="region" tabindex="0" aria-label="模拟卷3考点表">
+              <table class="styled-table">
+                <thead>
+                  <tr><th>题号</th><th>题型</th><th>核心考点与细节</th><th>状态</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="tabular">1–6, 8</td>
+                    <td>单选</td>
+                    <td>计算思维流程、科学计数法 <code class="inline-code">5e-2</code>、条件逻辑、列表动态长度、读写模式 <code class="inline-code">'r+'</code>、函数可无返回值、<code class="inline-code">find()</code></td>
+                    <td><span class="tag tag-green">考纲内</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">7, 9, 10</td>
+                    <td>单选</td>
+                    <td>Matplotlib 可视化、机器学习训练步骤、大模型 Prompt</td>
+                    <td><span class="tag tag-amber">超纲了解</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">11–12</td>
+                    <td>填空</td>
+                    <td><code class="inline-code">sum(data)/len(data)</code> 与 <code class="inline-code">math.sqrt(var)</code>；去标点 <code class="inline-code">replace</code> + <code class="inline-code">lower().split()</code> + <code class="inline-code">get()</code></td>
+                    <td><span class="tag tag-blue">重点</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">13</td>
+                    <td>GUI 编程</td>
+                    <td>图书借阅收费（4 档会员单选 + 本数输入 + 计算按钮，20 分）</td>
+                    <td><span class="tag tag-purple">可模拟运行</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">14</td>
+                    <td>文件编程</td>
+                    <td><code class="inline-code">scores.txt</code> 跳表头 <code class="inline-code">f1.readline()</code>，按 40%+60% 写入 <code class="inline-code">scored.txt</code>（15 分）</td>
+                    <td><span class="tag tag-purple">可模拟运行</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">PPT 70</td>
+                    <td>GUI 押题</td>
+                    <td>电影选票（双组互斥单选：影片 <code class="inline-code">var1</code> + 会员折扣 <code class="inline-code">var2</code>，20 分）</td>
+                    <td><span class="tag tag-purple">高频变式</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>《模拟卷 2》考点透视</span>
+              <button type="button" class="btn btn-sm" onclick="switchTab('mcq'); setMcqFilter('mock2');">刷模拟卷 2 单选</button>
+            </div>
+            <div class="table-wrapper" role="region" tabindex="0" aria-label="模拟卷2考点表">
+              <table class="styled-table">
+                <thead>
+                  <tr><th>题号</th><th>题型</th><th>章节</th><th>核心考点</th><th>状态</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="tabular">1–7</td><td>单选</td><td>第 1–7 章</td><td>抽象、变量命名、内置数值类型、循环分类、字典特征、文件模式 <code class="inline-code">'a'</code>、多值 return 元组</td><td><span class="tag tag-green">考纲内</span></td></tr>
+                  <tr><td class="tabular">8–10</td><td>单选</td><td>第 9–11 章</td><td>Jupyter Notebook、文本分词、大语言模型</td><td><span class="tag tag-amber">超纲了解</span></td></tr>
+                  <tr><td class="tabular">11–13</td><td>填空</td><td>第 3–7 章</td><td>随机密码（<code class="inline-code">randint(0,25)</code>）、<code class="inline-code">while True</code> 字典录入、汇率函数（注意拼写坑 <code class="inline-code">coverted_money</code>）</td><td><span class="tag tag-blue">重点</span></td></tr>
+                  <tr><td class="tabular">14</td><td>GUI 编程</td><td>第 8 章</td><td>网约车计费（3 档车型单选 + 公里数输入框，20 分）</td><td><span class="tag tag-purple">可模拟运行</span></td></tr>
+                  <tr><td class="tabular">15</td><td>文件编程</td><td>第 6 章</td><td><code class="inline-code">record.txt</code> 筛选 &lt;60 且 L 开头 + 全员平均分（15 分）</td><td><span class="tag tag-purple">可模拟运行</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">考前冲刺顺序</div>
+              <ol style="padding-inline-start:18px; font-size:0.875rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:8px; line-height:1.6;">
+                <li><strong>先通三大弱项（35 分大题）：</strong>到「零基础通关」看 GUI 贴纸模型、文件流水线和函数黑盒，再到「编程大题实战」亲手跑通模拟卷 4 的第 14、15 题。</li>
+                <li><strong>再刷程序填空（45 分）：</strong>集中完成模拟卷 2/3/4 的填空题，重点练 <code class="inline-code">while True/break</code>、字典 <code class="inline-code">d.get()</code> 与函数嵌套。</li>
+                <li><strong>最后过速记与单选（20 分）：</strong>用「速记与语法表」分清函数与方法，刷完考纲内 52 道单选并清空错题本。</li>
+              </ol>
+            </div>
+
+            <div class="card">
+              <div class="card-title">上机考场 6 个高频坑点</div>
+              <div class="pitfall-item"><strong>1. 拼写陷阱：</strong>模拟卷 2 第 13 题下方 print 写的是 <code class="inline-code">coverted_money</code>（少了字母 n），填空题严格跟随已有代码。</div>
+              <div class="pitfall-item"><strong>2. 按钮绑定：</strong><code class="inline-code">command=calc</code> 不能写成 <code class="inline-code">command=calc()</code>，加括号会在启动时立刻执行。</div>
+              <div class="pitfall-item"><strong>3. randint 边界：</strong><code class="inline-code">random.randint(0, 25)</code> 两端都是闭区间，26 个字母最大下标是 25。</div>
+              <div class="pitfall-item"><strong>4. 空集合写法：</strong><code class="inline-code">{}</code> 是空字典，空集合必须写 <code class="inline-code">set()</code>。</div>
+              <div class="pitfall-item"><strong>5. 文件首行表头：</strong>遇到第一行是中文标题的文件（<code class="inline-code">scores.txt</code>、<code class="inline-code">fruit.txt</code>），循环前必须先调用一次 <code class="inline-code">f.readline()</code>。</div>
+              <div class="pitfall-item"><strong>6. 保存与路径：</strong>Windows 路径加 <code class="inline-code">r"C:\素材\record.txt"</code> 防转义；文件保存到 <code class="inline-code">C:\KS</code> 指定目录。</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: 零基础通关 ==================== -->
+        <section id="tab-bootcamp" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-bootcamp" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">零基础通关</h1>
+              <p class="page-desc">用交互演示拆解 GUI、文件读写、函数黑盒，并练熟 26 个高频方法与函数</p>
+            </div>
+          </div>
+          <div class="sub-tabs" id="bootcamp-tabs" role="tablist" aria-label="通关专题">
+            <button type="button" class="chip active" data-bctab="gui">GUI 编程套路</button>
+            <button type="button" class="chip" data-bctab="file">文件编程流水线</button>
+            <button type="button" class="chip" data-bctab="func">函数编程黑盒</button>
+            <button type="button" class="chip" data-bctab="methods">方法与函数默写（26）</button>
+          </div>
+          <div id="bootcamp-container"></div>
+        </section>
+
+        <!-- ==================== TAB 3: 极速刷单选 ==================== -->
+        <section id="tab-mcq" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-mcq" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">极速刷单选</h1>
+              <p class="page-desc">按考纲范围、模拟卷或章节筛选，支持键盘快捷键作答与错题自动收录</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="filter-bar" id="mcq-filters">
+              <button type="button" class="chip active" data-filter="scope">1–8 章考纲全部（<span id="scope-chip-count">52</span>）</button>
+              <button type="button" class="chip" data-filter="mock2">模拟卷 2（10）</button>
+              <button type="button" class="chip" data-filter="mock3">模拟卷 3 / 4（10）</button>
+              <button type="button" class="chip" data-filter="wrong">错题本（<span id="wrong-chip-count">0</span>）</button>
+              <button type="button" class="chip" data-filter="ch1">Ch1</button>
+              <button type="button" class="chip" data-filter="ch2">Ch2</button>
+              <button type="button" class="chip" data-filter="ch3">Ch3</button>
+              <button type="button" class="chip" data-filter="ch4">Ch4</button>
+              <button type="button" class="chip" data-filter="ch5">Ch5</button>
+              <button type="button" class="chip" data-filter="ch6">Ch6</button>
+              <button type="button" class="chip" data-filter="ch7">Ch7</button>
+              <button type="button" class="chip" data-filter="ch8">Ch8</button>
+            </div>
+            <div id="mcq-container"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: 程序填空特训 ==================== -->
+        <section id="tab-blanks" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-blanks" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">程序填空特训</h1>
+              <p class="page-desc">完整收录模拟卷 2 / 3 / 4 与往期作业改编的 16 道填空题，直接在代码中填答判分</p>
+            </div>
+          </div>
+          <div class="sub-tabs" id="blank-tabs"></div>
+          <div id="blank-container"></div>
+        </section>
+
+        <!-- ==================== TAB 5: 编程大题实战 ==================== -->
+        <section id="tab-coding" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-coding" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">编程大题实战</h1>
+              <p class="page-desc">纯浏览器内存模拟运行（支持虚拟文件与可交互 Tkinter 窗口），附逐行注释参考答案</p>
+            </div>
+          </div>
+          <div class="sub-tabs" id="coding-tabs"></div>
+          <div id="coding-container"></div>
+        </section>
+
+        <!-- ==================== TAB 6: 速记与语法表 ==================== -->
+        <section id="tab-cheatsheet" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-cheatsheet" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">速记与语法表</h1>
+              <p class="page-desc">每个考点明确标出是函数、方法还是库函数，以及对应的点号调用格式</p>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary" id="btn-toggle-mask">开启背诵遮罩</button>
+              <button type="button" class="btn" id="btn-reset-mask" style="display:none;">全部重新遮挡</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>一秒分清：函数 vs 方法 vs 库函数</span>
+            </div>
+            <div class="grid-3" style="margin-bottom:14px;">
+              <div class="diff-card is-fn">
+                <h4><span class="kind-badge kind-fn">函数</span> 直接喊名字，前面没点</h4>
+                <div class="pattern">函数名(对象)</div>
+                <p style="font-size:0.84rem; color:var(--text-secondary);">把要处理的数据放进括号里，例如 <code class="inline-code">len(ls)</code>、<code class="inline-code">sorted(ls)</code>、<code class="inline-code">sum(data)</code>、<code class="inline-code">int('5')</code>、<code class="inline-code">open('a.txt')</code>。</p>
+              </div>
+              <div class="diff-card is-mt">
+                <h4><span class="kind-badge kind-mt">方法</span> 挂在对象后面，前面有点</h4>
+                <div class="pattern">对象.方法名(参数)</div>
+                <p style="font-size:0.84rem; color:var(--text-secondary);">让某个对象执行动作，例如 <code class="inline-code">s.strip()</code>、<code class="inline-code">ls.append(x)</code>、<code class="inline-code">f.readlines()</code>、<code class="inline-code">lbl.config(text=...)</code>。</p>
+              </div>
+              <div class="diff-card is-mod">
+                <h4><span class="kind-badge kind-mod">库函数</span> 先 import，再“库名.”调用</h4>
+                <div class="pattern">库名.函数名(参数)</div>
+                <p style="font-size:0.84rem; color:var(--text-secondary);">来自标准库工具箱，开头写 <code class="inline-code">import random</code> 后再调用 <code class="inline-code">random.randint(1, 10)</code> 或 <code class="inline-code">math.sqrt(var)</code>。</p>
+              </div>
+            </div>
+            <div class="alert alert-warning" style="margin-bottom:0; font-size:0.85rem;">
+              <strong>易混双胞胎速查：</strong>
+              <code class="inline-code">ls.sort()</code>（方法，原地改原列表） vs <code class="inline-code">sorted(ls)</code>（函数，返回新列表） ｜
+              <code class="inline-code">ls.append(x)</code>（列表） vs <code class="inline-code">s.add(x)</code>（集合） ｜
+              <code class="inline-code">set()</code>（空集合） vs <code class="inline-code">{}</code>（空字典） ｜
+              <code class="inline-code">'、'.join(ls)</code>（分隔符在点前面，列表在括号里）
+            </div>
+          </div>
+
+          <div class="grid-2" id="cheatsheet-grid"></div>
+
+          <div class="card" style="margin-top:20px;">
+            <div class="card-title">
+              <span>高频函数与方法全量用法对照表</span>
+            </div>
+            <div class="filter-bar" id="syntax-filters">
+              <button type="button" class="chip active" data-skind="all">全部（40）</button>
+              <button type="button" class="chip" data-skind="fn">函数（无点）</button>
+              <button type="button" class="chip" data-skind="mt">方法（对象.xxx）</button>
+              <button type="button" class="chip" data-skind="mod">库函数（库名.xxx）</button>
+            </div>
+            <div class="table-wrapper" role="region" tabindex="0" aria-label="高频函数与方法速查表" id="syntax-table-wrap"></div>
+          </div>
+        </section>
       </div>
-    </section>
-  </main>
+    </main>
+  </div>
 
   <script src="data.js"></script>
   <script src="runner.js"></script>

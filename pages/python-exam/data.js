@@ -872,7 +872,7 @@ const EXAM_DATA = {
     {
       id: "b13",
       title: "【模拟卷2 第13题 · 原题】函数实现简易汇率计算器",
-      tag: "模拟卷原题 · Ch5/7 ⚠️含易错坑",
+      tag: "模拟卷原题 · Ch5/7 含易错坑",
       desc: "使用函数实现一个简易的汇率计算器。输入人民币金额，输出对应的外币金额（小数点后保留一位）。",
       console: "请输入人民币金额：100\n请输入要换算的外币种类(usd, euro, yen, pound)：euro\n100人民币换算成欧元是12.1",
       codeLines: [
@@ -900,9 +900,9 @@ const EXAM_DATA = {
         "【2】题目要求小数点后保留一位，round(数值, 位数)",
         "【3】将计算结果 exchange 返回给调用者",
         "【4】看程序最后一行调用了什么函数",
-        "【5】⚠️超级大坑！仔细看下一行 print 里写的是什么变量名（少了字母 n！）"
+        "【5】注意拼写坑：仔细看下一行 print 里写的是什么变量名（少了字母 n）"
       ],
-      explanation: "⚠️考场超级避坑点：第5空下方的 print 语句里原题把变量拼成了 coverted_money（漏了字母 n），所以第5空必须严格顺着题目填 coverted_money！第1空通过上下文倒推：调用处是 convert(rmb, money_type)，函数体用了 money 和 fx，因此函数头必为 convert(money, fx)。"
+      explanation: "考场避坑点：第5空下方的 print 语句里原题把变量拼成了 coverted_money（漏了字母 n），所以第5空必须严格顺着题目填 coverted_money！第1空通过上下文倒推：调用处是 convert(rmb, money_type)，函数体用了 money 和 fx，因此函数头必为 convert(money, fx)。"
     },
     {
       id: "b_ext1",
@@ -1276,7 +1276,7 @@ const EXAM_DATA = {
     {
       id: "b4_11",
       title: "【模拟卷4 第11题 · 原题】随机整数列表求奇数和与最大值",
-      tag: "模拟卷4原题 · Ch4/5 ⚠️含小细节",
+      tag: "模拟卷4原题 · Ch4/5 含小细节",
       desc: "生成 20 个随机整数存入列表，计算并输出这些数中所有奇数的和以及最大值。",
       console: "生成的列表: [28, 35, 13, ...]\n所有奇数之和: 327\n列表中的最大值: 49",
       codeLines: [
@@ -1486,7 +1486,7 @@ Label(root, text="Please input the distance:").pack(pady=4)  # 距离输入提�
 ent = Entry(root)   # 创建单行输入框（注意！后面要调用 ent.get() 取值，所以必须单独起变量名 ent）
 ent.pack()          # 换行再调用 .pack() 布局（不能写成 ent = Entry(root).pack()，否则 ent 会变成 None！）
 
-# 创建计算按钮，command=calc 把按钮接到上面的 calc 函数（⚠️ 千万不能写成 command=calc() 加括号！）
+# 创建计算按钮，command=calc 把按钮接到上面的 calc 函数（注意：不能写成 command=calc() 加括号）
 Button(root, text="Calculate", command=calc).pack(pady=8)
 
 lbl_bill = Label(root, text="Bill")  # 创建底部显示账单的标签（也要单独起变量名，方便后面 configure 改字）
@@ -1661,7 +1661,7 @@ root = Tk()
 root.title("简易点餐")
 root.geometry("280x220")
 
-# 【第4步】创建 3 个独立的 IntVar() 变量（⚠️复选框和单选不同：每个复选框必须各自绑定 1 个变量！）
+# 【第4步】创建 3 个独立的 IntVar() 变量（注意复选框和单选不同：每个复选框必须各自绑定 1 个变量）
 v1, v2, v3 = IntVar(), IntVar(), IntVar()
 # onvalue=1 表示勾选时变量值为 1，offvalue=0 表示未勾选时为 0；anchor="w" 让文字靠左(West)对齐
 Checkbutton(root, text="汉堡 (25元)", variable=v1, onvalue=1, offvalue=0).pack(anchor="w", padx=40)
@@ -1716,7 +1716,7 @@ for line in f_in:
     sid, s1, s2, s3 = line.split(",")   # 按英文逗号拆成 4 项，分别赋值给学号和三科成绩字符串
     total = float(s1) + float(s2) + float(s3)  # 字符串必须转成 float 小数后才能相加求和！
     level = "优秀" if total >= 255 else "普通"   # 条件表达式：总分 >= 255 判为 "优秀"，否则 "普通"
-    # 将学号、总分（保留1位小数）、等级写入 result.txt（⚠️ write 不会自动换行，末尾必须加 \\n！）
+    # 将学号、总分（保留1位小数）、等级写入 result.txt（注意 write 不会自动换行，末尾必须加 \\n）
     f_out.write("{} {:.1f} {}\\n".format(sid, total, level))
 
 # 【第3步】操作完务必关闭两个文件（不 close 可能导致写入的内容没真正存盘！）
@@ -1811,7 +1811,7 @@ Label(root, text="请输入借阅书籍本数:").pack(pady=4)  # 输入框上方
 ent = Entry(root)   # 创建输入框（起名 ent，方便函数里用 ent.get() 取值）
 ent.pack()          # 换行再布局（切忌写在同一行！）
 
-# 创建“计算”按钮，command=calc 绑定函数（⚠️ 函数名后绝对不加括号！）
+# 创建“计算”按钮，command=calc 绑定函数（注意：函数名后不加括号）
 Button(root, text="计算", command=calc).pack(pady=8)
 
 lbl = Label(root, text="")  # 创建用来显示最终费用的空白标签
@@ -1831,7 +1831,7 @@ root.mainloop()`
 f1 = open("scores.txt", "r", encoding="utf-8")
 f2 = open("scored.txt", "w", encoding="utf-8")
 
-# 2. ⚠️ 关键！scores.txt 第一行是表头，必须先读走跳过！
+# 2. 关键：scores.txt 第一行是表头，必须先读走跳过
 f1.readline()
 f2.write("学号 总评成绩\\n")
 
@@ -1852,7 +1852,7 @@ for line in f1:
 f1.close()
 f2.close()
 # TODO: 屏幕打印最高分和平均分`,
-      fileHint: "⚠️ 核心难点：scores.txt 第一行是表头「学号 平时成绩 期末成绩」！如果忘记 f1.readline() 跳过第一行，float('平时成绩') 会直接报错！",
+      fileHint: "核心难点：scores.txt 第一行是表头「学号 平时成绩 期末成绩」。如果忘记 f1.readline() 跳过第一行，float('平时成绩') 会直接报错。",
       prompt: `scores.txt 文件中存放着某班 20 名学生的成绩，包含「学号、平时成绩、期末成绩」三列（第1行为表头，空格分隔）。
 请根据「平时成绩占 40%，期末成绩占 60%」的比例计算总评成绩，并按「学号 总评成绩」两列写入另一个文件 scored.txt 中（保留 2 位小数，第1行也带表头）。
 同时在屏幕上输出：
@@ -1871,7 +1871,7 @@ f2.close()
 f1 = open("scores.txt", "r", encoding="utf-8")   # 只读模式打开 scores.txt
 f2 = open("scored.txt", "w", encoding="utf-8")   # 覆盖写模式创建/打开 scored.txt
 
-# 【第2步】⚠️ 最关键一步：scores.txt 第一行是文字表头，先读走跳过！
+# 【第2步】关键一步：scores.txt 第一行是文字表头，先读走跳过
 f1.readline()                     # 读走第一行 "学号 平时成绩 期末成绩\\n" 并丢弃
 f2.write("学号 总评成绩\\n")       # 给新文件 scored.txt 写上新的两列表头（记得带 \\n 换行）
 
@@ -2047,7 +2047,7 @@ lbl_res = Label(root, text="")
 lbl_res.pack()
 
 root.mainloop()`,
-      fileHint: "⚠️ 新题型亮点！模拟卷4把【单选 Radiobutton】和【复选 Checkbutton】结合在了一起——单选用 StringVar，复选另建一个独立 IntVar()！",
+      fileHint: "新题型亮点：模拟卷 4 把单选 Radiobutton 和复选 Checkbutton 结合在了一起——单选用 StringVar，复选另建一个独立 IntVar()。",
       prompt: `设计一个游乐园门票计费系统：
 • 成人票：100 元/张
 • 学生票：50 元/张
@@ -2108,7 +2108,7 @@ Label(root, text="购票数量:").pack()
 ent_qty = Entry(root)
 ent_qty.pack()
 
-# “计算费用”按钮（⚠️ command=calc 千万别加括号！）与结果标签
+# “计算费用”按钮（注意：command=calc 不加括号）与结果标签
 Button(root, text="计算费用", command=calc).pack(pady=8)
 lbl_res = Label(root, text="")
 lbl_res.pack()
@@ -2126,7 +2126,7 @@ root.mainloop()`
       starterCode: `# 1. 打开 fruit.txt（注意原题干拼成 furit，实际文件名是 fruit.txt）
 f = open("fruit.txt", "r", encoding="utf-8")
 
-# 2. ⚠️ 第一行是表头“水果名称,销售数量,单价”，必须先读走跳过！
+# 2. 第一行是表头“水果名称,销售数量,单价”，必须先读走跳过
 f.readline()
 
 total_sales = 0
@@ -2140,7 +2140,7 @@ for line in f:
 
 f.close()
 # TODO: 打印所有水果总销售额（保留2位小数）`,
-      fileHint: "⚠️ 两个考场细节：① 原题干把文件名误写成 furit，实际文件是 fruit.txt（逗号分隔，第1行是表头需 readline() 跳过）；② 题目说“超过4000”，但参考输出包含了香蕉 4000.00 元，所以条件应写 >= 4000！",
+      fileHint: "两个考场细节：① 原题干把文件名误写成 furit，实际文件是 fruit.txt（逗号分隔，第1行是表头需 readline() 跳过）；② 题目说“超过4000”，但参考输出包含了香蕉 4000.00 元，所以条件应写 >= 4000！",
       prompt: `读取 fruit.txt 文件（英文逗号分隔，第1行为表头：水果名称,销售数量,单价），计算每种水果的销售额（数量 × 单价）：
 (1) 输出销售额超过 4000 元（含 4000，按原题示例输出）的水果名称和金额（保留 2 位小数）；
 (2) 输出所有水果的总销售额。`,
@@ -2156,7 +2156,7 @@ f.close()
       code: `# 【第1步】以只读模式打开 fruit.txt（encoding="utf-8" 防止中文乱码报错）
 f = open("fruit.txt", "r", encoding="utf-8")
 
-# 【第2步】⚠️ 第一行是表头 "水果名称,销售数量,单价"，先用 readline() 读走跳过！
+# 【第2步】第一行是表头 "水果名称,销售数量,单价"，先用 readline() 读走跳过
 f.readline()
 
 # 【第3步】初始化总销售额累加器
@@ -2314,7 +2314,7 @@ print("所有水果总销售额：{:.2f}元".format(total_sales))`
     { kind: "mt", cat: "文件方法（f.xxx）", syntax: "f.read()", desc: "一次性读入整个文件，返回大字符串", example: "text = f.read()" },
     { kind: "mt", cat: "文件方法（f.xxx）", syntax: "f.readline()", desc: "只读 1 行（常用来跳过第 1 行表头！）", example: "f1.readline()  # 跳过标题行" },
     { kind: "mt", cat: "文件方法（f.xxx）", syntax: "f.readlines()", desc: "读入剩余所有行，返回列表", example: "lines = f1.readlines()" },
-    { kind: "mt", cat: "文件方法（f.xxx）", syntax: "f.write(字符串)", desc: "写入字符串（⚠️不会自动换行，自加 \\n）", example: "f2.write(line + '\\n')" },
+    { kind: "mt", cat: "文件方法（f.xxx）", syntax: "f.write(字符串)", desc: "写入字符串（不会自动换行，需自加 \\n）", example: "f2.write(line + '\\n')" },
     { kind: "mt", cat: "文件方法（f.xxx）", syntax: "f.close()", desc: "关闭文件（写完不 close 会丢内容！）", example: "f2.close()" },
 
     // GUI 控件方法（控件.xxx）
