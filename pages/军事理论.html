@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大学生军事理论 期末自测题库</title>
+<style>
+  :root {
+    --bg-canvas: #F5F7FA;
+    --bg-paper: #FFFFFF;
+    --bg-subtle: #EDF1F6;
+    --border-line: #D5DCE6;
+    --border-strong: #B6C2D2;
+    --text-ink: #132238;
+    --text-slate: #52627A;
+    --text-muted: #7C8B9E;
+    --accent: #244E7C;
+    --accent-hover: #1B3D63;
+    --accent-soft: #EBF1F7;
+    --correct: #1F6B4C;
+    --correct-bg: #EDF7F2;
+    --correct-border: #B3D9C7;
+    --wrong: #A82C2C;
+    --wrong-bg: #FDF1F1;
+    --wrong-border: #E6BABA;
+    --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --radius-box: 4px;
+    --radius-ctrl: 3px;
+    --sidebar-w: 272px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    min-height: 100%;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    outline: none;
+  }
+
+  button:focus-visible {
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 整体框架 */
+  .app-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  /* 移动端顶栏 */
+  .mobile-header {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 52px;
+    padding: 0 16px;
+    background: var(--bg-paper);
+    border-bottom: 1px solid var(--border-line);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mobile-header-title {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-ink);
+  }
+
+  .btn-outline-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+    color: var(--text-ink);
+    background: var(--bg-paper);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-ctrl);
+  }
+
+  .btn-outline-sm:hover {
+    background: var(--bg-subtle);
+    border-color: var(--border-strong);
+  }
+
+  /* 左侧导航栏 */
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--bg-paper);
+    border-right: 1px solid var(--border-line);
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.2s ease;
+  }
+
+  .sidebar.collapsed {
+    width: 0;
+    border-right: none;
+    overflow: hidden;
+  }
+
+  .sidebar-head {
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid var(--border-line);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-ink);
+    line-height: 1.35;
+  }
+
+  .brand-sub {
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: var(--text-slate);
+  }
+
+  .collapse-btn {
+    padding: 5px;
+    color: var(--text-slate);
+    border: 1px solid transparent;
+    border-radius: var(--radius-ctrl);
+    flex-shrink: 0;
+  }
+
+  .collapse-btn:hover {
+    color: var(--text-ink);
+    background: var(--bg-subtle);
+    border-color: var(--border-line);
+  }
+
+  .sidebar-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .sidebar-body::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .sidebar-body::-webkit-scrollbar-thumb {
+    background: var(--border-line);
+    border-radius: 2px;
+  }
+
+  .panel-heading {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-slate);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* 4 模式切换 */
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 3px;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-box);
+  }
+
+  .mode-tab {
+    padding: 6px 6px;
+    font-size: 12.5px;
+    color: var(--text-slate);
+    border-radius: var(--radius-ctrl);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .mode-tab:hover {
+    color: var(--text-ink);
+  }
+
+  .mode-tab.active {
+    background: var(--accent);
+    color: #FFFFFF;
+    font-weight: 500;
+  }
+
+  .mode-badge {
+    font-size: 11px;
+    opacity: 0.88;
+  }
+
+  /* 章节列表 */
+  .chapter-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .chapter-btn {
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-ctrl);
+  }
+
+  .chapter-btn:hover {
+    background: var(--bg-canvas);
+  }
+
+  .chapter-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--border-strong);
+  }
+
+  .chapter-btn-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-ink);
+  }
+
+  .chapter-btn.active .chapter-label {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .chapter-progress-num {
+    font-size: 11.5px;
+    color: var(--text-slate);
+    flex-shrink: 0;
+  }
+
+  .thin-track {
+    margin-top: 6px;
+    height: 2px;
+    background: var(--border-line);
+    overflow: hidden;
+  }
+
+  .thin-fill {
+    height: 100%;
+    background: var(--accent);
+  }
+
+  /* 答题卡网格 */
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 11.5px;
+    color: var(--text-slate);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .legend-swatch {
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-paper);
+    border-radius: 1px;
+  }
+
+  .legend-swatch.sw-correct {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+  }
+
+  .legend-swatch.sw-wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong);
+  }
+
+  .legend-swatch.sw-done {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  .sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+  }
+
+  .sheet-cell {
+    height: 30px;
+    font-size: 12px;
+    color: var(--text-slate);
+    background: var(--bg-paper);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-ctrl);
+  }
+
+  .sheet-cell:hover {
+    border-color: var(--accent);
+    color: var(--text-ink);
+  }
+
+  .sheet-cell.st-correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct);
+    font-weight: 600;
+  }
+
+  .sheet-cell.st-wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong);
+    font-weight: 600;
+  }
+
+  .sheet-cell.st-done {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .sheet-cell.st-current {
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  .sidebar-foot {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border-line);
+    flex-shrink: 0;
+  }
+
+  .btn-reset {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--text-slate);
+    background: var(--bg-paper);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-ctrl);
+  }
+
+  .btn-reset:hover {
+    color: var(--wrong);
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+  }
+
+  /* 右侧主答题区 */
+  .main-stage {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 28px 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .reading-column {
+    width: 100%;
+    max-width: 720px;
+  }
+
+  /* 顶部精简信息条 */
+  .info-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border-line);
+  }
+
+  .info-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .expand-sidebar-btn {
+    display: none;
+    padding: 5px 9px;
+    font-size: 12.5px;
+    color: var(--text-ink);
+    background: var(--bg-paper);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-ctrl);
+    align-items: center;
+    gap: 5px;
+  }
+
+  .expand-sidebar-btn.visible {
+    display: inline-flex;
+  }
+
+  .tag-box {
+    font-size: 12.5px;
+    padding: 2px 8px;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-ctrl);
+    color: var(--text-slate);
+  }
+
+  .tag-box.tag-type {
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .tag-box.tag-timer {
+    border-color: var(--border-strong);
+    color: var(--text-ink);
+    font-weight: 500;
+  }
+
+  .counter-text {
+    font-size: 13px;
+    color: var(--text-slate);
+    margin-left: 4px;
+  }
+
+  .info-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .action-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    color: var(--text-slate);
+    background: var(--bg-paper);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-ctrl);
+  }
+
+  .action-chip:hover {
+    color: var(--text-ink);
+    border-color: var(--border-strong);
+  }
+
+  .action-chip.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  /* 键盘快捷键提示条 */
+  .shortcut-panel {
+    display: none;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-box);
+    font-size: 12.5px;
+    color: var(--text-slate);
+  }
+
+  .shortcut-panel.open {
+    display: flex;
+  }
+
+  .kbd-key {
+    display: inline-block;
+    padding: 1px 5px;
+    margin-right: 4px;
+    font-size: 11.5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--text-ink);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+  }
+
+  /* 答题纸面 */
+  .paper-card {
+    background: var(--bg-paper);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-box);
+    padding: 32px 34px;
+  }
+
+  .stem-text {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.75;
+    font-weight: 600;
+    color: var(--text-ink);
+    margin-bottom: 10px;
+  }
+
+  .multi-notice {
+    font-size: 13px;
+    color: var(--accent);
+    padding-left: 10px;
+    border-left: 2px solid var(--accent);
+    margin-bottom: 18px;
+  }
+
+  .options-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .option-row {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-ctrl);
+    line-height: 1.65;
+  }
+
+  .option-row:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--bg-canvas);
+  }
+
+  .option-row:disabled {
+    cursor: default;
+  }
+
+  .opt-letter {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-slate);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-ctrl);
+  }
+
+  .opt-content {
+    flex: 1;
+    font-size: 15px;
+    color: var(--text-ink);
+  }
+
+  .option-row.is-selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .option-row.is-selected .opt-letter {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .option-row.is-correct {
+    border-color: var(--correct-border);
+    background: var(--correct-bg);
+  }
+
+  .option-row.is-correct .opt-letter {
+    background: var(--correct);
+    border-color: var(--correct);
+    color: #FFFFFF;
+  }
+
+  .option-row.is-correct .opt-content {
+    color: var(--correct);
+    font-weight: 500;
+  }
+
+  .option-row.is-wrong {
+    border-color: var(--wrong-border);
+    background: var(--wrong-bg);
+  }
+
+  .option-row.is-wrong .opt-letter {
+    background: var(--wrong);
+    border-color: var(--wrong);
+    color: #FFFFFF;
+  }
+
+  .option-row.is-wrong .opt-content {
+    color: var(--wrong);
+  }
+
+  .option-row.is-missed {
+    border: 1px dashed var(--correct);
+    background: var(--bg-paper);
+  }
+
+  .option-row.is-missed .opt-letter {
+    border-color: var(--correct);
+    color: var(--correct);
+    background: var(--correct-bg);
+  }
+
+  /* 解析面板 */
+  .analysis-panel {
+    margin-top: 24px;
+    padding: 18px 20px;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-ctrl);
+  }
+
+  .analysis-panel.verdict-correct {
+    border-left: 3px solid var(--correct);
+  }
+
+  .analysis-panel.verdict-wrong {
+    border-left: 3px solid var(--wrong);
+  }
+
+  .analysis-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-line);
+    font-size: 13.5px;
+  }
+
+  .verdict-label {
+    font-weight: 600;
+  }
+
+  .verdict-label.ok {
+    color: var(--correct);
+  }
+
+  .verdict-label.err {
+    color: var(--wrong);
+  }
+
+  .ans-pair {
+    color: var(--text-slate);
+  }
+
+  .ans-pair strong {
+    color: var(--text-ink);
+    font-weight: 600;
+  }
+
+  .analysis-text {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-ink);
+  }
+
+  /* 底部操作条 */
+  .footer-bar {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 9px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #FFFFFF;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-ctrl);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    padding: 9px 18px;
+    font-size: 14px;
+    color: var(--text-ink);
+    background: var(--bg-paper);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-ctrl);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--bg-subtle);
+    border-color: var(--accent);
+  }
+
+  .btn-secondary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .btn-danger {
+    padding: 8px 16px;
+    font-size: 13.5px;
+    color: #FFFFFF;
+    background: var(--wrong);
+    border: 1px solid var(--wrong);
+    border-radius: var(--radius-ctrl);
+  }
+
+  /* 模拟测验成绩单 */
+  .report-card {
+    background: var(--bg-paper);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-box);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+
+  .report-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-ink);
+    margin-bottom: 16px;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .kpi-cell {
+    padding: 14px 16px;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-ctrl);
+  }
+
+  .kpi-label {
+    font-size: 12px;
+    color: var(--text-slate);
+    margin-bottom: 4px;
+  }
+
+  .kpi-val {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-bottom: 20px;
+  }
+
+  .report-table th,
+  .report-table td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border-line);
+  }
+
+  .report-table th {
+    color: var(--text-slate);
+    font-weight: 600;
+    background: var(--bg-canvas);
+  }
+
+  /* 空状态 */
+  .empty-card {
+    background: var(--bg-paper);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-box);
+    padding: 52px 24px;
+    text-align: center;
+  }
+
+  .empty-title {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-ink);
+    margin-bottom: 8px;
+  }
+
+  .empty-desc {
+    font-size: 13.5px;
+    color: var(--text-slate);
+    margin-bottom: 18px;
+  }
+
+  /* 确认弹窗 */
+  .modal-mask {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(19, 34, 56, 0.45);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-mask.open {
+    display: flex;
+  }
+
+  .modal-dialog {
+    width: 100%;
+    max-width: 380px;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-box);
+    padding: 22px 24px;
+  }
+
+  .modal-title {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-ink);
+    margin-bottom: 8px;
+  }
+
+  .modal-msg {
+    font-size: 13.5px;
+    color: var(--text-slate);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+
+  .modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  /* 移动端抽屉遮罩 */
+  .drawer-mask {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(19, 34, 56, 0.4);
+  }
+
+  .drawer-mask.open {
+    display: block;
+  }
+
+  @media (max-width: 900px) {
+    .app-layout {
+      flex-direction: column;
+    }
+
+    .mobile-header {
+      display: flex;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 50;
+      width: var(--sidebar-w);
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+    }
+
+    .sidebar.collapsed {
+      width: var(--sidebar-w);
+      border-right: 1px solid var(--border-line);
+    }
+
+    .sidebar.mobile-open {
+      transform: translateX(0);
+    }
+
+    .collapse-btn {
+      display: none;
+    }
+
+    .expand-sidebar-btn.visible {
+      display: none;
+    }
+
+    .main-stage {
+      padding: 18px 14px 40px;
+    }
+
+    .paper-card {
+      padding: 22px 18px;
+    }
+
+    .kpi-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="mobile-header">
+  <button type="button" class="btn-outline-sm" id="mobileMenuBtn" aria-label="打开章节与答题卡">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+    <span>题卡导航</span>
+  </button>
+  <span class="mobile-header-title">大学生军事理论</span>
+  <span class="counter-text num" id="mobileCounter">1 / 75</span>
+</header>
+
+<div class="drawer-mask" id="drawerMask"></div>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div>
+        <h1 class="brand-title">大学生军事理论</h1>
+        <p class="brand-sub">期末自测题库（共75题）</p>
+      </div>
+      <button type="button" class="collapse-btn" id="collapseSidebarBtn" title="收起侧栏" aria-label="收起侧栏">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <line x1="9" y1="3" x2="9" y2="21"></line>
+          <polyline points="15 9 12 12 15 15"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="sidebar-body">
+      <div>
+        <div class="panel-heading">练习模式</div>
+        <div class="mode-tabs" id="modeTabs">
+          <button type="button" class="mode-tab active" data-mode="practice">顺序刷题</button>
+          <button type="button" class="mode-tab" data-mode="exam">模拟测验</button>
+          <button type="button" class="mode-tab" data-mode="wrong">错题专练 <span class="mode-badge num" id="wrongBadge">0</span></button>
+          <button type="button" class="mode-tab" data-mode="bookmark">收藏夹 <span class="mode-badge num" id="bookmarkBadge">0</span></button>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel-heading">章节筛选</div>
+        <div class="chapter-nav" id="chapterNav"></div>
+      </div>
+
+      <div>
+        <div class="panel-heading">
+          <span>答题卡</span>
+          <span class="num" id="sheetCountLabel">0 题</span>
+        </div>
+        <div class="legend-row" id="legendRow"></div>
+        <div class="sheet-grid" id="sheetGrid"></div>
+      </div>
+    </div>
+
+    <div class="sidebar-foot">
+      <button type="button" class="btn-reset" id="resetBtn">重置当前进度</button>
+    </div>
+  </aside>
+
+  <main class="main-stage">
+    <div class="reading-column">
+      <div class="info-bar">
+        <div class="info-left">
+          <button type="button" class="expand-sidebar-btn" id="expandSidebarBtn" title="展开侧栏">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+              <polyline points="13 9 16 12 13 15"></polyline>
+            </svg>
+            <span>导航栏</span>
+          </button>
+          <span class="tag-box" id="chapterTag">第一章 中国国防</span>
+          <span class="tag-box tag-type" id="typeTag">单项选择题</span>
+          <span class="tag-box tag-timer num" id="examTimerTag" style="display:none;">用时 00:00</span>
+          <span class="counter-text num" id="desktopCounter">1 / 75</span>
+        </div>
+        <div class="info-right">
+          <button type="button" class="action-chip" id="bookmarkBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span id="bookmarkBtnLabel">收藏</span>
+          </button>
+          <button type="button" class="action-chip" id="shortcutBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <line x1="6" y1="10" x2="6.01" y2="10"></line>
+              <line x1="10" y1="10" x2="10.01" y2="10"></line>
+              <line x1="14" y1="10" x2="14.01" y2="10"></line>
+              <line x1="18" y1="10" x2="18.01" y2="10"></line>
+              <line x1="7" y1="15" x2="17" y2="15"></line>
+            </svg>
+            <span>快捷键</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="shortcut-panel" id="shortcutPanel">
+        <span><span class="kbd-key">1</span><span class="kbd-key">2</span><span class="kbd-key">3</span><span class="kbd-key">4</span> 或 <span class="kbd-key">A</span><span class="kbd-key">B</span><span class="kbd-key">C</span><span class="kbd-key">D</span> 选择答案</span>
+        <span><span class="kbd-key">Enter</span> 提交答案或下一题</span>
+        <span><span class="kbd-key">←</span> <span class="kbd-key">→</span> 切换题目</span>
+      </div>
+
+      <div id="reportSlot"></div>
+      <div id="questionSlot"></div>
+
+      <div class="footer-bar" id="footerBar">
+        <div class="btn-group">
+          <button type="button" class="btn-secondary" id="prevBtn">上一题</button>
+          <button type="button" class="btn-primary" id="primaryActionBtn">下一题</button>
+        </div>
+        <div class="btn-group" id="extraActionGroup"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-mask" id="confirmModal" role="dialog" aria-modal="true">
+  <div class="modal-dialog">
+    <h2 class="modal-title" id="modalTitle">确认操作</h2>
+    <p class="modal-msg" id="modalMsg"></p>
+    <div class="modal-foot">
+      <button type="button" class="btn-secondary" id="modalCancelBtn">取消</button>
+      <button type="button" class="btn-danger" id="modalOkBtn">确认</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "military_theory_quiz_v2";
+  const LETTERS = ["A", "B", "C", "D"];
+
+  const CHAPTERS = [
+    { id: 0, name: "全部题目" },
+    { id: 1, name: "第一章 中国国防" },
+    { id: 2, name: "第二章 国家安全" },
+    { id: 3, name: "第三章 军事思想" },
+    { id: 4, name: "第四章 现代战争" },
+    { id: 5, name: "第五章 信息化装备" }
+  ];
+
+  // 完整 75 道题库数据（逐字准确收录）
+  const QUESTIONS = [
+    // === 第一章 中国国防（12单选 + 3多选）===
+    { id: 1, chapter: 1, type: "single", stem: "“国防”一词在我国最早见于（　　）", options: ["《孙子兵法》", "《尚书》", "《后汉书·孔融传》", "《左传》"], answer: ["C"], explanation: "教材第一章第一节指出，“国防”一词在我国最早见于《后汉书·孔融传》（“臣愚以为宜隐郊祀之事，以崇国防”）。" },
+    { id: 2, chapter: 1, type: "single", stem: "国防的主体，即国防活动的实行者，通常是（　　）", options: ["军队", "政府", "执政党", "国家"], answer: ["D"], explanation: "国防基本要素中，国防的主体是国防活动的实行者，通常为国家。" },
+    { id: 3, chapter: 1, type: "single", stem: "下列关于国防目的的表述，最完整的是（　　）", options: ["保卫国家主权、统一、领土完整、安全和发展利益", "保卫国家领土和领空不受侵犯", "捍卫国家政权和社会制度", "维护国家周边地区的和平稳定"], answer: ["A"], explanation: "权威定义明确：国防的目的是保卫国家主权、统一、领土完整、安全和发展利益。" },
+    { id: 4, chapter: 1, type: "single", stem: "国防的手段中始终处于主要地位的是（　　）", options: ["外交手段", "经济手段", "军事手段", "政治手段"], answer: ["C"], explanation: "军事手段是国防的主要手段，是斗争的最高形式，但不是唯一手段。" },
+    { id: 5, chapter: 1, type: "single", stem: "对付“非武装侵略”的侵略行为，国防行为主要运用（　　）", options: ["战争手段", "非战争手段", "军事威慑", "武力反击"], answer: ["B"], explanation: "对付武装侵略使用战争手段，对付非武装侵略（经济、外交等侵略）相应使用非战争手段。" },
+    { id: 6, chapter: 1, type: "single", stem: "主权是一个国家存在的根本标志。下列关于主权的表述，错误的是（　　）", options: ["主权是一国不受外来控制的自由", "主权是独立自主处理内外事务的最高权力", "主权完整无缺、不可分割", "主权可以依照国际条约部分转让给他国行使"], answer: ["D"], explanation: "主权是完整无缺、不可分割而独立行使的，不能部分转让给他国。" },
+    { id: 7, chapter: 1, type: "single", stem: "按国防力量的构成方式划分，国防的基本类型是（　　）", options: ["防御型、扩张型", "联盟型、自卫型、中立型", "奴隶制、封建制、资本主义、社会主义", "常规型、核型"], answer: ["B"], explanation: "按国防力量构成方式分为联盟型、自卫型、中立型；按军事战略和建设目标分为防御型、扩张型。" },
+    { id: 8, chapter: 1, type: "single", stem: "美国在世界各地建立300多个军事基地、实行军事力量前沿存在，其国防属于（　　）", options: ["中立型", "联盟型", "扩张型", "自卫型"], answer: ["C"], explanation: "扩张型国防奉行霸权主义侵略扩张政策，美国在全球建立300多个军事基地是典型代表。" },
+    { id: 9, chapter: 1, type: "single", stem: "我国奉行防御性的国防政策，国防属于（　　）", options: ["自卫型国防", "联盟型国防", "中立型国防", "扩张型国防"], answer: ["A"], explanation: "我国属于全民式、积极防御的自卫型国防。" },
+    { id: 10, chapter: 1, type: "single", stem: "国防类型中一元联盟与多元联盟的划分依据是（　　）", options: ["联盟的规模大小", "联盟的地理范围", "联盟的军事力量强弱", "联盟国家之间的关系"], answer: ["D"], explanation: "在联盟型国防中，从联盟国家之间的关系看，分为一元联盟（一大国为盟主）和多元联盟（伙伴关系）。" },
+    { id: 11, chapter: 1, type: "single", stem: "宋朝为防止“权将”拥兵自重，设置的最高军事领导机构是（　　）", options: ["兵部", "尚书省", "中书省", "枢密院"], answer: ["D"], explanation: "宋朝设枢密院为最高军事领导机构，主官由文官担任，有权调兵无权指挥，与将军相互牵制。" },
+    { id: 12, chapter: 1, type: "single", stem: "我国古代海防建设开始于（　　）", options: ["唐代", "宋代", "明代", "清代"], answer: ["C"], explanation: "我国古代的海防建设是从明代开始的，主要用于抗击倭寇侵扰。" },
+    { id: 13, chapter: 1, type: "multi", stem: "关于国防的基本要素，下列说法正确的有（　　）", options: ["国防的主体通常是国家", "国防的目的是保卫国家主权、统一、领土完整、安全和发展利益", "国防的手段包括军事、政治、经济、外交等", "国防的对象只包括武装侵略"], answer: ["A", "B", "C"], explanation: "国防的对象包括“侵略”（含武装侵略和非武装侵略）以及“武装颠覆和分裂”，故D错误。" },
+    { id: 14, chapter: 1, type: "multi", stem: "下列关于我国国防法规体系的表述，正确的有（　　）", options: ["国防规章的效力高于国防法律", "宪法中的国防条款居于最高地位", "基本国防法律由全国人民代表大会制定", "下位法不得与宪法或上一层次的法相抵触"], answer: ["B", "C", "D"], explanation: "国防法规体系纵向分为五个层次：宪法中的国防条款、基本国防法律（全国人大）、国防法律（全国人大常委会）、国防法规、国防规章，国防规章处于最下层，故A错误。" },
+    { id: 15, chapter: 1, type: "multi", stem: "国防的手段主要包括（　　）", options: ["军事手段", "政治手段", "经济手段", "外交手段"], answer: ["A", "B", "C", "D"], explanation: "教材明确国防手段主要包括军事、政治、经济、外交等手段，其中军事手段是主要手段。" },
+
+    // === 第二章 国家安全（12单选 + 3多选）===
+    { id: 16, chapter: 2, type: "single", stem: "总体国家安全观首次正式提出于（　　）", options: ["2014年4月15日中央国家安全委员会第一次会议", "2013年11月党的十八届三中全会", "2015年7月1日《国家安全法》施行", "2017年10月党的第十九次全国代表大会"], answer: ["A"], explanation: "2014年4月15日，习近平总书记主持召开中央国家安全委员会第一次会议，首次正式提出总体国家安全观。" },
+    { id: 17, chapter: 2, type: "single", stem: "总体国家安全观“五大要素”中，处于“宗旨”地位的是（　　）", options: ["政治安全", "经济安全", "人民安全", "国际安全"], answer: ["C"], explanation: "五大要素：以人民安全为宗旨，以政治安全为根本，以经济安全为基础，以军事、科技、文化、社会安全为保障，以促进国际安全为依托。" },
+    { id: 18, chapter: 2, type: "single", stem: "总体国家安全观以经济安全为（　　）", options: ["基础", "根本", "宗旨", "保障"], answer: ["A"], explanation: "总体国家安全观以经济安全为基础。" },
+    { id: 19, chapter: 2, type: "single", stem: "总体国家安全观以军事、科技、文化、社会安全为（　　）", options: ["依托", "基础", "保障", "根本"], answer: ["C"], explanation: "总体国家安全观以军事、科技、文化、社会安全为保障。" },
+    { id: 20, chapter: 2, type: "single", stem: "总体国家安全观以促进国际安全为（　　）", options: ["保障", "依托", "基础", "宗旨"], answer: ["B"], explanation: "总体国家安全观以促进国际安全为依托。" },
+    { id: 21, chapter: 2, type: "single", stem: "总体国家安全观强调的“五对关系”不包括（　　）", options: ["外部安全与内部安全", "国土安全与国民安全", "传统安全与非传统安全", "军事安全与经济安全"], answer: ["D"], explanation: "“五对关系”即外部与内部、国土与国民、传统与非传统、发展与安全、自身与共同，不含D项。" },
+    { id: 22, chapter: 2, type: "single", stem: "总体国家安全观“五个统筹”中，不包括（　　）", options: ["统筹外部安全和内部安全", "统筹军事安全和政治安全", "统筹传统安全和非传统安全", "统筹自身安全和共同安全"], answer: ["B"], explanation: "“五个统筹”为外部与内部、国土与国民、传统与非传统、自身与共同、维护与塑造国家安全。" },
+    { id: 23, chapter: 2, type: "single", stem: "总体国家安全观“十个坚持”中，强调放在首要位置的是（　　）", options: ["经济安全", "国土安全", "政治安全", "军事安全"], answer: ["C"], explanation: "“十个坚持”第五条明确提出“坚持把政治安全放在首要位置”。" },
+    { id: 24, chapter: 2, type: "single", stem: "党的二十大报告首次提出，以（　　）保障新发展格局", options: ["新安全格局", "新发展战略", "新治理体系", "新开放格局"], answer: ["A"], explanation: "党的二十大报告首次提出“以新安全格局保障新发展格局”。" },
+    { id: 25, chapter: 2, type: "single", stem: "下列不属于国家安全新兴领域的是（　　）", options: ["网络空间安全", "太空安全", "海洋安全", "军事安全"], answer: ["D"], explanation: "军事安全属于传统安全领域；海洋、太空、网络空间、极地等属于新兴领域国家安全。" },
+    { id: 26, chapter: 2, type: "single", stem: "政治安全中，“最基础”的是（　　）", options: ["政权安全和制度安全", "维护主权独立和领土完整", "政治秩序稳定", "主流意识形态巩固"], answer: ["B"], explanation: "维护政治安全，最基础的是主权独立和领土完整，最核心的是政权安全和制度安全，最现实的是政治秩序稳定和主流意识形态巩固。" },
+    { id: 27, chapter: 2, type: "single", stem: "国土安全被视为国家安全（　　）", options: ["最重要的领域", "最核心的领域", "基础中的基础", "最后的防线"], answer: ["C"], explanation: "教材明确指出，国土安全是国家生存和发展的基本条件，是国家安全基础中的基础。" },
+    { id: 28, chapter: 2, type: "multi", stem: "《国家安全法》界定的国家安全涵盖（　　）", options: ["国家政权、主权、统一和领土完整", "人民福祉", "军事安全一个方面", "经济社会可持续发展"], answer: ["A", "B", "D"], explanation: "《国家安全法》第二条涵盖国家政权、主权、统一和领土完整、人民福祉、经济社会可持续发展和国家其他重大利益，绝非仅指军事安全一个方面。" },
+    { id: 29, chapter: 2, type: "multi", stem: "总体国家安全观的重要特征有（　　）", options: ["封闭性", "系统性", "全面性", "持续性"], answer: ["B", "C", "D"], explanation: "总体国家安全观具有系统性、全面性、持续性三大特征。" },
+    { id: 30, chapter: 2, type: "multi", stem: "下列属于国家安全新兴领域的有（　　）", options: ["军事安全", "金融安全", "太空安全", "网络空间安全"], answer: ["C", "D"], explanation: "太空安全、网络空间安全属于新兴领域国家安全。" },
+
+    // === 第三章 军事思想（12单选 + 3多选）===
+    { id: 31, chapter: 3, type: "single", stem: "军事思想是关于（　　）等有关军事基本问题的系统的理性认识", options: ["战争、军队和国防", "战争规律和作战方法", "国防建设和军队管理的制度体系", "军事技术和武器装备发展的一般理论"], answer: ["A"], explanation: "军事思想是关于战争、军队和国防等有关军事基本问题的系统的理性认识。" },
+    { id: 32, chapter: 3, type: "single", stem: "我国古代第一部军事教科书集《武经七书》不包括（　　）", options: ["《孙子兵法》", "《吴子兵法》", "《孙膑兵法》", "《六韬》"], answer: ["C"], explanation: "《武经七书》包括《孙子兵法》《吴子兵法》《六韬》《司马法》《三略》《尉缭子》《李卫公问对》，不包括《孙膑兵法》。" },
+    { id: 33, chapter: 3, type: "single", stem: "标志着近代资产阶级军事思想体系基本确立的两部著作是（　　）", options: ["《战争论》和《战争艺术概论》", "《海权论》和《制空权》", "《总体战》和《闪击战》", "《兵法简述》和《长征记》"], answer: ["A"], explanation: "克劳塞维茨的《战争论》和若米尼的《战争艺术概论》标志着近代资产阶级军事思想体系的基本确立。" },
+    { id: 34, chapter: 3, type: "single", stem: "提出“制空权”理论的是（　　）", options: ["麦金德", "鲁登道夫", "杜黑", "古德里安"], answer: ["C"], explanation: "意大利军事理论家杜黑提出“制空权”理论。" },
+    { id: 35, chapter: 3, type: "single", stem: "提出“闪击战”理论的是（　　）", options: ["利德尔·哈特", "古德里安", "杜黑", "克劳塞维茨"], answer: ["B"], explanation: "德国古德里安提出“闪击战”理论；利德尔·哈特提出“间接路线”战略。" },
+    { id: 36, chapter: 3, type: "single", stem: "下列不属于军事思想地位和作用的是（　　）", options: ["是军事实践的重要行动指南", "是研究各门具体军事学科的理论基础与根本方法", "对其他社会实践具有借鉴意义", "可以替代军事技术装备的发展"], answer: ["D"], explanation: "军事思想具有先导和指导作用，但不能替代物质层面的军事技术装备发展。" },
+    { id: 37, chapter: 3, type: "single", stem: "克劳塞维茨《战争论》的卷篇结构是（　　）", options: ["3卷6篇100章", "3卷8篇124章", "4卷8篇124章", "2卷8篇120章"], answer: ["B"], explanation: "克劳塞维茨《战争论》全书共3卷8篇124章。" },
+    { id: 38, chapter: 3, type: "single", stem: "“战争无非是政治通过另一种手段的继续”这一论断出自（　　）", options: ["《战争艺术概论》", "《海权论》", "《战争论》", "《总体战》"], answer: ["C"], explanation: "该著名论断由普鲁士军事理论家克劳塞维茨在《战争论》中提出。" },
+    { id: 39, chapter: 3, type: "single", stem: "克劳塞维茨认为战略要素中排列在第一位的是（　　）", options: ["精神要素", "物质要素", "地理要素", "统计要素"], answer: ["A"], explanation: "克劳塞维茨提出的战略五要素为精神、物质、数学、地理、统计要素，其中精神要素居于首位。" },
+    { id: 40, chapter: 3, type: "single", stem: "克劳塞维茨提出“防御是比进攻强的一种作战形式”，其完整含义是（　　）", options: ["防御不需要任何进攻", "进攻永远优于防御", "应放弃一切进攻行动", "防御应是积极的、带有进攻因素的防御"], answer: ["D"], explanation: "克劳塞维茨强调的防御不是消极挨打，而是积极的、带有进攻因素的防御。" },
+    { id: 41, chapter: 3, type: "single", stem: "克劳塞维茨提出的“进攻的顶点”是指（　　）", options: ["进攻的最高指挥机构", "适时停止进攻的时刻", "进攻兵力集中的极限", "进攻发起的最佳时机"], answer: ["B"], explanation: "“进攻的顶点”指进攻力量消耗到刚好足以维持防御、需要适时停止进攻转入防御的时刻。" },
+    { id: 42, chapter: 3, type: "single", stem: "“网络中心战”思想的实质是（　　）", options: ["以作战平台为中心组织作战", "以火力为中心组织作战", "把战场信息优势转化为决策和行动优势", "以单一军种独立作战为主"], answer: ["C"], explanation: "网络中心战的实质是通过网络互联，把战场信息优势转化为决策优势和行动优势。" },
+    { id: 43, chapter: 3, type: "multi", stem: "下列关于军事思想发展历程的说法，正确的有（　　）", options: ["中国古代军事思想是世界古代军事思想的重要组成部分", "《武经七书》是我国古代第一部军事教科书集", "近代中国军事思想的变革始于洋务运动", "马克思主义军事理论在19世纪中后期创立"], answer: ["A", "B", "D"], explanation: "教材指出，近代中国变革传统军事思想的开端是鸦片战争后林则徐、魏源提出“师夷之长技以制夷”，而非洋务运动，故C错误。" },
+    { id: 44, chapter: 3, type: "multi", stem: "外国近代军事思想的代表性著作有（　　）", options: ["《战争论》", "《孙子兵法》", "《战争艺术概论》", "《海权论》"], answer: ["A", "C", "D"], explanation: "《孙子兵法》为中国古代军事著作，排除B。" },
+    { id: 45, chapter: 3, type: "multi", stem: "外国当代军事思想的作战思想包括（　　）", options: ["联合作战思想", "信息作战思想", "太空作战思想", "网络中心战思想"], answer: ["A", "B", "C", "D"], explanation: "四项均属于外国当代军事思想中的重要作战思想。" },
+
+    // === 第四章 现代战争（12单选 + 3多选）===
+    { id: 46, chapter: 4, type: "single", stem: "按照马克思主义战争观，战争是（　　）", options: ["国家或政治集团之间为了一定的政治、经济等目的，使用武装力量进行的大规模激烈交战的军事斗争", "民族与宗教之间的冲突", "阶级内部不同派别之间的斗争", "国家与个人之间的暴力对抗"], answer: ["A"], explanation: "这是马克思主义战争观对战争的标准定义。" },
+    { id: 47, chapter: 4, type: "single", stem: "战争的本质是（　　）", options: ["经济的延续", "政治的继续", "外交的延伸", "科技的较量"], answer: ["B"], explanation: "战争的本质是政治的继续。" },
+    { id: 48, chapter: 4, type: "single", stem: "下列不属于战争基本特点的是（　　）", options: ["技术性", "社会性", "暴烈性", "对抗性"], answer: ["A"], explanation: "战争的四个基本特点是社会性、暴烈性、对抗性、破坏性，不含“技术性”。" },
+    { id: 49, chapter: 4, type: "single", stem: "当代战争的主要根源是（　　）", options: ["帝国主义", "霸权主义和强权政治", "民族矛盾", "宗教纠纷"], answer: ["B"], explanation: "帝国主义是现代战争的根源，霸权主义和强权政治是当代战争的主要根源。" },
+    { id: 50, chapter: 4, type: "single", stem: "冷兵器军事革命所产生的战争形态是（　　）", options: ["热兵器战争", "冷兵器战争", "机械化战争", "信息化战争"], answer: ["B"], explanation: "金属化（冷兵器）军事革命产生冷兵器战争形态。" },
+    { id: 51, chapter: 4, type: "single", stem: "新军事革命的英文缩写是（　　）", options: ["C4ISR", "RMA", "GIG", "NCW"], answer: ["B"], explanation: "新军事革命（Revolution in Military Affairs）英文缩写为 RMA。（订正提示：原题库答案误标为 C，课件已明确按教材订正为 B）。" },
+    { id: 52, chapter: 4, type: "single", stem: "下列不属于新军事革命特点的是（　　）", options: ["单一性", "深刻性", "广泛性", "不平衡性"], answer: ["A"], explanation: "新军事革命具有深刻性、广泛性、快速性、不平衡性四大特点。" },
+    { id: 53, chapter: 4, type: "single", stem: "新军事革命的直接动因是（　　）", options: ["社会变革", "科技进步", "相对和平", "军事理论创新"], answer: ["B"], explanation: "动因对应：社会变革（基本前提）、科技进步（直接动因）、战略需求（内在动因）、相对和平（有利时机）、局部战争（推动因素）。" },
+    { id: 54, chapter: 4, type: "single", stem: "新军事革命的内在动因是（　　）", options: ["社会变革", "科技进步", "局部战争", "战略需求"], answer: ["D"], explanation: "战略需求是新军事革命的内在动因。" },
+    { id: 55, chapter: 4, type: "single", stem: "新军事革命的核心是（　　）", options: ["更新武器装备", "调整编制体制", "把机械化军队建设成信息化军队", "发展军事理论"], answer: ["C"], explanation: "新军事革命的核心是把机械化军队建设成信息化军队。" },
+    { id: 56, chapter: 4, type: "single", stem: "美军“网络中心战”等一系列新作战理论层出不穷，最能体现新军事革命的（　　）", options: ["深刻性", "广泛性", "快速性", "不平衡性"], answer: ["A"], explanation: "作战理论的根本性创新体现了新军事革命的深刻性。" },
+    { id: 57, chapter: 4, type: "single", stem: "机械化战争起源于（　　）", options: ["20世纪初", "18世纪末", "19世纪中叶", "20世纪中叶"], answer: ["A"], explanation: "机械化战争起源于20世纪初（第一次世界大战时期）。" },
+    { id: 58, chapter: 4, type: "multi", stem: "按照不同标准，战争的分类包括（　　）", options: ["按性质分为正义战争和非正义战争", "按规模分为全面战争和局部战争", "按武器分为常规战争和核战争", "按胜负分为胜利战争和失败战争"], answer: ["A", "B", "C"], explanation: "教材战争分类四标准：性质、规模、使用武器、战争形态，不含按胜负分类。" },
+    { id: 59, chapter: 4, type: "multi", stem: "战争的基本特点有（　　）", options: ["社会性", "暴烈性", "技术性", "对抗性"], answer: ["A", "B", "D"], explanation: "战争基本特点为社会性、暴烈性、对抗性、破坏性。" },
+    { id: 60, chapter: 4, type: "multi", stem: "新军事革命的特点包括（　　）", options: ["单一性", "深刻性", "广泛性", "不平衡性"], answer: ["B", "C", "D"], explanation: "新军事革命特点为深刻性、广泛性、快速性、不平衡性。" },
+
+    // === 第五章 信息化装备（12单选 + 3多选）===
+    { id: 61, chapter: 5, type: "single", stem: "信息化武器装备是指（　　）", options: ["信息技术在装备技术构成中占主导地位，具有较高信息获取、传输、处理等能力及数字化、智能化、网络化、一体化水平的武器、武器系统和军事技术器材的统称", "以机械动力为核心的武器装备", "仅指军用计算机和通信设备", "仅指精确制导武器"], answer: ["A"], explanation: "A项为教材对信息化武器装备的完整权威定义。" },
+    { id: 62, chapter: 5, type: "single", stem: "信息化武器装备由单项装备、分立系统转向综合集成和一体化的重要标志是（　　）", options: ["坦克的出现", "原子弹的出现", "C4ISR系统和综合电子系统等概念的确立", "无人机的出现"], answer: ["C"], explanation: "20世纪70年代中期以后进入综合集成阶段，标志是C4ISR系统和综合电子信息系统等概念的确立。" },
+    { id: 63, chapter: 5, type: "single", stem: "信息化武器装备体系结构的核心是（　　）", options: ["作战平台", "精确制导弹药", "保障装备", "军事信息系统"], answer: ["D"], explanation: "信息化装备分为信息化主战装备、军事信息系统、信息化保障装备三大系统，其中军事信息系统是体系结构的核心。" },
+    { id: 64, chapter: 5, type: "single", stem: "下列不属于信息化装备特点的是（　　）", options: ["侦察立体化", "打击精确化", "规模庞大化", "控制智能化"], answer: ["C"], explanation: "信息化装备五大特点：侦察立体化、打击精确化、反应高速化、防护综合化、控制智能化。" },
+    { id: 65, chapter: 5, type: "single", stem: "信息化装备“打击精确化”追求的是（　　）", options: ["唯大、唯多", "攻其一点、不及其余，尽量减少附带毁伤", "全面覆盖", "大规模杀伤"], answer: ["B"], explanation: "打击精确化强调“攻其一点、不及其余”，提高命中率并尽量减少附带毁伤。" },
+    { id: 66, chapter: 5, type: "single", stem: "信息化装备“防护综合化”的典型代表是（　　）", options: ["主战坦克", "步兵战车", "自行火炮", "隐身飞机"], answer: ["D"], explanation: "隐身飞机综合运用外形隐身、材料隐身和电子对抗等手段，是防护综合化的典型代表。" },
+    { id: 67, chapter: 5, type: "single", stem: "下列不属于信息化装备对现代作战影响的是（　　）", options: ["改变了作战的空间观念", "改变了作战的时间观念", "使战争规模必然扩大", "改变了作战的毁伤观念"], answer: ["C"], explanation: "信息化装备改变了作战的空间、时间与毁伤观念，并不会使战争规模必然扩大。" },
+    { id: 68, chapter: 5, type: "single", stem: "信息化条件下作战时间大大缩短，其原因不包括（　　）", options: ["指挥控制方便快捷", "火力反应快速准确", "作战节奏明显加快", "军队员额大幅增加"], answer: ["D"], explanation: "作战时间缩短源于指挥快捷、火力反应快、作战节奏加快，与军队员额增加无关。" },
+    { id: 69, chapter: 5, type: "single", stem: "信息化装备使打击方式由（　　）", options: ["精确打击变为覆盖打击", "全面覆盖变为精确毁伤", "单一毁伤变为单一火力", "心理攻击变为火力摧毁"], answer: ["B"], explanation: "信息化装备改变了毁伤观念，使打击方式由全面覆盖转变为精确毁伤。" },
+    { id: 70, chapter: 5, type: "single", stem: "当前世界主要国家的陆上作战平台以信息化水平不断提高的（　　）为主", options: ["第一代", "第二代", "第五代", "第三代"], answer: ["D"], explanation: "当前世界主要国家的陆上主战平台以信息化水平不断提高的第三代主战坦克为主。" },
+    { id: 71, chapter: 5, type: "single", stem: "美国陆军典型的主战坦克是（　　）", options: ["“豹”2", "T-90", "M1A2", "“挑战者”2"], answer: ["C"], explanation: "M1A2 是美国典型主战坦克（“豹”2 为德国，T-90 为俄罗斯，“挑战者”2 为英国）。" },
+    { id: 72, chapter: 5, type: "single", stem: "步兵战车按行动装置通常分为（　　）", options: ["履带式和轮式", "有人和无人", "两栖和陆用", "轻型和重型"], answer: ["A"], explanation: "步兵战车按行动装置通常分为履带式和轮式两类。" },
+    { id: 73, chapter: 5, type: "multi", stem: "信息化装备对现代作战的影响包括（　　）", options: ["改变了作战的空间观念", "改变了作战的时间观念", "使战争规模必然扩大", "改变了作战的毁伤观念"], answer: ["A", "B", "D"], explanation: "信息化装备改变了作战的空间观念、时间观念和毁伤观念。" },
+    { id: 74, chapter: 5, type: "multi", stem: "信息化作战平台通常装备有（　　）", options: ["数据链", "仅机械式仪表", "雷达、光电等传感器", "导航定位设备"], answer: ["A", "C", "D"], explanation: "信息化作战平台普遍配备数据链、雷达/光电传感器和导航定位设备，并非仅机械式仪表。" },
+    { id: 75, chapter: 5, type: "multi", stem: "关于信息化作战平台的发展趋势，下列说法正确的有（　　）", options: ["向单一功能化发展", "信息化程度不断提高", "无人化、智能化趋势明显", "平台间互联互通能力不断增强"], answer: ["B", "C", "D"], explanation: "信息化作战平台向综合多用途方向发展，而非单一功能化，故排除A。" }
+  ];
+
+  // 应用状态
+  let state = {
+    mode: "practice", // practice | exam | wrong | bookmark
+    chapter: 0,       // 0 表示全部
+    index: 0,
+    sidebarCollapsed: false,
+    practiceAnswers: {}, // { [qId]: ["A"] }
+    practiceDraft: {},   // 多选题未提交草稿 { [qId]: ["A", "B"] }
+    wrongIds: [],        // 错题本 ID 列表
+    bookmarkIds: [],     // 收藏夹 ID 列表
+    examAnswers: {},     // 模拟测验作答
+    examSubmitted: false,
+    examElapsedSec: 0
+  };
+
+  let timerHandle = null;
+  let pendingModalConfirm = null;
+
+  // DOM 引用
+  const els = {
+    sidebar: document.getElementById("sidebar"),
+    drawerMask: document.getElementById("drawerMask"),
+    mobileMenuBtn: document.getElementById("mobileMenuBtn"),
+    collapseSidebarBtn: document.getElementById("collapseSidebarBtn"),
+    expandSidebarBtn: document.getElementById("expandSidebarBtn"),
+    modeTabs: document.getElementById("modeTabs"),
+    wrongBadge: document.getElementById("wrongBadge"),
+    bookmarkBadge: document.getElementById("bookmarkBadge"),
+    chapterNav: document.getElementById("chapterNav"),
+    sheetCountLabel: document.getElementById("sheetCountLabel"),
+    legendRow: document.getElementById("legendRow"),
+    sheetGrid: document.getElementById("sheetGrid"),
+    resetBtn: document.getElementById("resetBtn"),
+    chapterTag: document.getElementById("chapterTag"),
+    typeTag: document.getElementById("typeTag"),
+    examTimerTag: document.getElementById("examTimerTag"),
+    desktopCounter: document.getElementById("desktopCounter"),
+    mobileCounter: document.getElementById("mobileCounter"),
+    bookmarkBtn: document.getElementById("bookmarkBtn"),
+    bookmarkBtnLabel: document.getElementById("bookmarkBtnLabel"),
+    shortcutBtn: document.getElementById("shortcutBtn"),
+    shortcutPanel: document.getElementById("shortcutPanel"),
+    reportSlot: document.getElementById("reportSlot"),
+    questionSlot: document.getElementById("questionSlot"),
+    footerBar: document.getElementById("footerBar"),
+    prevBtn: document.getElementById("prevBtn"),
+    primaryActionBtn: document.getElementById("primaryActionBtn"),
+    extraActionGroup: document.getElementById("extraActionGroup"),
+    confirmModal: document.getElementById("confirmModal"),
+    modalTitle: document.getElementById("modalTitle"),
+    modalMsg: document.getElementById("modalMsg"),
+    modalCancelBtn: document.getElementById("modalCancelBtn"),
+    modalOkBtn: document.getElementById("modalOkBtn")
+  };
+
+  // 工具函数
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        state = Object.assign(state, parsed);
+      }
+    } catch (e) {
+      // 忽略本地存储异常
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // 忽略本地存储异常
+    }
+  }
+
+  function isSameAnswer(selected, correct) {
+    if (!Array.isArray(selected) || selected.length !== correct.length) return false;
+    const a = selected.slice().sort().join("");
+    const b = correct.slice().sort().join("");
+    return a === b;
+  }
+
+  function formatTime(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return m + ":" + s;
+  }
+
+  function getChapterName(chapterId) {
+    const found = CHAPTERS.find(c => c.id === chapterId);
+    return found ? found.name : "";
+  }
+
+  function getFilteredQuestions() {
+    let list = QUESTIONS;
+    if (state.mode === "wrong") {
+      const set = new Set(state.wrongIds);
+      list = list.filter(q => set.has(q.id));
+    } else if (state.mode === "bookmark") {
+      const set = new Set(state.bookmarkIds);
+      list = list.filter(q => set.has(q.id));
+    }
+    if (state.chapter !== 0) {
+      list = list.filter(q => q.chapter === state.chapter);
+    }
+    return list;
+  }
+
+  function getAnswerStore() {
+    return state.mode === "exam" ? state.examAnswers : state.practiceAnswers;
+  }
+
+  function updateWrongBook(q, selected) {
+    const correct = isSameAnswer(selected, q.answer);
+    const idx = state.wrongIds.indexOf(q.id);
+    if (!correct && idx === -1) {
+      state.wrongIds.push(q.id);
+    } else if (correct && idx !== -1 && state.mode === "wrong") {
+      // 在错题专练中答对后，保留当前视图不突兀跳走，但可从错题集移除
+      state.wrongIds.splice(idx, 1);
+    }
+  }
+
+  // 计时器管理（仅模拟测验未交卷时运行）
+  function syncTimer() {
+    if (state.mode === "exam" && !state.examSubmitted) {
+      els.examTimerTag.style.display = "inline-block";
+      els.examTimerTag.textContent = "用时 " + formatTime(state.examElapsedSec);
+      if (!timerHandle) {
+        timerHandle = setInterval(() => {
+          state.examElapsedSec += 1;
+          els.examTimerTag.textContent = "用时 " + formatTime(state.examElapsedSec);
+          if (state.examElapsedSec % 5 === 0) saveState();
+        }, 1000);
+      }
+    } else {
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+      }
+      if (state.mode === "exam" && state.examSubmitted) {
+        els.examTimerTag.style.display = "inline-block";
+        els.examTimerTag.textContent = "总用时 " + formatTime(state.examElapsedSec);
+      } else {
+        els.examTimerTag.style.display = "none";
+      }
+    }
+  }
+
+  // 自定义弹窗
+  function openModal(title, msg, onConfirm) {
+    els.modalTitle.textContent = title;
+    els.modalMsg.textContent = msg;
+    pendingModalConfirm = onConfirm;
+    els.confirmModal.classList.add("open");
+  }
+
+  function closeModal() {
+    els.confirmModal.classList.remove("open");
+    pendingModalConfirm = null;
+  }
+
+  // 渲染左侧章节列表
+  function renderChapters() {
+    const store = getAnswerStore();
+    els.chapterNav.innerHTML = "";
+
+    CHAPTERS.forEach(ch => {
+      let base = QUESTIONS;
+      if (state.mode === "wrong") {
+        const set = new Set(state.wrongIds);
+        base = base.filter(q => set.has(q.id));
+      } else if (state.mode === "bookmark") {
+        const set = new Set(state.bookmarkIds);
+        base = base.filter(q => set.has(q.id));
+      }
+
+      const items = ch.id === 0 ? base : base.filter(q => q.chapter === ch.id);
+      const total = items.length;
+      const done = items.filter(q => Array.isArray(store[q.id]) && store[q.id].length > 0).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chapter-btn" + (state.chapter === ch.id ? " active" : "");
+      btn.innerHTML =
+        '<div class="chapter-btn-top">' +
+          '<span class="chapter-label">' + ch.name + '</span>' +
+          '<span class="chapter-progress-num num">' + done + '/' + total + '</span>' +
+        '</div>' +
+        '<div class="thin-track"><div class="thin-fill" style="width:' + pct + '%"></div></div>';
+
+      btn.addEventListener("click", () => {
+        state.chapter = ch.id;
+        state.index = 0;
+        saveState();
+        closeDrawer();
+        renderAll();
+      });
+
+      els.chapterNav.appendChild(btn);
+    });
+  }
+
+  // 渲染答题卡网格
+  function renderSheet(list) {
+    const store = getAnswerStore();
+    els.sheetCountLabel.textContent = list.length + " 题";
+
+    if (state.mode === "exam" && !state.examSubmitted) {
+      els.legendRow.innerHTML =
+        '<span class="legend-item"><span class="legend-swatch"></span>未答</span>' +
+        '<span class="legend-item"><span class="legend-swatch sw-done"></span>已选</span>';
+    } else {
+      els.legendRow.innerHTML =
+        '<span class="legend-item"><span class="legend-swatch"></span>未答</span>' +
+        '<span class="legend-item"><span class="legend-swatch sw-correct"></span>答对</span>' +
+        '<span class="legend-item"><span class="legend-swatch sw-wrong"></span>答错</span>';
+    }
+
+    els.sheetGrid.innerHTML = "";
+    list.forEach((q, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sheet-cell num";
+      btn.textContent = String(idx + 1);
+
+      const ans = store[q.id];
+      if (Array.isArray(ans) && ans.length > 0) {
+        if (state.mode === "exam" && !state.examSubmitted) {
+          btn.classList.add("st-done");
+        } else if (isSameAnswer(ans, q.answer)) {
+          btn.classList.add("st-correct");
+        } else {
+          btn.classList.add("st-wrong");
+        }
+      }
+      if (idx === state.index) {
+        btn.classList.add("st-current");
+      }
+
+      btn.addEventListener("click", () => {
+        state.index = idx;
+        saveState();
+        closeDrawer();
+        renderAll();
+      });
+
+      els.sheetGrid.appendChild(btn);
+    });
+  }
+
+  // 渲染模拟测验交卷成绩单
+  function renderExamReport(list) {
+    if (state.mode !== "exam" || !state.examSubmitted) {
+      els.reportSlot.innerHTML = "";
+      return;
+    }
+
+    const total = list.length;
+    let correctCount = 0;
+    let wrongCount = 0;
+
+    list.forEach(q => {
+      const ans = state.examAnswers[q.id];
+      if (Array.isArray(ans) && isSameAnswer(ans, q.answer)) {
+        correctCount += 1;
+      } else {
+        wrongCount += 1;
+      }
+    });
+
+    const rate = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+    let rowsHtml = "";
+    CHAPTERS.filter(c => c.id !== 0).forEach(ch => {
+      const chQs = list.filter(q => q.chapter === ch.id);
+      if (chQs.length === 0) return;
+      const chOk = chQs.filter(q => isSameAnswer(state.examAnswers[q.id], q.answer)).length;
+      const chRate = Math.round((chOk / chQs.length) * 100);
+      rowsHtml +=
+        '<tr>' +
+          '<td>' + ch.name + '</td>' +
+          '<td class="num">' + chOk + ' / ' + chQs.length + '</td>' +
+          '<td class="num">' + chRate + '%</td>' +
+        '</tr>';
+    });
+
+    els.reportSlot.innerHTML =
+      '<section class="report-card">' +
+        '<h2 class="report-title">模拟测验成绩报告</h2>' +
+        '<div class="kpi-grid">' +
+          '<div class="kpi-cell"><div class="kpi-label">总正确率</div><div class="kpi-val num">' + rate + '%</div></div>' +
+          '<div class="kpi-cell"><div class="kpi-label">答对题数</div><div class="kpi-val num">' + correctCount + ' / ' + total + '</div></div>' +
+          '<div class="kpi-cell"><div class="kpi-label">测验用时</div><div class="kpi-val num">' + formatTime(state.examElapsedSec) + '</div></div>' +
+        '</div>' +
+        '<table class="report-table">' +
+          '<thead><tr><th>所属章节</th><th>正确题数</th><th>正确率</th></tr></thead>' +
+          '<tbody>' + rowsHtml + '</tbody>' +
+        '</table>' +
+        '<div class="btn-group">' +
+          '<button type="button" class="btn-primary" id="redoWrongBtn">重做错题</button>' +
+          '<button type="button" class="btn-secondary" id="restartExamBtn">重新测验</button>' +
+        '</div>' +
+      '</section>';
+
+    const redoBtn = document.getElementById("redoWrongBtn");
+    const restartBtn = document.getElementById("restartExamBtn");
+
+    if (redoBtn) {
+      redoBtn.disabled = state.wrongIds.length === 0;
+      redoBtn.addEventListener("click", () => {
+        state.mode = "wrong";
+        state.chapter = 0;
+        state.index = 0;
+        saveState();
+        renderAll();
+      });
+    }
+
+    if (restartBtn) {
+      restartBtn.addEventListener("click", () => {
+        state.examAnswers = {};
+        state.examSubmitted = false;
+        state.examElapsedSec = 0;
+        state.index = 0;
+        saveState();
+        renderAll();
+      });
+    }
+  }
+
+  // 渲染当前题目
+  function renderQuestion(list) {
+    if (list.length === 0) {
+      els.chapterTag.textContent = getChapterName(state.chapter);
+      els.typeTag.textContent = "暂无题目";
+      els.desktopCounter.textContent = "0 / 0";
+      els.mobileCounter.textContent = "0 / 0";
+      els.bookmarkBtn.style.visibility = "hidden";
+      els.footerBar.style.display = "none";
+
+      const desc = state.mode === "wrong"
+        ? "当前筛选范围内没有错题记录，继续保持。"
+        : "当前筛选范围内还没有收藏的题目。";
+
+      els.questionSlot.innerHTML =
+        '<div class="empty-card">' +
+          '<h2 class="empty-title">当前列表为空</h2>' +
+          '<p class="empty-desc">' + desc + '</p>' +
+          '<button type="button" class="btn-primary" id="backToPracticeBtn">返回顺序刷题</button>' +
+        '</div>';
+
+      document.getElementById("backToPracticeBtn").addEventListener("click", () => {
+        state.mode = "practice";
+        state.chapter = 0;
+        state.index = 0;
+        saveState();
+        renderAll();
+      });
+      return;
+    }
+
+    if (state.index >= list.length) state.index = list.length - 1;
+    if (state.index < 0) state.index = 0;
+
+    const q = list[state.index];
+    const isExamLive = state.mode === "exam" && !state.examSubmitted;
+    const store = getAnswerStore();
+    const submittedAns = store[q.id];
+    const hasSubmitted = Array.isArray(submittedAns) && submittedAns.length > 0;
+    const showResult = isExamLive ? false : hasSubmitted;
+
+    // 当前显示选中态（多选未提交时读取草稿）
+    let currentSelected = [];
+    if (isExamLive) {
+      currentSelected = Array.isArray(submittedAns) ? submittedAns : [];
+    } else if (hasSubmitted) {
+      currentSelected = submittedAns;
+    } else if (q.type === "multi" && Array.isArray(state.practiceDraft[q.id])) {
+      currentSelected = state.practiceDraft[q.id];
+    }
+
+    // 更新顶部信息条
+    els.chapterTag.textContent = getChapterName(q.chapter);
+    els.typeTag.textContent = q.type === "single" ? "单项选择题" : "多项选择题";
+    const counterStr = (state.index + 1) + " / " + list.length;
+    els.desktopCounter.textContent = counterStr;
+    els.mobileCounter.textContent = counterStr;
+
+    els.bookmarkBtn.style.visibility = "visible";
+    const isBookmarked = state.bookmarkIds.includes(q.id);
+    els.bookmarkBtn.classList.toggle("active", isBookmarked);
+    els.bookmarkBtnLabel.textContent = isBookmarked ? "已收藏" : "收藏";
+
+    // 构建选项 HTML
+    let optionsHtml = "";
+    q.options.forEach((optText, i) => {
+      const letter = LETTERS[i];
+      const selected = currentSelected.includes(letter);
+      const isRightOpt = q.answer.includes(letter);
+
+      let cls = "option-row";
+      if (showResult) {
+        if (selected && isRightOpt) {
+          cls += " is-correct";
+        } else if (selected && !isRightOpt) {
+          cls += " is-wrong";
+        } else if (!selected && isRightOpt) {
+          cls += q.type === "multi" ? " is-missed" : " is-correct";
+        }
+      } else if (selected) {
+        cls += " is-selected";
+      }
+
+      const disabledAttr = showResult ? " disabled" : "";
+      optionsHtml +=
+        '<button type="button" class="' + cls + '" data-letter="' + letter + '"' + disabledAttr + '>' +
+          '<span class="opt-letter">' + letter + '</span>' +
+          '<span class="opt-content">' + optText + '</span>' +
+        '</button>';
+    });
+
+    // 解析面板
+    let analysisHtml = "";
+    if (showResult) {
+      const ok = isSameAnswer(submittedAns, q.answer);
+      const userStr = submittedAns.slice().sort().join("");
+      const rightStr = q.answer.slice().sort().join("");
+      analysisHtml =
+        '<div class="analysis-panel ' + (ok ? "verdict-correct" : "verdict-wrong") + '">' +
+          '<div class="analysis-head">' +
+            '<span class="verdict-label ' + (ok ? "ok" : "err") + '">' + (ok ? "回答正确" : "回答有误") + '</span>' +
+            '<span class="ans-pair">正确答案：<strong>' + rightStr + '</strong></span>' +
+            '<span class="ans-pair">你的选择：<strong>' + userStr + '</strong></span>' +
+          '</div>' +
+          '<div class="analysis-text">' + q.explanation + '</div>' +
+        '</div>';
+    }
+
+    const multiNoticeHtml = q.type === "multi"
+      ? '<div class="multi-notice">多选题，选完后按确认提交</div>'
+      : "";
+
+    els.questionSlot.innerHTML =
+      '<article class="paper-card">' +
+        '<div class="stem-text">' + (state.index + 1) + '. ' + q.stem + '</div>' +
+        multiNoticeHtml +
+        '<div class="options-stack" id="optionsStack">' + optionsHtml + '</div>' +
+        analysisHtml +
+      '</article>';
+
+    // 绑定选项点击
+    const optButtons = els.questionSlot.querySelectorAll(".option-row");
+    optButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        handleOptionSelect(q, btn.dataset.letter);
+      });
+    });
+
+    // 底部操作条
+    els.footerBar.style.display = "flex";
+    els.prevBtn.disabled = state.index === 0;
+
+    const needsMultiSubmit = !isExamLive && q.type === "multi" && !hasSubmitted;
+    if (needsMultiSubmit) {
+      els.primaryActionBtn.textContent = "提交答案";
+      els.primaryActionBtn.disabled = currentSelected.length === 0;
+    } else {
+      els.primaryActionBtn.textContent = "下一题";
+      els.primaryActionBtn.disabled = state.index >= list.length - 1;
+    }
+
+    // 模拟测验交卷按钮
+    els.extraActionGroup.innerHTML = "";
+    if (isExamLive) {
+      const submitExamBtn = document.createElement("button");
+      submitExamBtn.type = "button";
+      submitExamBtn.className = "btn-secondary";
+      submitExamBtn.textContent = "交卷评分";
+      submitExamBtn.addEventListener("click", () => {
+        const answeredCount = list.filter(item => Array.isArray(state.examAnswers[item.id]) && state.examAnswers[item.id].length > 0).length;
+        const msg = answeredCount < list.length
+          ? "当前已完成 " + answeredCount + " / " + list.length + " 题，仍有未作答题目，确定现在交卷评分吗？"
+          : "已完成全部 " + list.length + " 题，确定交卷并查看成绩报告吗？";
+        openModal("确认交卷评分", msg, () => {
+          submitExam(list);
+        });
+      });
+      els.extraActionGroup.appendChild(submitExamBtn);
+    }
+  }
+
+  // 处理选项点击
+  function handleOptionSelect(q, letter) {
+    const isExamLive = state.mode === "exam" && !state.examSubmitted;
+
+    if (isExamLive) {
+      const prev = Array.isArray(state.examAnswers[q.id]) ? state.examAnswers[q.id].slice() : [];
+      if (q.type === "single") {
+        state.examAnswers[q.id] = [letter];
+      } else {
+        const pos = prev.indexOf(letter);
+        if (pos === -1) prev.push(letter);
+        else prev.splice(pos, 1);
+        state.examAnswers[q.id] = prev;
+      }
+      saveState();
+      renderAll();
+      return;
+    }
+
+    // 非模拟测验模式：已提交则锁定
+    if (Array.isArray(state.practiceAnswers[q.id]) && state.practiceAnswers[q.id].length > 0) {
+      return;
+    }
+
+    if (q.type === "single") {
+      state.practiceAnswers[q.id] = [letter];
+      updateWrongBook(q, [letter]);
+      saveState();
+      renderAll();
+    } else {
+      const draft = Array.isArray(state.practiceDraft[q.id]) ? state.practiceDraft[q.id].slice() : [];
+      const pos = draft.indexOf(letter);
+      if (pos === -1) draft.push(letter);
+      else draft.splice(pos, 1);
+      state.practiceDraft[q.id] = draft;
+      saveState();
+      renderAll();
+    }
+  }
+
+  // 提交当前多选题
+  function submitCurrentMulti() {
+    const list = getFilteredQuestions();
+    if (list.length === 0) return;
+    const q = list[state.index];
+    if (q.type !== "multi") return;
+    const draft = state.practiceDraft[q.id];
+    if (!Array.isArray(draft) || draft.length === 0) return;
+
+    state.practiceAnswers[q.id] = draft.slice();
+    delete state.practiceDraft[q.id];
+    updateWrongBook(q, state.practiceAnswers[q.id]);
+    saveState();
+    renderAll();
+  }
+
+  // 交卷评分
+  function submitExam(list) {
+    state.examSubmitted = true;
+    list.forEach(q => {
+      const ans = state.examAnswers[q.id];
+      if (!Array.isArray(ans) || !isSameAnswer(ans, q.answer)) {
+        if (!state.wrongIds.includes(q.id)) {
+          state.wrongIds.push(q.id);
+        }
+      }
+    });
+    saveState();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // 主渲染入口
+  function renderAll() {
+    // 同步侧栏折叠态
+    els.sidebar.classList.toggle("collapsed", state.sidebarCollapsed);
+    els.expandSidebarBtn.classList.toggle("visible", state.sidebarCollapsed);
+
+    // 同步模式标签与计数
+    els.wrongBadge.textContent = String(state.wrongIds.length);
+    els.bookmarkBadge.textContent = String(state.bookmarkIds.length);
+    els.modeTabs.querySelectorAll(".mode-tab").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.mode === state.mode);
+    });
+
+    const list = getFilteredQuestions();
+    renderChapters();
+    renderSheet(list);
+    renderExamReport(list);
+    renderQuestion(list);
+    syncTimer();
+  }
+
+  // 移动端抽屉开关
+  function openDrawer() {
+    els.sidebar.classList.add("mobile-open");
+    els.drawerMask.classList.add("open");
+  }
+
+  function closeDrawer() {
+    els.sidebar.classList.remove("mobile-open");
+    els.drawerMask.classList.remove("open");
+  }
+
+  // 事件绑定
+  els.mobileMenuBtn.addEventListener("click", openDrawer);
+  els.drawerMask.addEventListener("click", closeDrawer);
+
+  els.collapseSidebarBtn.addEventListener("click", () => {
+    state.sidebarCollapsed = true;
+    saveState();
+    renderAll();
+  });
+
+  els.expandSidebarBtn.addEventListener("click", () => {
+    state.sidebarCollapsed = false;
+    saveState();
+    renderAll();
+  });
+
+  els.modeTabs.querySelectorAll(".mode-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetMode = btn.dataset.mode;
+      if (state.mode === targetMode) return;
+      state.mode = targetMode;
+      state.index = 0;
+      saveState();
+      closeDrawer();
+      renderAll();
+    });
+  });
+
+  els.bookmarkBtn.addEventListener("click", () => {
+    const list = getFilteredQuestions();
+    if (list.length === 0) return;
+    const q = list[state.index];
+    const pos = state.bookmarkIds.indexOf(q.id);
+    if (pos === -1) {
+      state.bookmarkIds.push(q.id);
+    } else {
+      state.bookmarkIds.splice(pos, 1);
+    }
+    saveState();
+    renderAll();
+  });
+
+  els.shortcutBtn.addEventListener("click", () => {
+    const open = els.shortcutPanel.classList.toggle("open");
+    els.shortcutBtn.classList.toggle("active", open);
+  });
+
+  els.prevBtn.addEventListener("click", () => {
+    if (state.index > 0) {
+      state.index -= 1;
+      saveState();
+      renderAll();
+    }
+  });
+
+  els.primaryActionBtn.addEventListener("click", () => {
+    const list = getFilteredQuestions();
+    if (list.length === 0) return;
+    const q = list[state.index];
+    const isExamLive = state.mode === "exam" && !state.examSubmitted;
+    const hasSubmitted = Array.isArray(state.practiceAnswers[q.id]) && state.practiceAnswers[q.id].length > 0;
+
+    if (!isExamLive && q.type === "multi" && !hasSubmitted) {
+      submitCurrentMulti();
+    } else if (state.index < list.length - 1) {
+      state.index += 1;
+      saveState();
+      renderAll();
+    }
+  });
+
+  els.resetBtn.addEventListener("click", () => {
+    if (state.mode === "exam") {
+      openModal("清空记录", "确定重置当前模拟测验的作答记录与用时吗？", () => {
+        state.examAnswers = {};
+        state.examSubmitted = false;
+        state.examElapsedSec = 0;
+        state.index = 0;
+        saveState();
+        renderAll();
+      });
+    } else if (state.mode === "wrong") {
+      openModal("清空记录", "确定清空错题本中的全部题目吗？", () => {
+        state.wrongIds = [];
+        state.index = 0;
+        saveState();
+        renderAll();
+      });
+    } else if (state.mode === "bookmark") {
+      openModal("清空记录", "确定清空收藏夹中的全部题目吗？", () => {
+        state.bookmarkIds = [];
+        state.index = 0;
+        saveState();
+        renderAll();
+      });
+    } else {
+      openModal("清空记录", "确定重置顺序刷题的作答进度吗？（不会删除收藏夹）", () => {
+        state.practiceAnswers = {};
+        state.practiceDraft = {};
+        state.index = 0;
+        saveState();
+        renderAll();
+      });
+    }
+  });
+
+  els.modalCancelBtn.addEventListener("click", closeModal);
+  els.confirmModal.addEventListener("click", e => {
+    if (e.target === els.confirmModal) closeModal();
+  });
+  els.modalOkBtn.addEventListener("click", () => {
+    const fn = pendingModalConfirm;
+    closeModal();
+    if (typeof fn === "function") fn();
+  });
+
+  // 键盘快捷键支持
+  document.addEventListener("keydown", e => {
+    if (els.confirmModal.classList.contains("open")) {
+      if (e.key === "Escape") closeModal();
+      return;
+    }
+    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+
+    const list = getFilteredQuestions();
+    if (list.length === 0) return;
+    const q = list[state.index];
+    const key = e.key.toUpperCase();
+
+    if (["1", "2", "3", "4"].includes(key)) {
+      const idx = Number(key) - 1;
+      if (idx < q.options.length) {
+        e.preventDefault();
+        handleOptionSelect(q, LETTERS[idx]);
+      }
+      return;
+    }
+
+    if (["A", "B", "C", "D"].includes(key)) {
+      const idx = LETTERS.indexOf(key);
+      if (idx < q.options.length) {
+        e.preventDefault();
+        handleOptionSelect(q, key);
+      }
+      return;
+    }
+
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (!els.primaryActionBtn.disabled) {
+        els.primaryActionBtn.click();
+      }
+      return;
+    }
+
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      if (!els.prevBtn.disabled) els.prevBtn.click();
+      return;
+    }
+
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      if (state.index < list.length - 1) {
+        state.index += 1;
+        saveState();
+        renderAll();
+      }
+    }
+  });
+
+  // 初始化
+  loadState();
+  renderAll();
+})();
+</script>
+</body>
+</html>

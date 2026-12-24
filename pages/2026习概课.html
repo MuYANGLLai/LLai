@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>习近平新时代中国特色社会主义思想概论 刷题本（2026秋季）</title>
+  <style>
+    :root {
+      --paper: #f7f8fa;
+      --sheet: #ffffff;
+      --ink: #182230;
+      --ink-muted: #526071;
+      --ink-faint: #8492a6;
+      --seal: #b91c1c;
+      --seal-soft: #fef2f2;
+      --seal-border: #fecaca;
+      --correct: #15803d;
+      --correct-soft: #f0fdf4;
+      --correct-border: #bbf7d0;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --line: #dde3ea;
+      --line-strong: #c5ced9;
+      --serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Inter', sans-serif;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--seal);
+      outline-offset: 2px;
+    }
+
+    /* Top Masthead */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--sheet);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .seal-mark {
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid var(--seal);
+      border-radius: 3px;
+      color: var(--seal);
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mode-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .mode-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .mode-btn:hover {
+      color: var(--ink);
+      background: var(--paper);
+    }
+    .mode-btn.active {
+      color: var(--seal);
+      background: var(--seal-soft);
+      border-color: var(--seal-border);
+      font-weight: 600;
+    }
+    .count-pill {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink-muted);
+      line-height: 18px;
+    }
+    .mode-btn.active .count-pill {
+      background: var(--seal);
+      color: #ffffff;
+    }
+
+    .drawer-toggle {
+      display: none;
+      appearance: none;
+      background: var(--sheet);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 316px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Left Column: Exam Sheet */
+    .exam-sheet {
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      min-height: 520px;
+    }
+
+    .filter-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      border-right: 1px solid var(--line);
+    }
+    .seg-btn:last-child { border-right: none; }
+    .seg-btn.active {
+      background: var(--sheet);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .module-select {
+      appearance: none;
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 5px 28px 5px 10px;
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23526071' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+    }
+
+    .exam-timer-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      background: var(--seal-soft);
+      border: 1px solid var(--seal-border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+    }
+    .exam-timer-bar.visible { display: flex; }
+    .timer-readout {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--seal);
+    }
+
+    /* Question Header */
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .q-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .type-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 3px;
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .type-badge.multi {
+      background: var(--seal);
+    }
+    .q-index {
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .module-label {
+      font-size: 13px;
+      color: var(--ink-muted);
+      padding: 2px 8px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--paper);
+    }
+    .orig-id {
+      font-size: 12px;
+      color: var(--ink-faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Question Stem */
+    .q-stem {
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.72;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 24px 0;
+      max-width: 38em;
+      white-space: pre-line;
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .option-row {
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .option-row:hover:not(:disabled) {
+      border-color: var(--ink-muted);
+      background: var(--paper);
+    }
+    .option-row:disabled {
+      cursor: default;
+    }
+    .opt-key {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .opt-text {
+      flex: 1;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .opt-state-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Option States */
+    .option-row.selected {
+      border-color: var(--seal);
+      background: var(--seal-soft);
+    }
+    .option-row.selected .opt-key {
+      background: var(--seal);
+      border-color: var(--seal);
+      color: #ffffff;
+    }
+    .option-row.is-correct {
+      border-color: var(--correct);
+      background: var(--correct-soft);
+    }
+    .option-row.is-correct .opt-key {
+      background: var(--correct);
+      border-color: var(--correct);
+      color: #ffffff;
+    }
+    .option-row.is-wrong {
+      border-color: var(--seal);
+      background: var(--seal-soft);
+    }
+    .option-row.is-wrong .opt-key {
+      background: var(--seal);
+      border-color: var(--seal);
+      color: #ffffff;
+    }
+    .option-row.is-missed {
+      border-color: var(--correct);
+      border-style: dashed;
+      background: var(--correct-soft);
+    }
+    .option-row.is-missed .opt-key {
+      border-color: var(--correct);
+      color: var(--correct);
+    }
+
+    /* Feedback / Explanation Panel */
+    .feedback-box {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      margin-top: 6px;
+      margin-bottom: 22px;
+      display: none;
+    }
+    .feedback-box.visible { display: block; }
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .verdict {
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .verdict.ok { color: var(--correct); }
+    .verdict.bad { color: var(--seal); }
+    .answer-line {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .answer-line strong {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .tip-panel {
+      background: var(--paper);
+      border-left: 3px solid var(--ink);
+      padding: 11px 14px;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+    .tip-panel.warn {
+      background: var(--amber-soft);
+      border-left-color: var(--amber);
+    }
+    .tip-label {
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .action-left, .action-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--sheet);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--paper);
+      border-color: var(--ink-muted);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--seal);
+      border-color: var(--seal);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #991b1b;
+      border-color: #991b1b;
+      color: #ffffff;
+    }
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 8px 10px;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: transparent;
+    }
+    .btn-star.active {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    /* Empty State & Exam Summary */
+    .empty-state, .exam-result {
+      padding: 40px 16px;
+      text-align: left;
+      max-width: 520px;
+    }
+    .empty-state h2, .exam-result h2 {
+      font-family: var(--serif);
+      font-size: 22px;
+      margin: 0 0 10px 0;
+    }
+    .empty-state p, .exam-result p {
+      color: var(--ink-muted);
+      margin: 0 0 20px 0;
+    }
+    .score-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0 24px;
+      padding: 16px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+    .score-cell-val {
+      font-size: 26px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .score-cell-val.seal { color: var(--seal); }
+    .score-cell-val.ok { color: var(--correct); }
+    .score-cell-lbl {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Right Column: Optical Answer Sheet */
+    .side-rail {
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      position: sticky;
+      top: 72px;
+    }
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .rail-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .rail-close {
+      display: none;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--seal);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .stats-row strong { color: var(--ink); }
+
+    .sheet-legend {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      border: 1px solid var(--line-strong);
+      background: var(--sheet);
+    }
+    .legend-dot.ok { background: var(--correct-soft); border-color: var(--correct); }
+    .legend-dot.bad { background: var(--seal-soft); border-color: var(--seal); }
+
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 5px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 2px;
+      margin-bottom: 16px;
+    }
+    .sheet-cell {
+      appearance: none;
+      height: 29px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--sheet);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .sheet-cell:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .sheet-cell.current {
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .sheet-cell.correct {
+      background: var(--correct-soft);
+      border-color: var(--correct);
+      color: var(--correct);
+    }
+    .sheet-cell.wrong {
+      background: var(--seal-soft);
+      border-color: var(--seal);
+      color: var(--seal);
+    }
+    .sheet-cell.answered {
+      background: #eef2f7;
+      border-color: var(--ink-muted);
+      color: var(--ink);
+    }
+    .sheet-cell.starred::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .rail-footer {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .rail-link {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-size: 12.5px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .rail-link:hover { color: var(--ink); }
+
+    .kbd-hints {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--ink-faint);
+      line-height: 1.7;
+    }
+    kbd {
+      display: inline-block;
+      padding: 0 5px;
+      font-size: 11px;
+      font-family: var(--sans);
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      background: var(--paper);
+      color: var(--ink-muted);
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 34, 48, 0.42);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      max-width: 420px;
+      width: 100%;
+      padding: 22px 24px;
+    }
+    .modal-box h3 {
+      font-family: var(--serif);
+      font-size: 18px;
+      margin: 0 0 8px 0;
+    }
+    .modal-box p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin: 0 0 18px 0;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Responsive Drawer for Narrow Canvas / Mobile */
+    @media (max-width: 900px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 16px 14px 40px;
+      }
+      .exam-sheet {
+        padding: 20px 18px;
+        min-height: auto;
+      }
+      .q-stem { font-size: 18px; }
+      .drawer-toggle { display: inline-flex; }
+      .rail-close { display: inline-flex; }
+      .side-rail {
+        display: none;
+        position: fixed;
+        inset: 0;
+        top: 0;
+        z-index: 50;
+        border-radius: 0;
+        overflow-y: auto;
+      }
+      .side-rail.open { display: block; }
+      .sheet-grid { max-height: none; }
+      .kbd-hints { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="seal-mark" aria-hidden="true">习</span>
+        <h1 class="brand-title">习思想概论刷题本</h1>
+      </div>
+
+      <nav class="mode-nav" aria-label="练习模式">
+        <button type="button" class="mode-btn active" data-mode="sequential">顺序刷题</button>
+        <button type="button" class="mode-btn" data-mode="random">随机抽题</button>
+        <button type="button" class="mode-btn" data-mode="mistakes">错题本 <span class="count-pill" id="mistakeCount">0</span></button>
+        <button type="button" class="mode-btn" data-mode="exam">模拟考</button>
+        <button type="button" class="drawer-toggle" id="openRailBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          答题卡
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <main class="exam-sheet" id="examSheet">
+      <div class="filter-strip" id="filterStrip">
+        <div class="filter-group">
+          <div class="seg-group" role="group" aria-label="题型筛选">
+            <button type="button" class="seg-btn active" data-type="all">全部 100</button>
+            <button type="button" class="seg-btn" data-type="single">单选 70</button>
+            <button type="button" class="seg-btn" data-type="multi">多选 30</button>
+            <button type="button" class="seg-btn" data-type="starred">收藏 <span id="starCount">0</span></button>
+          </div>
+          <select class="module-select" id="moduleFilter" aria-label="按主题模块筛选">
+            <option value="all">全部主题模块</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-ghost" id="shuffleAgainBtn" style="display:none;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          重新打乱
+        </button>
+      </div>
+
+      <div class="exam-timer-bar" id="examTimerBar">
+        <div>模拟考试（单选 20 题每题 3 分，多选 10 题每题 4 分，满分 100 分）</div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="timer-readout" id="examTimerText">00:00</span>
+          <button type="button" class="btn btn-primary" id="finishExamBtn">交卷评分</button>
+        </div>
+      </div>
+
+      <div id="questionArea"></div>
+    </main>
+
+    <aside class="side-rail" id="sideRail" aria-label="答题卡与进度">
+      <div class="rail-head">
+        <h2 class="rail-title" id="railTitle">答题卡</h2>
+        <button type="button" class="rail-close" id="closeRailBtn" aria-label="关闭答题卡">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="stats-row">
+        <span>已答 <strong id="statAnswered">0 / 100</strong></span>
+        <span>正确率 <strong id="statAccuracy">—</strong></span>
+        <span>连对 <strong id="statStreak">0</strong></span>
+      </div>
+
+      <div class="sheet-legend">
+        <span class="legend-item"><span class="legend-dot ok"></span>答对</span>
+        <span class="legend-item"><span class="legend-dot bad"></span>答错</span>
+        <span class="legend-item"><span class="legend-dot"></span>未答</span>
+      </div>
+
+      <div class="sheet-grid" id="sheetGrid"></div>
+
+      <div class="rail-footer">
+        <button type="button" class="rail-link" id="toggleAutoNextBtn">答对自动下一题：关</button>
+        <button type="button" class="rail-link" id="resetProgressBtn">清空进度</button>
+      </div>
+
+      <div class="kbd-hints">
+        快捷键：<kbd>A</kbd>-<kbd>E</kbd> 选答案 · <kbd>Enter</kbd> 提交或下一题 · <kbd>←</kbd><kbd>→</kbd> 切题 · <kbd>S</kbd> 收藏
+      </div>
+    </aside>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">确认操作</h3>
+      <p id="modalMessage"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="modalCancelBtn">取消</button>
+        <button type="button" class="btn btn-primary" id="modalConfirmBtn">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const BANK = [{"id": "S1", "type": "single", "num": 1, "stem": "习近平新时代中国特色社会主义思想明确中国特色社会主义最本质的特征是（　　）", "options": [{"key": "A", "text": "以人民为中心"}, {"key": "B", "text": "中国共产党领导"}, {"key": "C", "text": "坚持社会主义核心价值体系"}, {"key": "D", "text": "人民当家做主"}], "answer": ["B"], "module": "党的领导与从严治党", "tip": "高频重题（同单60）：中国特色社会主义最本质的特征＝中国共产党领导。"}, {"id": "S2", "type": "single", "num": 2, "stem": "党的十八大以来，以习近平同志为主要代表的中国共产党人，坚持把马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合，科学的回答了（　　）等重大时代课题，创立了习近平新时代中国特色社会主义思想。", "options": [{"key": "A", "text": "什么是社会主义，怎样建设社会主义"}, {"key": "B", "text": "建设什么样的党，怎样建设党"}, {"key": "C", "text": "实现什么样的发展，怎样发展"}, {"key": "D", "text": "坚持和发展什么样的中国特色主义、怎样坚持和发展中国特色社会主义"}], "answer": ["D"], "module": "新时代与历史方位", "tip": "重大时代课题：坚持和发展什么样的中国特色社会主义、怎样坚持和发展中国特色社会主义。"}, {"id": "S3", "type": "single", "num": 3, "stem": "党的二十大提出我国的社会主义建设，必须从我国的国情出发，走中国特色社会主义道路，以中国式现代化全面推进中华民族伟大复兴。在现阶段，我国社会的主要矛盾是（　　）。", "options": [{"key": "A", "text": "阶级矛盾"}, {"key": "B", "text": "落后的农业和先进的工业国的矛盾"}, {"key": "C", "text": "人民日益增长的物质文化需要和落后的社会生产力之间的矛盾"}, {"key": "D", "text": "人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾"}], "answer": ["D"], "module": "新时代与历史方位", "tip": "现阶段主要矛盾：人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾。"}, {"id": "S4", "type": "single", "num": 4, "stem": "党的二十大提出，中国共产党要领导全国各族人民实现“第二个百年”奋斗目标，实现中华民族伟大复兴的中国梦，必须紧密围绕党的基本路线，坚持和加强党的全面领导……不断提高党的（　　），建设学习型、服务型、创新型的马克思主义执政党，使我们党始终走在时代的前列，成为领导全国人民沿着中国特色社会主义道路不断前进的坚强核心。", "options": [{"key": "A", "text": "创造力、凝聚力、战斗力；"}, {"key": "B", "text": "创新力、领悟力、战斗力"}, {"key": "C", "text": "创新力、凝聚力、领悟力"}, {"key": "D", "text": "创造力、奋斗力、战斗力"}], "answer": ["A"], "module": "党的领导与从严治党", "tip": "三力口诀“创、凝、战”：创造力、凝聚力、战斗力（排除创新力/领悟力/奋斗力）。"}, {"id": "S5", "type": "single", "num": 5, "stem": "习近平新时代中国特色社会主义思想的核心要义是（　　）", "options": [{"key": "A", "text": "协调推进“四个全面”战略布局"}, {"key": "B", "text": "坚持党对一切工作的领导"}, {"key": "C", "text": "统筹推进“五位一体”总体布局"}, {"key": "D", "text": "坚持和发展中国特色社会主义"}], "answer": ["D"], "module": "新时代与历史方位", "tip": "核心要义＝坚持和发展中国特色社会主义。"}, {"id": "S6", "type": "single", "num": 6, "stem": "新时代中国共产党的历史使命，就是统揽伟大斗争、伟大工程、伟大事业、伟大梦想，在全面建设小康社会的基础上全面建成社会主义现代化强国，实现中华民族伟大复兴的中国梦。在“四个伟大”起决定性作用的是（　　）", "options": [{"key": "A", "text": "伟大斗争"}, {"key": "B", "text": "伟大工程"}, {"key": "C", "text": "伟大事业"}, {"key": "D", "text": "伟大梦想"}], "answer": ["B"], "module": "新时代与历史方位", "tip": "四个伟大中起决定性作用的是“伟大工程”（党的建设新的伟大工程）。"}, {"id": "S7", "type": "single", "num": 7, "stem": "坚持以人民为中心，就必须坚持人民主体地位，坚持立党为公、执政为民，践行全心全意为人民服务的根本宗旨，把党的群众路线贯彻到治国理政全部活动之中，把人民对美好生活的向往作为奋斗目标。“坚持以人民为中心”的理论基础是唯物史观关于（　　）", "options": [{"key": "A", "text": "人的本质是一切社会关系的总和的原理"}, {"key": "B", "text": "人民群众是历史的创造者的原理"}, {"key": "C", "text": "人民群众的活动受到社会历史条件制约的原理"}, {"key": "D", "text": "总体的人在总体的历史过程中的主体地位的原理"}], "answer": ["B"], "module": "以人民为中心与民生", "tip": "唯物史观理论基础：人民群众是历史的创造者。"}, {"id": "S8", "type": "single", "num": 8, "stem": "我国生态文明是以生态规律为（ ）、以实现人与自然和谐共生的现代化为（　　）的文明新形态。", "options": [{"key": "A", "text": "目标、依循"}, {"key": "B", "text": "依循、目标"}, {"key": "C", "text": "条件、目标"}, {"key": "D", "text": "条件、依循"}], "answer": ["B"], "module": "文化自信与生态文明", "tip": "生态文明两定位：以生态规律为【依循】，以人与自然和谐共生的现代化为【目标】。"}, {"id": "S9", "type": "single", "num": 9, "stem": "新时代党的建设目标是（　　）", "options": [{"key": "A", "text": "坚持和加强党的全面领导，坚持党要管党、全面从严治党"}, {"key": "B", "text": "加强党的执政能力建设、先进性和纯洁性建设"}, {"key": "C", "text": "全面推进党的政治建设、思想建设、组织建设、作风建设、纪律建设"}, {"key": "D", "text": "把党建设成为始终走在时代前列、人民衷心拥护、勇于自我革命、经得起各种风浪考验、朝气蓬勃的马克思主义执政党"}], "answer": ["D"], "module": "党的领导与从严治党", "tip": "新时代党的建设目标：始终走在时代前列、人民衷心拥护、勇于自我革命、经得起风浪考验、朝气蓬勃。"}, {"id": "S10", "type": "single", "num": 10, "stem": "我国人民行使国家权力的机关是（　　）", "options": [{"key": "A", "text": "国务院"}, {"key": "B", "text": "最高人民法院"}, {"key": "C", "text": "最高人民检察院"}, {"key": "D", "text": "全国人民代表大会和地方各级人民代表大会"}], "answer": ["D"], "module": "民主政治与依法治国", "tip": "人民行使国家权力的机关：全国人民代表大会和地方各级人民代表大会。"}, {"id": "S11", "type": "single", "num": 11, "stem": "全过程人民民主好在哪里（　　）", "options": [{"key": "A", "text": "直接民主和间接民主相统一"}, {"key": "B", "text": "全链条、全方位、全覆盖的民主"}, {"key": "C", "text": "最广泛、最真实、最管用的社会主义民主"}, {"key": "D", "text": "人民民主和国家意志相统一"}], "answer": ["C"], "module": "民主政治与依法治国", "tip": "全过程人民民主好在哪里：最广泛、最真实、最管用的社会主义民主。"}, {"id": "S12", "type": "single", "num": 12, "stem": "依法行政的最终目的是（　　）。", "options": [{"key": "A", "text": "追求地方的利益"}, {"key": "B", "text": "保护公民的权益"}, {"key": "C", "text": "维护政府的形象"}, {"key": "D", "text": "实现个人的目的"}], "answer": ["B"], "module": "民主政治与依法治国", "tip": "依法行政的最终目的：保护公民的权益。"}, {"id": "S13", "type": "single", "num": 13, "stem": "（　　），让管党治党更加“有规可依、有规必依”，为全面从严治党取得显著成效提供了坚实的制度保障。", "options": [{"key": "A", "text": "完备的法律规范体系"}, {"key": "B", "text": "高效的法治实施体系"}, {"key": "C", "text": "严密的法治监督体系"}, {"key": "D", "text": "有力的法治保障体系"}], "answer": ["C"], "module": "民主政治与依法治国", "tip": "管党治党“有规可依、有规必依”：严密的法治监督体系。"}, {"id": "S14", "type": "single", "num": 14, "stem": "（　　）是社会主义法治的本质要求。", "options": [{"key": "A", "text": "依法治国"}, {"key": "B", "text": "党的领导"}, {"key": "C", "text": "执政为民"}, {"key": "D", "text": "公平正义"}], "answer": ["C"], "module": "民主政治与依法治国", "tip": "社会主义法治的本质要求：执政为民（注意区分立党为公本质要求＝为民造福）。"}, {"id": "S15", "type": "single", "num": 15, "stem": "构建中国特色现代军事力量体系，建设世界一流军队，重点在于（　　）", "options": [{"key": "A", "text": "优化作战力量结构"}, {"key": "B", "text": "建设新型作战力量"}, {"key": "C", "text": "深入推进练兵备战"}, {"key": "D", "text": "推进从严治军"}], "answer": ["A"], "module": "强军安全与一国两制", "tip": "构建现代军事力量体系、建设世界一流军队重点在于：优化作战力量结构。"}, {"id": "S16", "type": "single", "num": 16, "stem": "依法治军、从严治军是我们党建军治军的基本方略，军队越是（　　），越是信息化，越是要法治化。", "options": [{"key": "A", "text": "科技化"}, {"key": "B", "text": "机械化"}, {"key": "C", "text": "现代化"}, {"key": "D", "text": "专业化"}], "answer": ["C"], "module": "强军安全与一国两制", "tip": "军队越是【现代化】，越是信息化，越是要法治化（建军治军基本方略＝依法治军、从严治军）。"}, {"id": "S17", "type": "single", "num": 17, "stem": "党对军队的绝对领导是中国特色社会主义的本质特征，是党和国家的重要（　　）优势。", "options": [{"key": "A", "text": "政治"}, {"key": "B", "text": "管理"}, {"key": "C", "text": "制度"}, {"key": "D", "text": "思想"}], "answer": ["A"], "module": "强军安全与一国两制", "tip": "党对军队的绝对领导是党和国家的重要【政治】优势。"}, {"id": "S18", "type": "single", "num": 18, "stem": "（　　）是我们党建军治军的基本方略", "options": [{"key": "A", "text": "依法治军、从严治军"}, {"key": "B", "text": "改革强军"}, {"key": "C", "text": "政治建军"}, {"key": "D", "text": "科技兴军"}], "answer": ["A"], "module": "强军安全与一国两制", "tip": "建军治军的基本方略：依法治军、从严治军（与单16互为印证）。"}, {"id": "S19", "type": "single", "num": 19, "stem": "（　　）是一个国家、一个民族的灵魂。", "options": [{"key": "A", "text": "经济"}, {"key": "B", "text": "政治"}, {"key": "C", "text": "文化"}, {"key": "D", "text": "社会"}], "answer": ["C"], "module": "文化自信与生态文明", "tip": "一个国家、一个民族的灵魂：文化。"}, {"id": "S20", "type": "single", "num": 20, "stem": "（　　）是国家强盛的前提。", "options": [{"key": "A", "text": "国家安全"}, {"key": "B", "text": "政权安全"}, {"key": "C", "text": "社会稳定"}, {"key": "D", "text": "制度安全"}], "answer": ["C"], "module": "强军安全与一国两制", "tip": "国家强盛的前提：社会稳定（区别于人民最基本愿望＝国泰民安）。"}, {"id": "S21", "type": "single", "num": 21, "stem": "（　　）是人民群众最基本、最普遍的愿望。", "options": [{"key": "A", "text": "国家统一"}, {"key": "B", "text": "国家安全"}, {"key": "C", "text": "国泰民安"}, {"key": "D", "text": "社会安定"}], "answer": ["C"], "module": "强军安全与一国两制", "tip": "人民群众最基本、最普遍的愿望：国泰民安。"}, {"id": "S22", "type": "single", "num": 22, "stem": "（　　）是“中国开放的大门越开越大”的重要保证。", "options": [{"key": "A", "text": "统筹开放和安全"}, {"key": "B", "text": "推进发展和安全深度融合"}, {"key": "C", "text": "统筹自身安全和共同安全"}, {"key": "D", "text": "健全开放安全保障体系"}], "answer": ["D"], "module": "强军安全与一国两制", "tip": "“中国开放的大门越开越大”的重要保证：健全开放安全保障体系。"}, {"id": "S23", "type": "single", "num": 23, "stem": "（　　）攸关党和国家生死存亡，是国家安全的根本。", "options": [{"key": "A", "text": "经济安全"}, {"key": "B", "text": "政治安全"}, {"key": "C", "text": "社会安全"}, {"key": "D", "text": "文化安全"}], "answer": ["B"], "module": "强军安全与一国两制", "tip": "国家安全的根本（攸关党和国家生死存亡）：政治安全。"}, {"id": "S24", "type": "single", "num": 24, "stem": "（　　）是国家安全的基础。", "options": [{"key": "A", "text": "经济安全"}, {"key": "B", "text": "政治安全"}, {"key": "C", "text": "社会安全"}, {"key": "D", "text": "文化安全"}], "answer": ["A"], "module": "强军安全与一国两制", "tip": "国家安全的基础：经济安全（对比：政治安全＝根本）。"}, {"id": "S25", "type": "single", "num": 25, "stem": "（　　）是中华民族能够生生不息、绵延不绝的文化基因，也是融入中国共产党精神血脉的政治品质。", "options": [{"key": "A", "text": "底线思维"}, {"key": "B", "text": "忧患意识"}, {"key": "C", "text": "家国情怀"}, {"key": "D", "text": "勇于担当"}], "answer": ["B"], "module": "强军安全与一国两制", "tip": "生生不息的文化基因、融入精神血脉的政治品质：忧患意识。"}, {"id": "S26", "type": "single", "num": 26, "stem": "九条方针是以（　　）的名义提出来的，实际上就是一个国家，两种制度。", "options": [{"key": "A", "text": "毛泽东"}, {"key": "B", "text": "叶剑英"}, {"key": "C", "text": "邓小平"}, {"key": "D", "text": "周恩来"}], "answer": ["B"], "module": "强军安全与一国两制", "tip": "九条方针是以【叶剑英】的名义提出的，实质就是“一国两制”。"}, {"id": "S27", "type": "single", "num": 27, "stem": "《反分裂国家法》是一部关于（　　）的法律。", "options": [{"key": "A", "text": "内地和香港关系"}, {"key": "B", "text": "内地和澳门"}, {"key": "C", "text": "香港和澳门关系"}, {"key": "D", "text": "台湾海峡两岸关系"}], "answer": ["D"], "module": "强军安全与一国两制", "tip": "《反分裂国家法》是一部关于【台湾海峡两岸关系】的法律。"}, {"id": "S28", "type": "single", "num": 28, "stem": "我国目前在对待统一问题上使用的是“一国两制”的政策，但它不会改变我国人民民主的国家性质，这是因为（　　）。", "options": [{"key": "A", "text": "两种制度地位不同，社会主义制度是主体"}, {"key": "B", "text": "特别行政区是在中华人民共和国中央人民政府的统一领导下"}, {"key": "C", "text": "特别行政区只是中华人民共和国的一个行政区域"}, {"key": "D", "text": "特别行政区享有内地一般地方行政区所没有的高度自治权"}], "answer": ["A"], "module": "强军安全与一国两制", "tip": "“一国两制”不改变我国国家性质：两种制度地位不同，社会主义制度是主体。"}, {"id": "S29", "type": "single", "num": 29, "stem": "我们应大力弘扬和平、发展、公平、正义、民主、自由的全人类共同价值，共同价值，共同为建设一个更加美好的世界提供正确理念指引。以下说法不正确的是（　　）", "options": [{"key": "A", "text": "和平与发展是我们共同的事业"}, {"key": "B", "text": "公平正义是我们共同的理想"}, {"key": "C", "text": "民主自由是我们共同的追求"}, {"key": "D", "text": "开放包容是我们共同的期待"}], "answer": ["D"], "module": "外交与人类命运共同体", "tip": "全人类共同价值：和平发展＝事业，公平正义＝理想，民主自由＝追求（无“开放包容”）。"}, {"id": "S30", "type": "single", "num": 30, "stem": "一带一路的底色是（　　）。", "options": [{"key": "A", "text": "绿色"}, {"key": "B", "text": "红色"}, {"key": "C", "text": "蓝色"}, {"key": "D", "text": "白色"}], "answer": ["A"], "module": "外交与人类命运共同体", "tip": "“一带一路”的底色：绿色。"}, {"id": "S31", "type": "single", "num": 31, "stem": "统筹国内国际两个大局，始终不渝走和平发展道路、奉行互利共赢的开放战略，坚持正确义利观，树立共同、综合、合作、可持续的新安全观，这些内容体现了新时代中国特色社会主义基本方略中的（　　）", "options": [{"key": "A", "text": "坚持新发展理念"}, {"key": "B", "text": "坚持在发展中保障和改善民生"}, {"key": "C", "text": "坚持人与自然和谐共生"}, {"key": "D", "text": "坚持推动钢构件人类命运共同体"}], "answer": ["D"], "module": "外交与人类命运共同体", "tip": "统筹两个大局、走和平发展道路、新安全观→坚持推动构建人类命运共同体（原题干“钢构件”为笔误）。"}, {"id": "S32", "type": "single", "num": 32, "stem": "确立互利共赢的思想基础是（　　）", "options": [{"key": "A", "text": "实事求是"}, {"key": "B", "text": "改革开放"}, {"key": "C", "text": "命运共同体意识"}, {"key": "D", "text": "社会主义核心价值观"}], "answer": ["C"], "module": "外交与人类命运共同体", "tip": "确立互利共赢的思想基础：命运共同体意识。"}, {"id": "S33", "type": "single", "num": 33, "stem": "全面从严治党要把（　　）摆在首位", "options": [{"key": "A", "text": "思想建设"}, {"key": "B", "text": "组织建设"}, {"key": "C", "text": "政治建设"}, {"key": "D", "text": "作风建设"}], "answer": ["C"], "module": "党的领导与从严治党", "tip": "全面从严治党摆在首位：政治建设。"}, {"id": "S34", "type": "single", "num": 34, "stem": "中国共产党的组织原则是：（　　）", "options": [{"key": "A", "text": "集中制"}, {"key": "B", "text": "民主集中制"}, {"key": "C", "text": "四个“服从”"}, {"key": "D", "text": "尊重党员主体地位"}], "answer": ["B"], "module": "党的领导与从严治党", "tip": "中国共产党的组织原则：民主集中制。"}, {"id": "S35", "type": "single", "num": 35, "stem": "深入推进党风廉政建设和反腐败斗争，以零容忍态度惩治腐败，构建（　　）的有效机制。", "options": [{"key": "A", "text": "不让腐、不能腐、不敢腐"}, {"key": "B", "text": "不能腐、不敢腐、不易腐"}, {"key": "C", "text": "不敢腐、不能腐、不想腐"}, {"key": "D", "text": "不想腐、不能腐、不让腐"}], "answer": ["C"], "module": "党的领导与从严治党", "tip": "反腐败有效机制严格顺序：不敢腐 → 不能腐 → 不想腐（口诀：敢能想）。"}, {"id": "S36", "type": "single", "num": 36, "stem": "夺取反腐败斗争压倒性胜利，要坚持（　　），坚持重遏制、强高压、长震慑，坚持受贿行贿一起查，坚决防止党内形成利益集团。", "options": [{"key": "A", "text": "无禁区"}, {"key": "B", "text": "全覆盖"}, {"key": "C", "text": "零容忍"}, {"key": "D", "text": "广覆盖"}], "answer": ["C"], "module": "党的领导与从严治党", "tip": "反腐败斗争压倒性胜利，坚持【零容忍】（重遏制、强高压、长震慑）。"}, {"id": "S37", "type": "single", "num": 37, "stem": "全党同志要坚定“四个自信”。“四个自信”是指（　　）。\n①道路自信 ②理论自信 ③制度自信 ④文化自信 ⑤体制自信 ⑥思想自信", "options": [{"key": "A", "text": "①②③④"}, {"key": "B", "text": "①②④⑤"}, {"key": "C", "text": "②③④⑤"}, {"key": "D", "text": "②③④⑥"}], "answer": ["A"], "module": "新时代与历史方位", "tip": "四个自信口诀“道理制文”：道路自信、理论自信、制度自信、文化自信。"}, {"id": "S38", "type": "single", "num": 38, "stem": "增强党自我净化能力，根本靠强化____和____。（　　）", "options": [{"key": "A", "text": "党的自我监督  舆论监督"}, {"key": "B", "text": "党的自我监督  群众监督"}, {"key": "C", "text": "党的自我监督  司法监督"}, {"key": "D", "text": "党的自我监督  民主监督"}], "answer": ["D"], "module": "党的领导与从严治党", "tip": "增强党自我净化能力根本靠强化：党的自我监督 + 民主监督。"}, {"id": "S39", "type": "single", "num": 39, "stem": "选人用人是党内政治生活的风向标，（　　）是严肃党内政治生活的治本之策。", "options": [{"key": "A", "text": "解决“重选轻管”问题"}, {"key": "B", "text": "端正用人导向"}, {"key": "C", "text": "健全监督机制"}, {"key": "D", "text": "健全容错纠错机制"}], "answer": ["B"], "module": "党的领导与从严治党", "tip": "选人用人是风向标，【端正用人导向】是严肃党内政治生活的治本之策。"}, {"id": "S40", "type": "single", "num": 40, "stem": "立足新时代新征程，中国青年的奋斗目标和前行方向归结到一点（　　）", "options": [{"key": "A", "text": "成为中华民族伟大复兴关键力量"}, {"key": "B", "text": "就是坚定不移听党话、跟党走，努力成长为堪当民族复兴重任的时代新人"}, {"key": "C", "text": "成为促进共同富裕的主力军"}, {"key": "D", "text": "成为走深走好中国式现代化的决定力量"}], "answer": ["B"], "module": "新时代与历史方位", "tip": "新时代中国青年奋斗目标归结到一点：坚定不移听党话、跟党走，成长为堪当民族复兴重任的时代新人。"}, {"id": "S41", "type": "single", "num": 41, "stem": "坚持以人民为中心的根本立场，必须把（　　）贯彻到治国理政全部活动之中。", "options": [{"key": "A", "text": "群众路线"}, {"key": "B", "text": "实事求是"}, {"key": "C", "text": "解放思想"}, {"key": "D", "text": "人民路线"}], "answer": ["A"], "module": "以人民为中心与民生", "tip": "把【群众路线】贯彻到治国理政全部活动之中（对比单42：人民立场）。"}, {"id": "S42", "type": "single", "num": 42, "stem": "（　　）是中国共产党的根本政治立场，是马克思主义政党区别于其他政党的显著标志。", "options": [{"key": "A", "text": "群众立场"}, {"key": "B", "text": "人民立场"}, {"key": "C", "text": "阶级立场"}, {"key": "D", "text": "唯物主义立场"}], "answer": ["B"], "module": "以人民为中心与民生", "tip": "党的根本政治立场、区别于其他政党的显著标志：人民立场。"}, {"id": "S43", "type": "single", "num": 43, "stem": "（　　）是社会主义的本质要求，是中国式现代化的重要特征。", "options": [{"key": "A", "text": "公有制为主体"}, {"key": "B", "text": "多种所有制并存"}, {"key": "C", "text": "共同富裕"}, {"key": "D", "text": "共同发展"}], "answer": ["C"], "module": "以人民为中心与民生", "tip": "社会主义的本质要求、中国式现代化的重要特征：共同富裕。"}, {"id": "S44", "type": "single", "num": 44, "stem": "我们党发展壮大的一条重要经验，就是始终把群众作为智慧和力量的源泉，始终把政治智慧的增长、执政本领的增强深深扎根于（　　）中。", "options": [{"key": "A", "text": "人民的创造性思想"}, {"key": "B", "text": "人民的创造性实践"}, {"key": "C", "text": "人民的社会主义现代化建设"}, {"key": "D", "text": "人民的探索"}], "answer": ["B"], "module": "以人民为中心与民生", "tip": "政治智慧增长、执政本领增强深深扎根于：人民的创造性实践。"}, {"id": "S45", "type": "single", "num": 45, "stem": "以人民为中心的发展思想，绝对不能只停留在口头上，要全方位贯穿于经济社会发展的各个环节，体现在人民群众（　　）的扎实提升上。", "options": [{"key": "A", "text": "幸福感、获得感、安全感"}, {"key": "B", "text": "获得感、幸福感、安全感"}, {"key": "C", "text": "满足感、幸福感、安全感"}, {"key": "D", "text": "安全感、幸福感、获得感"}], "answer": ["B"], "module": "以人民为中心与民生", "tip": "人民群众“三感”严格顺序：获得感 → 幸福感 → 安全感（口诀：获幸安）。"}, {"id": "S46", "type": "single", "num": 46, "stem": "实现共同富裕，必须立足社会主义初级阶段，坚持“两个毫不动摇”，即（　　）", "options": [{"key": "A", "text": "毫不动摇地巩固和发展公有制经济，毫不动摇地鼓励、支持、引导非公有制经济发展"}, {"key": "B", "text": "毫不动摇地鼓励和支持公有制经济，毫不动摇地巩固、发展、引导非公有制经济发展"}, {"key": "C", "text": "毫不动摇地坚持和发展公有制经济，毫不动摇地巩固、发展、引导非公有制经济发展"}, {"key": "D", "text": "毫不动摇地支持公有制经济，毫不动摇地鼓励、巩固、监督非公有制经济发展"}], "answer": ["A"], "module": "经济建设与深化改革", "tip": "两个毫不动摇动词配对：公有＝巩固和发展；非公＝鼓励、支持、引导。"}, {"id": "S47", "type": "single", "num": 47, "stem": "坚持以人民为中心的发展思想，就必须做到把（　　）作为发展的出发点和落脚点。", "options": [{"key": "A", "text": "发展人民民主，维护社会公平正义"}, {"key": "B", "text": "增进人民福祉、促进人的全面发展"}, {"key": "C", "text": "保障人民平等参与、平等发展权利"}, {"key": "D", "text": "充分调动人民积极性、主动性、创造性"}], "answer": ["B"], "module": "以人民为中心与民生", "tip": "以人民为中心的发展思想出发点和落脚点：增进人民福祉、促进人的全面发展。"}, {"id": "S48", "type": "single", "num": 48, "stem": "在五大新发展理念中，既是发展手段，也是发展目标，还是发展的评价标准和尺度的是（　　）发展。", "options": [{"key": "A", "text": "创新"}, {"key": "B", "text": "协调"}, {"key": "C", "text": "绿色"}, {"key": "D", "text": "开放"}], "answer": ["B"], "module": "经济建设与深化改革", "tip": "五大新发展理念中既是手段、也是目标、还是评价标准和尺度：协调发展。"}, {"id": "S49", "type": "single", "num": 49, "stem": "推进供给侧结构性改革是适应我国经济发展新常态的重大决策，其根本目的是（　　）", "options": [{"key": "A", "text": "加快政府职能转变"}, {"key": "B", "text": "提高供给质量满足需求"}, {"key": "C", "text": "推进“去产能、去库存、去杠杆”"}, {"key": "D", "text": "深化价格、财税、金融、社保等领域基础性改革"}], "answer": ["B"], "module": "经济建设与深化改革", "tip": "供给侧结构性改革的根本目的：提高供给质量满足需求。"}, {"id": "S50", "type": "single", "num": 50, "stem": "建设现代化经济体系，要求我们建设（　　）的收入分配体系。", "options": [{"key": "A", "text": "体现效率、促进公平"}, {"key": "B", "text": "效率优先、兼顾公平"}, {"key": "C", "text": "公平优先、效率次之"}, {"key": "D", "text": "公平优先、提高效率"}], "answer": ["A"], "module": "经济建设与深化改革", "tip": "现代化经济体系的收入分配体系：体现效率、促进公平（非旧提法“效率优先”）。"}, {"id": "S51", "type": "single", "num": 51, "stem": "五大新发展理念中，（　　）发展理念注重解决发展的内外联动问题。", "options": [{"key": "A", "text": "创新"}, {"key": "B", "text": "开放"}, {"key": "C", "text": "协调"}, {"key": "D", "text": "绿色"}], "answer": ["B"], "module": "经济建设与深化改革", "tip": "注重解决发展的内外联动问题：开放发展理念。"}, {"id": "S52", "type": "single", "num": 52, "stem": "当前，加快构建以（　　）为主体、国内国际双循环相互促进的新发展格局，是把握未来发展主动权的战略性布局和先手棋，是新发展阶段要着力推动完成的重大历史任务。", "options": [{"key": "A", "text": "国内大循环"}, {"key": "B", "text": "国内国际双循环"}, {"key": "C", "text": "国际大循环"}, {"key": "D", "text": "国内大市场"}], "answer": ["A"], "module": "经济建设与深化改革", "tip": "新发展格局的主体：国内大循环（国内国际双循环相互促进）。"}, {"id": "S53", "type": "single", "num": 53, "stem": "（　　）是决定当代中国命运和实现中华民族伟大复兴的关键一招", "options": [{"key": "A", "text": "对内搞活"}, {"key": "B", "text": "改革开放"}, {"key": "C", "text": "深化改革"}, {"key": "D", "text": "对外开放"}], "answer": ["B"], "module": "经济建设与深化改革", "tip": "决定当代中国命运和实现中华民族伟大复兴的关键一招：改革开放（对比单54）。"}, {"id": "S54", "type": "single", "num": 54, "stem": "当前，国内外环境都在发生极为广泛而深刻的变化，我国发展面临一系列突出矛盾和挑战，前进道路上还有不少困难和问题。……解决这些问题，关键在于（　　）", "options": [{"key": "A", "text": "深化改革"}, {"key": "B", "text": "改革开放"}, {"key": "C", "text": "对外开放"}, {"key": "D", "text": "扩大开放"}], "answer": ["A"], "module": "经济建设与深化改革", "tip": "解决当前突出矛盾和挑战，关键在于：深化改革（对比单53）。"}, {"id": "S55", "type": "single", "num": 55, "stem": "全面深化改革的核心问题是处理好（　　）", "options": [{"key": "A", "text": "顶层设计和摸着石头过河的关系"}, {"key": "B", "text": "公有制经济和非公有制经济的关系"}, {"key": "C", "text": "解放思想和实事求是的关系"}, {"key": "D", "text": "政府和市场的关系"}], "answer": ["D"], "module": "经济建设与深化改革", "tip": "全面深化改革的核心问题：处理好政府和市场的关系。"}, {"id": "S56", "type": "single", "num": 56, "stem": "党的十八届三中全会提出，全面深化改革的总目标是（　　）", "options": [{"key": "A", "text": "完善和发展中国特色社会主义制度，推进国家治理体系和治理能力现代化"}, {"key": "B", "text": "完善和发展中国特色社会主义制度，推进社会治理体系和治理能力现代化"}, {"key": "C", "text": "完善和发展人民当家作主制度体系，推进治理体系和治理能力现代化"}, {"key": "D", "text": "完善和发展党的领导制度体系，推进国家治理体系和治理能力现代化"}], "answer": ["A"], "module": "经济建设与深化改革", "tip": "全面深化改革总目标：完善和发展中国特色社会主义制度，推进【国家治理】体系和治理能力现代化。"}, {"id": "S57", "type": "single", "num": 57, "stem": "世界潮流，浩浩荡荡，顺之则昌，逆之则亡。我们应大力弘扬（　　）的全人类共同价值，共同为建设一个更加美好的世界提供正确理念指引。", "options": [{"key": "A", "text": "和平、发展、高效、正义、民主、自由"}, {"key": "B", "text": "和平、发展、公平、正义、民主、自由"}, {"key": "C", "text": "和平、发展、公平、正义、包容、自由"}, {"key": "D", "text": "和平、发展、公平、正义、民主、繁荣"}], "answer": ["B"], "module": "外交与人类命运共同体", "tip": "全人类共同价值六词口诀“和发公正民自”：和平、发展、公平、正义、民主、自由。"}, {"id": "S58", "type": "single", "num": 58, "stem": "必须坚定文化自信，牢牢把握社会主义先进文化前进方向，坚持为人民服务、为社会主义服务，更好构筑中国精神、（　　）、中国力量。", "options": [{"key": "A", "text": "中国文化"}, {"key": "B", "text": "中华文明"}, {"key": "C", "text": "中国价值"}, {"key": "D", "text": "中国地位"}], "answer": ["C"], "module": "文化自信与生态文明", "tip": "更好构筑中国精神、【中国价值】、中国力量。"}, {"id": "S59", "type": "single", "num": 59, "stem": "全面深化改革必须以促进社会（　　）、增进人民福祉为出发点和落脚点。", "options": [{"key": "A", "text": "自由平等"}, {"key": "B", "text": "公平正义"}, {"key": "C", "text": "文明和谐"}, {"key": "D", "text": "民主法治"}], "answer": ["B"], "module": "经济建设与深化改革", "tip": "全面深化改革出发点和落脚点：促进社会【公平正义】、增进人民福祉。"}, {"id": "S60", "type": "single", "num": 60, "stem": "中国特色社会主义最本质的特征是（　　）", "options": [{"key": "A", "text": "生产资料公有制为主"}, {"key": "B", "text": "多种所有制并存"}, {"key": "C", "text": "协商民主"}, {"key": "D", "text": "中国共产党领导"}], "answer": ["D"], "module": "党的领导与从严治党", "tip": "高频重题（同单1）：中国特色社会主义最本质的特征＝中国共产党领导。"}, {"id": "S61", "type": "single", "num": 61, "stem": "我国要继续朝着加快完善社会主义市场经济体制的目标努力，着力健全使市场在资源配置中起（　　）和更好发挥政府作用的制度体系。", "options": [{"key": "A", "text": "辅助性作用"}, {"key": "B", "text": "决定性作用"}, {"key": "C", "text": "重要性作用"}, {"key": "D", "text": "突出性作用"}], "answer": ["B"], "module": "经济建设与深化改革", "tip": "市场在资源配置中起【决定性作用】，更好发挥政府作用。"}, {"id": "S62", "type": "single", "num": 62, "stem": "中国特色社会主义制度是一个严密完整的科学制度体系，起四梁八柱作用的是根本制度、基本制度、重要制度，其中具有统领地位的是（　　）", "options": [{"key": "A", "text": "党的领导制度"}, {"key": "B", "text": "人民代表大会制度"}, {"key": "C", "text": "中国共产党领导的多党合作和政治协商制度"}, {"key": "D", "text": "马克思主义在意识形态领域指导地位的制度"}], "answer": ["A"], "module": "党的领导与从严治党", "tip": "制度体系中具有统领地位的是：党的领导制度。"}, {"id": "S63", "type": "single", "num": 63, "stem": "我们统筹国内国际两个大局，坚持对外开放的基本国策，实行积极主动的开放政策，形成（　　）的全面开放新格局", "options": [{"key": "A", "text": "全方向、多层次、宽领域"}, {"key": "B", "text": "全方位、多层次、宽领域"}, {"key": "C", "text": "全方位、多层次，宽口径"}, {"key": "D", "text": "多方向、全层次、宽领域"}], "answer": ["B"], "module": "经济建设与深化改革", "tip": "全面开放新格局九字口诀“全多宽”：全方位、多层次、宽领域。"}, {"id": "S64", "type": "single", "num": 64, "stem": "十八届三中全会通过的《中共中央关于全面深化改革若干重大问题的决定》\n提出“（　　）是全面深化改革的重点”。", "options": [{"key": "A", "text": "政治体制改革"}, {"key": "B", "text": "社会体制改革"}, {"key": "C", "text": "经济体制改革"}, {"key": "D", "text": "文化体制改革"}], "answer": ["C"], "module": "经济建设与深化改革", "tip": "全面深化改革的重点：经济体制改革。"}, {"id": "S65", "type": "single", "num": 65, "stem": "一带一路”倡议的努力方向是（　　）", "options": [{"key": "A", "text": "构建全面开放新格局"}, {"key": "B", "text": "深化“五通”合作"}, {"key": "C", "text": "共商共建共享"}, {"key": "D", "text": "坚持引进来和走出去并重"}], "answer": ["A"], "module": "外交与人类命运共同体", "tip": "“一带一路”倡议的努力方向：构建全面开放新格局。"}, {"id": "S66", "type": "single", "num": 66, "stem": "（　　）是最大的政治。", "options": [{"key": "A", "text": "民生"}, {"key": "B", "text": "政绩"}, {"key": "C", "text": "发展"}, {"key": "D", "text": "正义"}], "answer": ["A"], "module": "以人民为中心与民生", "tip": "【民生】是最大的政治。"}, {"id": "S67", "type": "single", "num": 67, "stem": "推动社会管理向社会治理转变，在行动理念上要实现（　　）的转变，一切社会管理部门都是为群众服务的部门，一切社会管理工作都是为群众谋利益的工作。", "options": [{"key": "A", "text": "从管控规制向道德约束"}, {"key": "B", "text": "从管理向服务"}, {"key": "C", "text": "从政府一元化管理体制到政府与各类社会主体的多元化协同治理体制"}, {"key": "D", "text": "从管控规制转向法治保障"}], "answer": ["B"], "module": "以人民为中心与民生", "tip": "社会管理向社会治理转变的行动理念：从管理向服务转变。"}, {"id": "S68", "type": "single", "num": 68, "stem": "人民对美好生活的向往就是我们的奋斗目标，（　　）是我们坚持立党为公、执政为民的本质要求，让老百姓过上好日子是我们一切工作的出发点和落脚点。", "options": [{"key": "A", "text": "为民造福"}, {"key": "B", "text": "发展经济"}, {"key": "C", "text": "公平正义"}, {"key": "D", "text": "社会和谐"}], "answer": ["A"], "module": "以人民为中心与民生", "tip": "坚持立党为公、执政为民的本质要求：为民造福。"}, {"id": "S69", "type": "single", "num": 69, "stem": "《中共中央关于党的百年奋斗重大成就和历史经验的决议》指出，党坚持把（　　）放在首位、社会效益和经济效益相统一，推进文化事业和文化产业全面发展，繁荣文艺创作，完善公共文化服务体系，为人民提供了更多更好的精神食粮。", "options": [{"key": "A", "text": "经济效益"}, {"key": "B", "text": "政治效益"}, {"key": "C", "text": "社会效益"}, {"key": "D", "text": "生态效益"}], "answer": ["C"], "module": "文化自信与生态文明", "tip": "文化事业和文化产业把【社会效益】放在首位，社会效益和经济效益相统一。"}, {"id": "S70", "type": "single", "num": 70, "stem": "党领导全面依法治国，习近平总书记强调这十六个字（　　），又被称为“新法治十六字方针”。", "options": [{"key": "A", "text": "科学立法、严格执法、公正司法、全民守法"}, {"key": "B", "text": "有法可依、有法必依、公正司法、全民守法"}, {"key": "C", "text": "有法可依、有法必依、执法必严、违法必究"}, {"key": "D", "text": "公正司法、全民守法、执法必严、违法必究"}], "answer": ["A"], "module": "民主政治与依法治国", "tip": "新法治十六字方针：科学立法、严格执法、公正司法、全民守法（旧为“有法可依…”）。"}, {"id": "M1", "type": "multi", "num": 1, "stem": "中国共产党领导人民发展社会主义民主政治，要坚持（　　）的有机统一。", "options": [{"key": "A", "text": "坚持党的领导"}, {"key": "B", "text": "坚持人民当家作主"}, {"key": "C", "text": "坚持依法治国"}, {"key": "D", "text": "坚持人民民主"}, {"key": "E", "text": "坚持协商民主"}], "answer": ["A", "B", "C"], "module": "民主政治与依法治国", "tip": "三有机统一口诀“党民法”：党的领导、人民当家作主、依法治国（同多7）。"}, {"id": "M2", "type": "multi", "num": 2, "stem": "中国共产党的执政地位是在长期革命斗争中逐步形成的，是近代中国历史发展的必然，是人民拥护和选择的结果。中国共产党成立以后，团结带领中国人民（　　）", "options": [{"key": "A", "text": "完成新民主主义革命，建立了中华人民共和国"}, {"key": "B", "text": "完成社会主义革命，确立了社会主义基本制度，推进了社会主义建设"}, {"key": "C", "text": "进行改革开放新的伟大革命，极大解放和发展社会生产力"}, {"key": "D", "text": "完成了社会主义工业化"}, {"key": "E", "text": "实现了社会主义现代化强国"}], "answer": ["A", "B", "C"], "module": "新时代与历史方位", "tip": "党成立后三大成就：新民主主义革命建国、社会主义革命确立制度、改革开放解放生产力（现代化强国尚未实现）。"}, {"id": "M3", "type": "multi", "num": 3, "stem": "经过长期努力，中国特色社会主义进入了新时代，这个新时代，是承前启后、继往开来、在新的历史条件下继续夺取中国特色社会主义伟大胜利的时代，是（　　）", "options": [{"key": "A", "text": "决胜全面建成小康社会，进而全面建设社会主义现代化强国的时代"}, {"key": "B", "text": "全国各族人民团结奋斗、不断创造美好生活、逐步实现全体人民共同富裕的时代"}, {"key": "C", "text": "全体中华儿女勠力同心、奋力实现中华民族伟大复兴中国梦的时代"}, {"key": "D", "text": "我国日益走近世界舞台中央、不断为人类作出更大贡献的时代"}, {"key": "E", "text": "是全国各族人民团结奋斗、不断创造美好生活、逐步实现全体人民同步富裕的时代"}], "answer": ["A", "B", "C", "D"], "module": "新时代与历史方位", "tip": "新时代内涵：排除E“同步富裕”（应为共同富裕）。"}, {"id": "M4", "type": "multi", "num": 4, "stem": "我国社会主要矛盾的变化（　　）", "options": [{"key": "A", "text": "没有改变我们对我国社会主义所处历史阶段的判断"}, {"key": "B", "text": "没有改变我国仍处于并将长期处于社会主义初级阶段的基本国情"}, {"key": "C", "text": "没有变改我国是世界最大发展中国家的国际地位"}, {"key": "D", "text": "没有改变此前我们对我国发展所处历史方位的判断"}, {"key": "E", "text": "没有改变我国人民群众的基本生活状态"}], "answer": ["A", "B", "C"], "module": "新时代与历史方位", "tip": "三个没有改变：历史阶段判断、社会主义初级阶段基本国情、世界最大发展中国家国际地位。"}, {"id": "M5", "type": "multi", "num": 5, "stem": "中国共产党的执政地位是在长期革命斗争中逐步形成的，是近现代中国历史发展的必然，是人民拥护和选择的结果。坚持党的领导，是（　　）", "options": [{"key": "A", "text": "党和国家的根本所在、命脉所在"}, {"key": "B", "text": "全国各族人民的利益所系、幸福所系"}, {"key": "C", "text": "中国特色社会主义最本质的特征"}, {"key": "D", "text": "中国特色社会主义制度的最大优势"}, {"key": "E", "text": "社会主义的本质所在"}], "answer": ["A", "B", "C", "D"], "module": "党的领导与从严治党", "tip": "坚持党的领导四定位：根本命脉、利益幸福、最本质特征、制度最大优势（排除E“社会主义的本质所在”）。"}, {"id": "M6", "type": "multi", "num": 6, "stem": "中国共产党的领导是中国特色社会主义最本质的特征，这一论断是由（　　）", "options": [{"key": "A", "text": "科学社会主义的理论逻辑所决定的"}, {"key": "B", "text": "中国特色社会主义产生与发展的历史逻辑所决定的"}, {"key": "C", "text": "中国特色社会主义迈向新征程的实践逻辑所决定的"}, {"key": "D", "text": "国际共产主义运动的格局所决定的"}, {"key": "E", "text": "人类社会发展的历史进程所决定的"}], "answer": ["A", "B", "C"], "module": "党的领导与从严治党", "tip": "三重逻辑口诀“理历实”：科学社会主义理论逻辑、历史逻辑、实践逻辑。"}, {"id": "M7", "type": "multi", "num": 7, "stem": "走中国特色社会主义政治发展道路，必须坚持的根本原则和核心所在\n是（　　）的有机统一", "options": [{"key": "A", "text": "坚持依法治国"}, {"key": "B", "text": "坚持人民民主专政"}, {"key": "C", "text": "坚持党的领导"}, {"key": "D", "text": "坚持人民当家作主"}, {"key": "E", "text": "坚持人民代表大会制度"}], "answer": ["A", "C", "D"], "module": "民主政治与依法治国", "tip": "三有机统一口诀“党民法”：依法治国、党的领导、人民当家作主（同多1）。"}, {"id": "M8", "type": "multi", "num": 8, "stem": "为什么国家能够治理高效？（　　）", "options": [{"key": "A", "text": "充分彰显人民的主体地位"}, {"key": "B", "text": "协调社会秩序有序进行"}, {"key": "C", "text": "有效调节国家政治关系"}, {"key": "D", "text": "把党的主张、国家意志、人民意愿紧密融合在一起"}, {"key": "E", "text": "始终把中国人民利益放在第一位"}], "answer": ["A", "C", "D", "E"], "module": "民主政治与依法治国", "tip": "国家治理高效四原因：人民主体地位、调节政治关系、三意愿融合、人民利益放第一位（排除B）。"}, {"id": "M9", "type": "multi", "num": 9, "stem": "构成中国特色社会主义法治道路的核心要义,并规定和确保着中国特色社会主义法治体系的制度属性和前进方向的是（　　）。", "options": [{"key": "A", "text": "以人民为中心"}, {"key": "B", "text": "党的领导"}, {"key": "C", "text": "中国特色社会主义制度"}, {"key": "D", "text": "中国特色社会主义法治理论"}, {"key": "E", "text": "中国特色社会主义理论体系"}], "answer": ["B", "C", "D"], "module": "民主政治与依法治国", "tip": "法治道路核心要义口诀“党制理”：党的领导、中国特色社会主义制度、中国特色社会主义法治理论。"}, {"id": "M10", "type": "multi", "num": 10, "stem": "坚持（　　）一体建设，全面推进科学立法、严格执法、公正司法、全民守法，全面推进国家各方面工作法治化。", "options": [{"key": "A", "text": "法治国家"}, {"key": "B", "text": "法治民族"}, {"key": "C", "text": "法治社会"}, {"key": "D", "text": "法治环境"}, {"key": "E", "text": "法治政府"}], "answer": ["A", "C", "E"], "module": "民主政治与依法治国", "tip": "法治一体建设口诀“国政社”：法治国家、法治政府、法治社会。"}, {"id": "M11", "type": "multi", "num": 11, "stem": "新时代深化国防和军队改革取得的重大成效有（　　）", "options": [{"key": "A", "text": "打破了长期实行的总部体制、大军区体制、大陆军体制"}, {"key": "B", "text": "形成了军委管总、战区主战、军种主建的新格局"}, {"key": "C", "text": "改变了长期以来陆战型、国土防御型的力量结构和兵力布势"}, {"key": "D", "text": "实现了我军组织架构和力量体系的整体性、革命性重塑"}, {"key": "E", "text": "新能源"}], "answer": ["A", "B", "C", "D", "E"], "module": "强军安全与一国两制", "tip": "【原题库勘误提示】原题库标准答案标为 ABCDE，其中 E 项“新能源”明显系录入错误；机考如照搬原题库请特别留意！核心成效为 ABCD 四项。"}, {"id": "M12", "type": "multi", "num": 12, "stem": "国家总体安全观（　　）", "options": [{"key": "A", "text": "以人民安全为宗旨"}, {"key": "B", "text": "以经济安全为根本"}, {"key": "C", "text": "以政治安全为根本"}, {"key": "D", "text": "以军事、文化、社会安全为保障"}, {"key": "E", "text": "以促进国际安全为依托"}], "answer": ["A", "C", "D", "E"], "module": "强军安全与一国两制", "tip": "总体安全观口诀：民宗、政本、军文社保、国际托（排除B“经济安全为根本”，经济安全是基础）。"}, {"id": "M13", "type": "multi", "num": 13, "stem": "在防范化解风险过程中，要建立健全（　　）", "options": [{"key": "A", "text": "决策风险评估机制"}, {"key": "B", "text": "风险研判机制"}, {"key": "C", "text": "风险预警机制"}, {"key": "D", "text": "风险防控协同机制"}, {"key": "E", "text": "风险防控责任机制"}], "answer": ["A", "B", "D", "E"], "module": "强军安全与一国两制", "tip": "防风险四机制口诀“评判协责”：决策评估、研判、防控协同、防控责任（排除C“风险预警机制”）。"}, {"id": "M14", "type": "multi", "num": 14, "stem": "人与自然和谐共生。当人类友好保护自然时，自然的回报是慷慨的；当人类粗暴掠夺自然时，自然的惩罚也是无情的。我们要深怀对自然的敬畏之心，（　　）构建人与自然和谐共生的地球家园。", "options": [{"key": "A", "text": "尊重自然"}, {"key": "B", "text": "顺应自然"}, {"key": "C", "text": "爱护自然"}, {"key": "D", "text": "保护自然"}, {"key": "E", "text": "改善自然"}], "answer": ["A", "B", "D"], "module": "文化自信与生态文明", "tip": "三自然口诀“尊顺保”：尊重自然、顺应自然、保护自然（排除爱护、改善）。"}, {"id": "M15", "type": "multi", "num": 15, "stem": "监督执纪“四种形态”包括（　　）", "options": [{"key": "A", "text": "经常开展批评和自我批评、约谈函询，让“红红脸、出出汗”成为常态"}, {"key": "B", "text": "让党纪轻处分、组织调整成为违纪处理的大多数"}, {"key": "C", "text": "让党纪重处分、重大职务调整的成为少数"}, {"key": "D", "text": "让严重违纪涉嫌违法立案审查的成为极少数"}, {"key": "E", "text": "让党纪轻处分、重大职务调整的成为少数"}], "answer": ["A", "B", "C", "D"], "module": "党的领导与从严治党", "tip": "监督执纪四种形态：常态→大多数→少数→极少数（排除E混搭项）。"}, {"id": "M16", "type": "multi", "num": 16, "stem": "全党同志特别是高级干部要加强党性锻炼，不断提高政治觉悟和政治能力，把（　　）作为根本政治担当，永葆共产党人政治本色。", "options": [{"key": "A", "text": "对党忠诚"}, {"key": "B", "text": "为党分忧"}, {"key": "C", "text": "为党尽职"}, {"key": "D", "text": "为民造福"}, {"key": "E", "text": "为民请命"}], "answer": ["A", "B", "C", "D"], "module": "党的领导与从严治党", "tip": "根本政治担当口诀“忠忧职福”：对党忠诚、为党分忧、为党尽职、为民造福（排除E“为民请命”）。"}, {"id": "M17", "type": "multi", "num": 17, "stem": "共同富裕是中国式现代化的重要特征,体现在以下方面（　　）", "options": [{"key": "A", "text": "追求共同富裕贯穿于中国式现代化道路形成和拓展的历史过程"}, {"key": "B", "text": "追求共同富裕体现在中国式现代化不断丰富发展的奋斗目标中"}, {"key": "C", "text": "追求共同富裕明确了走中国式现代化道路的必然要求"}, {"key": "D", "text": "追求共同富裕彰显中国式现代化道路的阶级立场"}, {"key": "E", "text": "追求共同富裕彰显中国式现代化道路的深厚文化底蕴"}], "answer": ["A", "B", "C", "E"], "module": "以人民为中心与民生", "tip": "共同富裕四体现：历史过程、奋斗目标、必然要求、深厚文化底蕴（排除D“阶级立场”）。"}, {"id": "M18", "type": "multi", "num": 18, "stem": "加快完善社会主义市场经济体制，我们需要（　　）", "options": [{"key": "A", "text": "毫不动摇巩固和发展非公有制经济"}, {"key": "B", "text": "毫不动摇鼓励、支持、引导非公有制经济"}, {"key": "C", "text": "激发全社会创新创业活力"}, {"key": "D", "text": "实施积极的货币政策"}, {"key": "E", "text": "实施积极的财政政策"}], "answer": ["B", "C", "E"], "module": "经济建设与深化改革", "tip": "市场经济体制三举措：鼓励支持引导非公、激发创新创业活力、积极财政政策（排除A动词错、D积极货币政策错）。"}, {"id": "M19", "type": "multi", "num": 19, "stem": "建设现代化经济体系的重点举措包含（　　）", "options": [{"key": "A", "text": "大力发展实体经济"}, {"key": "B", "text": "大力发展虚拟经济"}, {"key": "C", "text": "实施“一带一路”战略"}, {"key": "D", "text": "实施乡村振兴战略"}, {"key": "E", "text": "着力发展开放型经济"}], "answer": ["A", "D", "E"], "module": "经济建设与深化改革", "tip": "现代化经济体系重点举措：实体经济、乡村振兴、开放型经济（排除虚拟经济、一带一路战略）。"}, {"id": "M20", "type": "multi", "num": 20, "stem": "中国特色社会主义制度是一个严密完整的科学制度体系，起四梁八柱作用的是根本制度、基本制度、重要制度,包括（　　）等制度", "options": [{"key": "A", "text": "人民代表大会制度"}, {"key": "B", "text": "马克思主义在意识形态领域指导地位的制度"}, {"key": "C", "text": "统筹城乡的民生保障制度"}, {"key": "D", "text": "共建共治共享的社会治理制度"}, {"key": "E", "text": "以公有制为主体、多种所有制经济共同发展的基本经济制度"}], "answer": ["A", "B", "C", "D", "E"], "module": "党的领导与从严治党", "tip": "四梁八柱制度体系：人大、意识形态、民生保障、社会治理、基本经济制度（全选 ABCDE）。"}, {"id": "M21", "type": "multi", "num": 21, "stem": "在全面深化改革中，我国提出了一系列放活民间投资的普惠政策，如保障民企平等使用土地、减免税收等。实施这些政策的目的是（　　）", "options": [{"key": "A", "text": "保证各种所有制经济依法平等使用生产要素"}, {"key": "B", "text": "鼓励所有民企建立现代企业制度"}, {"key": "C", "text": "保证各种所有制经济公开公平公正参与市场竞争"}, {"key": "D", "text": "允许各种所有制经济实行企业员工持股"}, {"key": "E", "text": "鼓励国有企业建立现代企业制度"}], "answer": ["A", "C"], "module": "经济建设与深化改革", "tip": "民间投资普惠政策两目的：依法平等使用生产要素 + 公开公平公正参与市场竞争。"}, {"id": "M22", "type": "multi", "num": 22, "stem": "“一带一路”战略包括五个方面的主要内容：政策沟通和（　　）", "options": [{"key": "A", "text": "设施联通"}, {"key": "B", "text": "产业互通"}, {"key": "C", "text": "贸易畅通"}, {"key": "D", "text": "资金融通"}, {"key": "E", "text": "民心相通"}], "answer": ["A", "C", "D", "E"], "module": "外交与人类命运共同体", "tip": "“一带一路”五通口诀“政设贸资民”：政策沟通 + 设施联通、贸易畅通、资金融通、民心相通（排除B“产业互通”）。"}, {"id": "M23", "type": "multi", "num": 23, "stem": "全面深化改革中，要处理好的几大关系是（　　）", "options": [{"key": "A", "text": "解放思想和实事求是的关系"}, {"key": "B", "text": "胆子要大和整体推进的关系"}, {"key": "C", "text": "改革、发展、稳定的关系"}, {"key": "D", "text": "行政命令和群众探索的关系"}, {"key": "E", "text": "顶层设计和摸着石头过河的关系"}], "answer": ["A", "C", "E"], "module": "经济建设与深化改革", "tip": "深改三关系口诀“解实、改发稳、顶石”：解放思想实事求是、改革发展稳定、顶层设计摸着石头过河。"}, {"id": "M24", "type": "multi", "num": 24, "stem": "我国推进“一带一路”建设旨在（　　）", "options": [{"key": "A", "text": "统筹国内国际两个大局"}, {"key": "B", "text": "促进沿线各国共同繁荣"}, {"key": "C", "text": "打造开放、包容、均衡、普惠的区域经济合作架构"}, {"key": "D", "text": "为中国争取更多的经济利益"}, {"key": "E", "text": "探索国际合作及全球治理新模式"}], "answer": ["A", "B", "C", "E"], "module": "外交与人类命运共同体", "tip": "“一带一路”建设旨在：统筹两个大局、沿线共同繁荣、合作架构、全球治理新模式（排除D“为中国争取更多经济利益”）。"}, {"id": "M25", "type": "multi", "num": 25, "stem": "要化解人与自然、人与人、人与社会的各种矛盾，必须依靠文化的（　　）作用。", "options": [{"key": "A", "text": "熏陶"}, {"key": "B", "text": "教化"}, {"key": "C", "text": "激励"}, {"key": "D", "text": "基础"}, {"key": "E", "text": "调节"}], "answer": ["A", "B", "C"], "module": "文化自信与生态文明", "tip": "文化三大作用口诀“熏教激”：熏陶、教化、激励（排除基础、调节）。"}, {"id": "M26", "type": "multi", "num": 26, "stem": "建设社会主义文化强国，要求我们（　　）", "options": [{"key": "A", "text": "培养具有高度文化素养、高度文化自信的国民"}, {"key": "B", "text": "大力发展文化事业和文化产业"}, {"key": "C", "text": "提高文化软实力"}, {"key": "D", "text": "加强国际传播能力建设，构建对外话语体系"}, {"key": "E", "text": "推动中华传统文化的创造性转化和创新性发展"}], "answer": ["A", "B", "C", "D"], "module": "文化自信与生态文明", "tip": "文化强国四要求：素养自信、文化事业产业、文化软实力、国际传播对外话语体系（原题库不含E）。"}, {"id": "M27", "type": "multi", "num": 27, "stem": "加强和创新社会治理的措施包括（　　）。", "options": [{"key": "A", "text": "创新社会治理体制"}, {"key": "B", "text": "改进社会治理方式"}, {"key": "C", "text": "加强社会心理服务体系建设"}, {"key": "D", "text": "加强社区治理体系建设"}, {"key": "E", "text": "丰富社区治理参与形式"}], "answer": ["A", "B", "C", "D"], "module": "以人民为中心与民生", "tip": "社会治理四措施：创新体制、改进方式、社会心理服务体系、社区治理体系（原题库不含E）。"}, {"id": "M28", "type": "multi", "num": 28, "stem": "我国提高和改善民生的路径包括（　　）。", "options": [{"key": "A", "text": "优先发展教育事业"}, {"key": "B", "text": "抓好就业工作"}, {"key": "C", "text": "促进收入分配更合理、更有序"}, {"key": "D", "text": "加强社会保障体系建设"}, {"key": "E", "text": "提高公共服务水平"}], "answer": ["A", "B", "C", "D"], "module": "以人民为中心与民生", "tip": "改善民生四路径口诀“教就分保”：教育、就业、收入分配、社会保障体系（原题库不含E）。"}, {"id": "M29", "type": "multi", "num": 29, "stem": "我国将从轻度老龄化进入中度老龄化阶段，主要表现为（　　）。", "options": [{"key": "A", "text": "老年人口数量最多"}, {"key": "B", "text": "老龄化速度最快"}, {"key": "C", "text": "人口老龄化效益最好"}, {"key": "D", "text": "应对人口老龄化任务最重"}, {"key": "E", "text": "老龄化人口需求更多"}], "answer": ["A", "B", "D"], "module": "以人民为中心与民生", "tip": "老龄化三最口诀“数最多、速最快、任最重”：老年人口数量最多、速度最快、应对任务最重。"}, {"id": "M30", "type": "multi", "num": 30, "stem": "关于保障和改善民生，总书记说要谨防三个“陷阱”，分别是（　　）", "options": [{"key": "A", "text": "修昔底德陷阱"}, {"key": "B", "text": "中等收入陷阱"}, {"key": "C", "text": "福利国家陷阱"}, {"key": "D", "text": "贫困陷阱"}, {"key": "E", "text": "流动性陷阱"}], "answer": ["B", "C", "D"], "module": "以人民为中心与民生", "tip": "民生三陷阱口诀“中福贫”：中等收入陷阱、福利国家陷阱、贫困陷阱（排除修昔底德/流动性陷阱）。"}];
+
+    const STORAGE_KEY = "xishixiang_2026_quiz_v1";
+
+    const state = {
+      mode: "sequential", // sequential | random | mistakes | exam
+      typeFilter: "all",  // all | single | multi | starred
+      moduleFilter: "all",
+      autoNext: false,
+      records: {},        // { [id]: { selected: string[], graded: boolean, correct: boolean } }
+      mistakes: [],       // string[] of question IDs
+      stars: [],          // string[] of question IDs
+      streak: 0,
+      deck: [],           // array of question IDs in current view
+      currentIndex: 0,
+      // Exam mode ephemeral state
+      examDeck: [],
+      examAnswers: {},    // { [id]: string[] }
+      examSubmitted: false,
+      examSeconds: 0,
+      examTimerId: null
+    };
+
+    const byId = Object.fromEntries(BANK.map(q => [q.id, q]));
+
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.records = parsed.records || {};
+          state.mistakes = Array.isArray(parsed.mistakes) ? parsed.mistakes : [];
+          state.stars = Array.isArray(parsed.stars) ? parsed.stars : [];
+          state.streak = Number(parsed.streak) || 0;
+          state.autoNext = Boolean(parsed.autoNext);
+        }
+      } catch (e) {
+        // Ignore storage restrictions in sandbox
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          records: state.records,
+          mistakes: state.mistakes,
+          stars: state.stars,
+          streak: state.streak,
+          autoNext: state.autoNext
+        }));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    let modalCallback = null;
+    function openModal(title, message, confirmLabel, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      document.getElementById("modalConfirmBtn").textContent = confirmLabel;
+      modalCallback = onConfirm;
+      document.getElementById("confirmModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("confirmModal").classList.remove("open");
+      modalCallback = null;
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function sameAnswer(sel, ans) {
+      if (!sel || sel.length !== ans.length) return false;
+      const a = sel.slice().sort().join("");
+      const b = ans.slice().sort().join("");
+      return a === b;
+    }
+
+    function stopExamTimer() {
+      if (state.examTimerId) {
+        clearInterval(state.examTimerId);
+        state.examTimerId = null;
+      }
+    }
+
+    function startExamSession() {
+      stopExamTimer();
+      const singles = shuffleArray(BANK.filter(q => q.type === "single")).slice(0, 20);
+      const multis = shuffleArray(BANK.filter(q => q.type === "multi")).slice(0, 10);
+      state.examDeck = [...singles, ...multis].map(q => q.id);
+      state.examAnswers = {};
+      state.examSubmitted = false;
+      state.examSeconds = 0;
+      state.deck = state.examDeck.slice();
+      state.currentIndex = 0;
+      updateTimerDisplay();
+      state.examTimerId = setInterval(() => {
+        state.examSeconds += 1;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(state.examSeconds / 60)).padStart(2, "0");
+      const s = String(state.examSeconds % 60).padStart(2, "0");
+      document.getElementById("examTimerText").textContent = `${m}:${s}`;
+    }
+
+    function rebuildDeck(preserveCurrentId) {
+      if (state.mode === "exam") {
+        state.deck = state.examDeck.slice();
+        if (state.currentIndex >= state.deck.length) state.currentIndex = 0;
+        return;
+      }
+      let list = BANK.slice();
+      if (state.mode === "mistakes") {
+        const set = new Set(state.mistakes);
+        list = list.filter(q => set.has(q.id));
+      }
+      if (state.typeFilter === "single") {
+        list = list.filter(q => q.type === "single");
+      } else if (state.typeFilter === "multi") {
+        list = list.filter(q => q.type === "multi");
+      } else if (state.typeFilter === "starred") {
+        const starSet = new Set(state.stars);
+        list = list.filter(q => starSet.has(q.id));
+      }
+      if (state.moduleFilter !== "all") {
+        list = list.filter(q => q.module === state.moduleFilter);
+      }
+
+      let ids = list.map(q => q.id);
+      if (state.mode === "random") {
+        ids = shuffleArray(ids);
+      }
+      state.deck = ids;
+      if (preserveCurrentId && ids.includes(preserveCurrentId)) {
+        state.currentIndex = ids.indexOf(preserveCurrentId);
+      } else {
+        state.currentIndex = 0;
+      }
+    }
+
+    function getActiveQuestion() {
+      if (!state.deck.length) return null;
+      const idx = Math.max(0, Math.min(state.currentIndex, state.deck.length - 1));
+      state.currentIndex = idx;
+      return byId[state.deck[idx]] || null;
+    }
+
+    function selectOption(optKey) {
+      const q = getActiveQuestion();
+      if (!q) return;
+
+      if (state.mode === "exam") {
+        if (state.examSubmitted) return;
+        const cur = state.examAnswers[q.id] ? state.examAnswers[q.id].slice() : [];
+        if (q.type === "single") {
+          state.examAnswers[q.id] = [optKey];
+        } else {
+          const i = cur.indexOf(optKey);
+          if (i >= 0) cur.splice(i, 1);
+          else cur.push(optKey);
+          state.examAnswers[q.id] = cur.sort();
+        }
+        render();
+        return;
+      }
+
+      const rec = state.records[q.id] || { selected: [], graded: false, correct: false };
+      if (rec.graded) return;
+
+      if (q.type === "single") {
+        rec.selected = [optKey];
+        state.records[q.id] = rec;
+        gradeCurrentPractice();
+      } else {
+        const i = rec.selected.indexOf(optKey);
+        if (i >= 0) rec.selected.splice(i, 1);
+        else rec.selected.push(optKey);
+        rec.selected.sort();
+        state.records[q.id] = rec;
+        render();
+      }
+    }
+
+    function gradeCurrentPractice() {
+      const q = getActiveQuestion();
+      if (!q || state.mode === "exam") return;
+      const rec = state.records[q.id];
+      if (!rec || !rec.selected.length) {
+        showToast("请先选择至少一个选项");
+        return;
+      }
+      const ok = sameAnswer(rec.selected, q.answer);
+      rec.graded = true;
+      rec.correct = ok;
+      state.records[q.id] = rec;
+
+      if (ok) {
+        state.streak += 1;
+      } else {
+        state.streak = 0;
+        if (!state.mistakes.includes(q.id)) {
+          state.mistakes.push(q.id);
+        }
+      }
+      saveProgress();
+      render();
+
+      if (ok && state.autoNext && state.currentIndex < state.deck.length - 1) {
+        setTimeout(() => {
+          if (getActiveQuestion()?.id === q.id && state.currentIndex < state.deck.length - 1) {
+            state.currentIndex += 1;
+            render();
+          }
+        }, 420);
+      }
+    }
+
+    function redoCurrentQuestion() {
+      const q = getActiveQuestion();
+      if (!q || state.mode === "exam") return;
+      delete state.records[q.id];
+      saveProgress();
+      render();
+    }
+
+    function removeFromMistakes(id) {
+      state.mistakes = state.mistakes.filter(x => x !== id);
+      saveProgress();
+      showToast("已移出错题本");
+      if (state.mode === "mistakes") {
+        rebuildDeck();
+      }
+      render();
+    }
+
+    function toggleStar(id) {
+      const idx = state.stars.indexOf(id);
+      if (idx >= 0) {
+        state.stars.splice(idx, 1);
+        showToast("已取消收藏");
+      } else {
+        state.stars.push(id);
+        showToast("已加入收藏");
+      }
+      saveProgress();
+      if (state.typeFilter === "starred") {
+        rebuildDeck();
+      }
+      render();
+    }
+
+    function submitExam() {
+      stopExamTimer();
+      state.examSubmitted = true;
+      // Add wrong exam answers into mistake notebook automatically
+      let added = 0;
+      state.examDeck.forEach(id => {
+        const q = byId[id];
+        const sel = state.examAnswers[id] || [];
+        if (!sameAnswer(sel, q.answer) && !state.mistakes.includes(id)) {
+          state.mistakes.push(id);
+          added += 1;
+        }
+      });
+      saveProgress();
+      if (added > 0) {
+        showToast(`已交卷，${added} 道错题已自动收录至错题本`);
+      } else {
+        showToast("已交卷");
+      }
+      render();
+    }
+
+    function computeExamSummary() {
+      let score = 0;
+      let correctCount = 0;
+      let singleCorrect = 0;
+      let multiCorrect = 0;
+      state.examDeck.forEach(id => {
+        const q = byId[id];
+        const sel = state.examAnswers[id] || [];
+        if (sameAnswer(sel, q.answer)) {
+          correctCount += 1;
+          if (q.type === "single") {
+            score += 3;
+            singleCorrect += 1;
+          } else {
+            score += 4;
+            multiCorrect += 1;
+          }
+        }
+      });
+      return { score, correctCount, total: state.examDeck.length, singleCorrect, multiCorrect };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    const ICON_CHECK = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const ICON_X = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+    const ICON_STAR = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+    const ICON_STAR_FILLED = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+
+    function renderQuestionArea() {
+      const area = document.getElementById("questionArea");
+      const filterStrip = document.getElementById("filterStrip");
+      const examBar = document.getElementById("examTimerBar");
+      const shuffleBtn = document.getElementById("shuffleAgainBtn");
+
+      filterStrip.style.display = state.mode === "exam" ? "none" : "flex";
+      shuffleBtn.style.display = state.mode === "random" ? "inline-flex" : "none";
+      examBar.classList.toggle("visible", state.mode === "exam" && !state.examSubmitted);
+
+      // Exam summary banner if submitted and viewing summary (-1)
+      if (state.mode === "exam" && state.examSubmitted && state.currentIndex === -1) {
+        const s = computeExamSummary();
+        const mins = Math.floor(state.examSeconds / 60);
+        const secs = state.examSeconds % 60;
+        area.innerHTML = `
+          <div class="exam-result">
+            <h2>模拟考成绩单</h2>
+            <p>本次模拟考用时 ${mins} 分 ${secs} 秒，所有错题已自动加入错题本，可随时点击右侧答题卡逐题复盘。</p>
+            <div class="score-strip">
+              <div>
+                <div class="score-cell-val ${s.score >= 60 ? "ok" : "seal"}">${s.score} 分</div>
+                <div class="score-cell-lbl">总分（满分 100）</div>
+              </div>
+              <div>
+                <div class="score-cell-val">${s.singleCorrect} / 20</div>
+                <div class="score-cell-lbl">单选题答对</div>
+              </div>
+              <div>
+                <div class="score-cell-val">${s.multiCorrect} / 10</div>
+                <div class="score-cell-lbl">多选题答对</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="reviewExamBtn">逐题复盘</button>
+              <button type="button" class="btn" id="restartExamBtn">再考一套新卷</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("reviewExamBtn").addEventListener("click", () => {
+          state.currentIndex = 0;
+          render();
+        });
+        document.getElementById("restartExamBtn").addEventListener("click", () => {
+          startExamSession();
+          render();
+        });
+        return;
+      }
+
+      const q = getActiveQuestion();
+      if (!q) {
+        const isMistakeMode = state.mode === "mistakes";
+        const isStarred = state.typeFilter === "starred";
+        const title = isMistakeMode ? "错题本目前为空" : isStarred ? "还没有收藏题目" : "当前筛选条件下没有题目";
+        const desc = isMistakeMode
+          ? "答错的题目会自动收录到这里，也可以回到顺序刷题继续练习。"
+          : isStarred
+          ? "做题时点击「收藏」或按 S 键，就能把易忘考点存到这里集中复习。"
+          : "请切换题型或主题模块筛选条件。";
+        area.innerHTML = `
+          <div class="empty-state">
+            <h2>${title}</h2>
+            <p>${desc}</p>
+            <button type="button" class="btn btn-primary" id="backToAllBtn">回到全部题库</button>
+          </div>
+        `;
+        document.getElementById("backToAllBtn").addEventListener("click", () => {
+          state.mode = "sequential";
+          state.typeFilter = "all";
+          state.moduleFilter = "all";
+          document.getElementById("moduleFilter").value = "all";
+          rebuildDeck();
+          render();
+        });
+        return;
+      }
+
+      const isExam = state.mode === "exam";
+      const rec = isExam
+        ? {
+            selected: state.examAnswers[q.id] || [],
+            graded: state.examSubmitted,
+            correct: state.examSubmitted ? sameAnswer(state.examAnswers[q.id] || [], q.answer) : false
+          }
+        : (state.records[q.id] || { selected: [], graded: false, correct: false });
+
+      const isStarred = state.stars.includes(q.id);
+      const isMistake = state.mistakes.includes(q.id);
+      const origLabel = `${q.type === "single" ? "原单选" : "原多选"} 第 ${q.num} 题`;
+      const isErratum = q.id === "M11";
+
+      const optionsHtml = q.options.map(opt => {
+        const isSel = rec.selected.includes(opt.key);
+        const isAns = q.answer.includes(opt.key);
+        let cls = "option-row";
+        let iconHtml = "";
+        if (rec.graded) {
+          if (isAns && isSel) {
+            cls += " is-correct";
+            iconHtml = `<span class="opt-state-icon" style="color:var(--correct)">${ICON_CHECK}</span>`;
+          } else if (isAns && !isSel) {
+            cls += " is-missed";
+            iconHtml = `<span class="opt-state-icon" style="color:var(--correct)">${ICON_CHECK}</span>`;
+          } else if (!isAns && isSel) {
+            cls += " is-wrong";
+            iconHtml = `<span class="opt-state-icon" style="color:var(--seal)">${ICON_X}</span>`;
+          }
+        } else if (isSel) {
+          cls += " selected";
+        }
+        return `
+          <button type="button" class="${cls}" data-opt="${opt.key}" ${rec.graded ? "disabled" : ""}>
+            <span class="opt-key">${opt.key}</span>
+            <span class="opt-text">${escapeHtml(opt.text)}</span>
+            ${iconHtml}
+          </button>
+        `;
+      }).join("");
+
+      const feedbackHtml = rec.graded ? `
+        <div class="feedback-box visible">
+          <div class="feedback-head">
+            <span class="verdict ${rec.correct ? "ok" : "bad"}">
+              ${rec.correct ? ICON_CHECK + " 回答正确" : ICON_X + " 回答有误"}
+            </span>
+            <span class="answer-line">
+              标准答案：<strong>${q.answer.join("")}</strong>
+              ${!rec.correct && rec.selected.length ? `　你的选择：<strong>${rec.selected.join("")}</strong>` : ""}
+            </span>
+          </div>
+          <div class="tip-panel ${isErratum ? "warn" : ""}">
+            <span class="tip-label">${isErratum ? "题库勘误" : "记忆锚点"}</span>${escapeHtml(q.tip)}
+          </div>
+        </div>
+      ` : "";
+
+      const canSubmitMulti = !isExam && q.type === "multi" && !rec.graded;
+      const showNext = state.currentIndex < state.deck.length - 1;
+
+      area.innerHTML = `
+        <div class="q-meta">
+          <div class="q-tags">
+            <span class="type-badge ${q.type === "multi" ? "multi" : ""}">${q.type === "single" ? "单选题" : "多选题"}</span>
+            <span class="q-index">${state.currentIndex + 1} / ${state.deck.length}</span>
+            <span class="module-label">${escapeHtml(q.module)}</span>
+          </div>
+          <span class="orig-id">${origLabel}</span>
+        </div>
+
+        <p class="q-stem">${escapeHtml(q.stem)}</p>
+
+        <div class="options-list" id="optionsList">
+          ${optionsHtml}
+        </div>
+
+        ${feedbackHtml}
+
+        <div class="action-bar">
+          <div class="action-left">
+            <button type="button" class="btn" id="prevBtn" ${state.currentIndex === 0 ? "disabled" : ""}>上一题</button>
+            <button type="button" class="btn btn-star ${isStarred ? "active" : ""}" id="starBtn">
+              ${isStarred ? ICON_STAR_FILLED : ICON_STAR}
+              ${isStarred ? "已收藏" : "收藏"}
+            </button>
+            ${!isExam && rec.graded ? `<button type="button" class="btn btn-ghost" id="redoBtn">重做本题</button>` : ""}
+            ${!isExam && isMistake ? `<button type="button" class="btn btn-ghost" id="clearMistakeBtn">移出错题本</button>` : ""}
+            ${isExam && state.examSubmitted ? `<button type="button" class="btn btn-ghost" id="showScoreBtn">查看成绩单</button>` : ""}
+          </div>
+          <div class="action-right">
+            ${canSubmitMulti ? `<button type="button" class="btn btn-primary" id="submitMultiBtn">提交答案</button>` : ""}
+            ${showNext ? `<button type="button" class="btn ${!canSubmitMulti ? "btn-primary" : ""}" id="nextBtn">下一题</button>` : ""}
+            ${!showNext && isExam && !state.examSubmitted ? `<button type="button" class="btn btn-primary" id="finishExamBottomBtn">交卷评分</button>` : ""}
+          </div>
+        </div>
+      `;
+
+      area.querySelectorAll(".option-row").forEach(btn => {
+        btn.addEventListener("click", () => selectOption(btn.dataset.opt));
+      });
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          render();
+        }
+      });
+      document.getElementById("starBtn").addEventListener("click", () => toggleStar(q.id));
+
+      const redoBtn = document.getElementById("redoBtn");
+      if (redoBtn) redoBtn.addEventListener("click", redoCurrentQuestion);
+
+      const clearMistakeBtn = document.getElementById("clearMistakeBtn");
+      if (clearMistakeBtn) clearMistakeBtn.addEventListener("click", () => removeFromMistakes(q.id));
+
+      const showScoreBtn = document.getElementById("showScoreBtn");
+      if (showScoreBtn) showScoreBtn.addEventListener("click", () => {
+        state.currentIndex = -1;
+        render();
+      });
+
+      const submitMultiBtn = document.getElementById("submitMultiBtn");
+      if (submitMultiBtn) submitMultiBtn.addEventListener("click", gradeCurrentPractice);
+
+      const nextBtn = document.getElementById("nextBtn");
+      if (nextBtn) nextBtn.addEventListener("click", () => {
+        state.currentIndex += 1;
+        render();
+      });
+
+      const finishBottom = document.getElementById("finishExamBottomBtn");
+      if (finishBottom) finishBottom.addEventListener("click", promptSubmitExam);
+    }
+
+    function renderSideRail() {
+      const grid = document.getElementById("sheetGrid");
+      const isExam = state.mode === "exam";
+      const total = state.deck.length;
+
+      let answered = 0;
+      let correct = 0;
+      const cellsHtml = state.deck.map((id, idx) => {
+        let cls = "sheet-cell";
+        if (idx === state.currentIndex) cls += " current";
+        if (state.stars.includes(id)) cls += " starred";
+
+        if (isExam) {
+          const sel = state.examAnswers[id] || [];
+          if (state.examSubmitted) {
+            answered += sel.length ? 1 : 0;
+            if (sameAnswer(sel, byId[id].answer)) {
+              cls += " correct";
+              correct += 1;
+            } else {
+              cls += " wrong";
+            }
+          } else if (sel.length) {
+            cls += " answered";
+            answered += 1;
+          }
+        } else {
+          const rec = state.records[id];
+          if (rec && rec.graded) {
+            answered += 1;
+            if (rec.correct) {
+              cls += " correct";
+              correct += 1;
+            } else {
+              cls += " wrong";
+            }
+          }
+        }
+        return `<button type="button" class="${cls}" data-idx="${idx}" aria-label="第 ${idx + 1} 题">${idx + 1}</button>`;
+      }).join("");
+
+      grid.innerHTML = cellsHtml;
+      grid.querySelectorAll(".sheet-cell").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.currentIndex = Number(btn.dataset.idx);
+          document.getElementById("sideRail").classList.remove("open");
+          render();
+        });
+      });
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("statAnswered").textContent = `${answered} / ${total}`;
+      if (isExam && !state.examSubmitted) {
+        document.getElementById("statAccuracy").textContent = "交卷后显示";
+      } else {
+        const denom = isExam && state.examSubmitted ? total : answered;
+        document.getElementById("statAccuracy").textContent = denom > 0 ? `${Math.round((correct / denom) * 100)}%` : "—";
+      }
+      document.getElementById("statStreak").textContent = String(state.streak);
+      document.getElementById("mistakeCount").textContent = String(state.mistakes.length);
+      document.getElementById("starCount").textContent = String(state.stars.length);
+      document.getElementById("toggleAutoNextBtn").textContent = `答对自动下一题：${state.autoNext ? "开" : "关"}`;
+      document.getElementById("railTitle").textContent = isExam ? "模拟考答题卡（30题）" : "答题卡";
+    }
+
+    function renderNavState() {
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === state.mode);
+      });
+      document.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.type === state.typeFilter);
+      });
+    }
+
+    function render() {
+      renderNavState();
+      renderQuestionArea();
+      renderSideRail();
+    }
+
+    function promptSubmitExam() {
+      const answeredCount = state.examDeck.filter(id => (state.examAnswers[id] || []).length > 0).length;
+      const unanswered = state.examDeck.length - answeredCount;
+      const msg = unanswered > 0
+        ? `还有 ${unanswered} 道题未作答，确认现在交卷评分吗？`
+        : "全部 30 道题已作答，确认交卷查看成绩吗？";
+      openModal("确认交卷", msg, "立即交卷", () => {
+        state.currentIndex = -1;
+        submitExam();
+      });
+    }
+
+    function initControls() {
+      // Populate module dropdown
+      const mods = [...new Set(BANK.map(q => q.module))];
+      const select = document.getElementById("moduleFilter");
+      mods.forEach(m => {
+        const count = BANK.filter(q => q.module === m).length;
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = `${m}（${count}题）`;
+        select.appendChild(opt);
+      });
+
+      select.addEventListener("change", () => {
+        state.moduleFilter = select.value;
+        rebuildDeck();
+        render();
+      });
+
+      // Mode buttons
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const nextMode = btn.dataset.mode;
+          if (nextMode === state.mode && nextMode !== "exam") return;
+          if (state.mode === "exam" && nextMode !== "exam") {
+            stopExamTimer();
+          }
+          state.mode = nextMode;
+          if (nextMode === "exam") {
+            startExamSession();
+          } else {
+            rebuildDeck();
+          }
+          render();
+        });
+      });
+
+      // Type filter buttons
+      document.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.typeFilter = btn.dataset.type;
+          rebuildDeck();
+          render();
+        });
+      });
+
+      // Reshuffle
+      document.getElementById("shuffleAgainBtn").addEventListener("click", () => {
+        rebuildDeck();
+        showToast("已重新随机打乱题序");
+        render();
+      });
+
+      // Exam finish button
+      document.getElementById("finishExamBtn").addEventListener("click", promptSubmitExam);
+
+      // Auto-next toggle
+      document.getElementById("toggleAutoNextBtn").addEventListener("click", () => {
+        state.autoNext = !state.autoNext;
+        saveProgress();
+        renderSideRail();
+        showToast(state.autoNext ? "已开启：答对自动跳下一题" : "已关闭自动跳题");
+      });
+
+      // Reset progress
+      document.getElementById("resetProgressBtn").addEventListener("click", () => {
+        openModal(
+          "清空刷题进度",
+          "将清除所有已答记录、连对数和错题本（收藏的题目会保留）。确认继续吗？",
+          "清空进度",
+          () => {
+            state.records = {};
+            state.mistakes = [];
+            state.streak = 0;
+            saveProgress();
+            if (state.mode === "mistakes") rebuildDeck();
+            render();
+            showToast("已清空刷题进度");
+          }
+        );
+      });
+
+      // Mobile drawer
+      document.getElementById("openRailBtn").addEventListener("click", () => {
+        document.getElementById("sideRail").classList.add("open");
+      });
+      document.getElementById("closeRailBtn").addEventListener("click", () => {
+        document.getElementById("sideRail").classList.remove("open");
+      });
+
+      // Modal events
+      document.getElementById("modalCancelBtn").addEventListener("click", closeModal);
+      document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+        const cb = modalCallback;
+        closeModal();
+        if (cb) cb();
+      });
+      document.getElementById("confirmModal").addEventListener("click", e => {
+        if (e.target.id === "confirmModal") closeModal();
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener("keydown", e => {
+        if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+        if (document.getElementById("confirmModal").classList.contains("open")) {
+          if (e.key === "Escape") closeModal();
+          return;
+        }
+        const key = e.key.toUpperCase();
+        const q = getActiveQuestion();
+        if (!q) return;
+
+        if (["A", "B", "C", "D", "E"].includes(key)) {
+          if (q.options.some(o => o.key === key)) {
+            selectOption(key);
+          }
+          return;
+        }
+        if (["1", "2", "3", "4", "5"].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          if (q.options[idx]) selectOption(q.options[idx].key);
+          return;
+        }
+        if (e.key === "ArrowLeft") {
+          if (state.currentIndex > 0) {
+            state.currentIndex -= 1;
+            render();
+          }
+        } else if (e.key === "ArrowRight") {
+          if (state.currentIndex < state.deck.length - 1) {
+            state.currentIndex += 1;
+            render();
+          }
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          if (state.mode !== "exam") {
+            const rec = state.records[q.id];
+            if (q.type === "multi" && rec && !rec.graded && rec.selected.length > 0) {
+              gradeCurrentPractice();
+              return;
+            }
+          }
+          if (state.currentIndex < state.deck.length - 1) {
+            state.currentIndex += 1;
+            render();
+          }
+        } else if (key === "S") {
+          toggleStar(q.id);
+        }
+      });
+    }
+
+    loadSaved();
+    initControls();
+    rebuildDeck();
+    render();
+  </script>
+</body>
+</html>

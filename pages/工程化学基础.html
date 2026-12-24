@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工程化学基础 · 期末模拟刷题与考点工作台</title>
+  <style>
+    :root {
+      --paper: #F6F8F9;
+      --surface: #FFFFFF;
+      --surface-alt: #EEF3F5;
+      --border: #D4DEE4;
+      --border-strong: #A9BCC7;
+      --ink: #12202B;
+      --ink-muted: #4A6070;
+      --cobalt: #0E5A6D;
+      --cobalt-deep: #094150;
+      --cobalt-soft: #E6F2F5;
+      --emerald: #1D6F52;
+      --emerald-soft: #E7F5EF;
+      --copper: #B4532A;
+      --copper-soft: #FBF0EB;
+      --amber: #9A6700;
+      --amber-soft: #FEF7E4;
+      --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Noto Serif SC", "Songti SC", Georgia, serif;
+      --radius: 6px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: transparent;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      padding: 6px 13px;
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover { color: var(--ink); }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--cobalt);
+      font-weight: 600;
+      border-color: var(--border);
+    }
+
+    .topbar-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .stat-pill strong { color: var(--cobalt); font-weight: 700; }
+
+    /* Main Workspace Layout */
+    .workspace {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Left Rail: Answer Sheet Grid */
+    .sidebar {
+      position: sticky;
+      top: 68px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      max-height: calc(100vh - 88px);
+      overflow-y: auto;
+    }
+
+    .sidebar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .sidebar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .progress-bar-wrap {
+      height: 6px;
+      background: var(--surface-alt);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--cobalt);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .filter-select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--paper);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .grid-section-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin: 10px 0 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+
+    .q-cell {
+      height: 30px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-cell:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .q-cell.current { border: 2px solid var(--cobalt); color: var(--cobalt); background: var(--cobalt-soft); }
+    .q-cell.correct { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+    .q-cell.wrong { background: var(--copper-soft); border-color: var(--copper); color: var(--copper); }
+    .q-cell.marked::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .legend-item { display: flex; align-items: center; gap: 4px; }
+    .dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+    .dot-ok { background: var(--emerald-soft); border: 1px solid var(--emerald); }
+    .dot-err { background: var(--copper-soft); border: 1px solid var(--copper); }
+    .dot-mk { background: var(--amber); border-radius: 50%; }
+
+    .sidebar-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* Main Question Sheet */
+    .exam-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      min-height: 520px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .badge-type { background: var(--cobalt-soft); border-color: #B9D8E0; color: var(--cobalt-deep); }
+    .badge-chapter { background: var(--paper); color: var(--ink-muted); }
+
+    .mark-btn {
+      padding: 5px 11px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mark-btn.active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .q-stem {
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: var(--ink);
+      margin: 0 0 22px 0;
+      max-width: 72ch;
+    }
+
+    .q-stem table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-stem th, .q-stem td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: center;
+    }
+
+    .q-stem th { background: var(--surface-alt); font-weight: 600; }
+
+    /* Interactive Answer Controls */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+      max-width: 680px;
+    }
+
+    .tf-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 440px;
+      margin-bottom: 22px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .opt-btn:hover { border-color: var(--cobalt); background: var(--paper); }
+
+    .opt-btn.selected { border-color: var(--cobalt); background: var(--cobalt-soft); color: var(--cobalt-deep); font-weight: 600; }
+    .opt-btn.is-correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); font-weight: 600; }
+    .opt-btn.is-wrong { border-color: var(--copper); background: var(--copper-soft); color: var(--copper); font-weight: 600; }
+
+    .opt-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      justify-content: center;
+      font-size: 15.5px;
+      padding: 15px 18px;
+    }
+
+    /* Fill-in & Calculation Areas */
+    .blank-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      max-width: 640px;
+    }
+
+    .blank-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .blank-label {
+      min-width: 96px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--surface);
+      font-size: 14.5px;
+    }
+
+    .scratchpad {
+      width: 100%;
+      max-width: 680px;
+      min-height: 105px;
+      padding: 11px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--paper);
+      resize: vertical;
+      margin-bottom: 14px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      padding: 9px 18px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .btn-primary:hover { background: var(--cobalt-deep); }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      padding: 8px 15px;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 13.5px;
+    }
+
+    .btn-secondary:hover { border-color: var(--cobalt); color: var(--cobalt); }
+
+    .btn-ok {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald);
+      color: var(--emerald);
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .btn-err {
+      background: var(--copper-soft);
+      border: 1px solid var(--copper);
+      color: var(--copper);
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    /* Explanation Panel */
+    .explain-box {
+      border-left: 3px solid var(--cobalt);
+      background: var(--paper);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 18px 20px;
+      margin-top: 16px;
+    }
+
+    .explain-box.state-correct { border-left-color: var(--emerald); }
+    .explain-box.state-wrong { border-left-color: var(--copper); }
+
+    .explain-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .explain-verdict {
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .verdict-ok { color: var(--emerald); }
+    .verdict-err { color: var(--copper); }
+    .verdict-info { color: var(--cobalt); }
+
+    .explain-ref {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+
+    .explain-body {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    .explain-body p { margin: 0 0 8px 0; }
+    .explain-body p:last-child { margin-bottom: 0; }
+
+    .formula-line {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      overflow-x: auto;
+    }
+
+    .self-grade-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+    }
+
+    .sheet-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    /* Full-width views (Mistakes / Study Guide / Summary) */
+    .full-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 18px;
+    }
+
+    .panel h2 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      margin: 0 0 14px 0;
+      color: var(--ink);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .guide-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      background: var(--paper);
+    }
+
+    .guide-card h3 {
+      font-size: 15px;
+      margin: 0 0 8px 0;
+      color: var(--cobalt-deep);
+    }
+
+    .guide-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .guide-card li { margin-bottom: 5px; }
+
+    /* Interactive Mini Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .calc-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: var(--surface);
+    }
+
+    .calc-box h3 {
+      font-size: 14.5px;
+      margin: 0 0 10px 0;
+      color: var(--ink);
+    }
+
+    .calc-field {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .calc-field input {
+      width: 120px;
+      padding: 5px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-out {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: var(--cobalt-soft);
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--cobalt-deep);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mistake-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      background: var(--paper);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--ink-muted);
+    }
+
+    .score-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .score-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      background: var(--paper);
+    }
+
+    .score-box .label { font-size: 12.5px; color: var(--ink-muted); }
+    .score-box .val { font-size: 24px; font-weight: 700; color: var(--cobalt); font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show { opacity: 1; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+      .exam-sheet {
+        padding: 18px 16px;
+      }
+      .topbar-inner {
+        padding: 10px 12px;
+      }
+      .q-grid {
+        grid-template-columns: repeat(8, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1 class="brand-title">工程化学基础期末刷题工作台</h1>
+        <span class="brand-sub">已对齐今年 QQ 群课件（10 份 350 页）与考纲 · 48 题全卷精解</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="学习模式切换">
+        <button type="button" class="nav-tab active" data-view="practice">全卷刷题</button>
+        <button type="button" class="nav-tab" data-view="mistakes">错题与收藏 (<span id="mistakeCount">0</span>)</button>
+        <button type="button" class="nav-tab" data-view="guide">课件考点速查</button>
+        <button type="button" class="nav-tab" data-view="summary">成绩诊断</button>
+      </nav>
+
+      <div class="topbar-stats">
+        <div class="stat-pill">已答 <strong id="topAnswered">0</strong>/48</div>
+        <div class="stat-pill">当前得分 <strong id="topScore">0</strong>/100</div>
+        <button type="button" class="stat-pill" id="timerBtn" title="点击暂停或继续计时">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/></svg>
+          <span id="timerText">00:00</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: PRACTICE WORKSPACE -->
+  <main id="view-practice" class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <h2 class="sidebar-title">试卷答题卡</h2>
+        <span id="sidebarRatio" style="font-size:12px;color:var(--ink-muted);font-variant-numeric:tabular-nums;">0%</span>
+      </div>
+      <div class="progress-bar-wrap"><div id="progressBar" class="progress-bar-fill"></div></div>
+
+      <label for="chapterFilter" style="display:block;font-size:12px;color:var(--ink-muted);margin-bottom:4px;">按课程考纲目录筛选</label>
+      <select id="chapterFilter" class="filter-select">
+        <option value="all">全部考纲范围（48 题）</option>
+        <option value="m2_thermo">第 2 章（2.1--2.6）基本概念与热力学</option>
+        <option value="m2_kineq">第 2 章（2.7--2.10）反应速率与化学平衡</option>
+        <option value="m3_acid">第 3 章（3.1--3.4）酸碱平衡与缓冲溶液</option>
+        <option value="m3_ksp">第 3 章（3.5--3.8）沉淀溶解与配合平衡</option>
+        <option value="m4_atom">第 4 章（4.1--4.6）原子结构与元素周期律</option>
+        <option value="m4_bond">第 4 章（4.7--4.11）化学键、杂化与晶体</option>
+      </select>
+
+      <div id="answerGrid"></div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="dot dot-ok"></span>答对</span>
+        <span class="legend-item"><span class="dot dot-err"></span>答错</span>
+        <span class="legend-item"><span class="dot dot-mk"></span>已收藏</span>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" class="btn-secondary" id="toggleInstantBtn">即时解析：开</button>
+        <button type="button" class="btn-secondary" id="resetBtn">清空记录</button>
+      </div>
+    </aside>
+
+    <section class="exam-sheet" id="questionArea" aria-live="polite"></section>
+  </main>
+
+  <!-- VIEW 2: MISTAKES & BOOKMARKS -->
+  <section id="view-mistakes" class="full-container hidden">
+    <div class="panel">
+      <h2>错题与收藏本</h2>
+      <p style="margin:0 0 16px;color:var(--ink-muted);font-size:14px;">自动汇总所有答错题与手动收藏的重点题，点击右侧按钮可直接跳回原题重做。</p>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: SLIDE CONCEPT GUIDE + MINI CALCULATORS -->
+  <section id="view-guide" class="full-container hidden">
+    <div class="panel">
+      <h2>考纲范围精准对齐与高频公式速查</h2>
+      <div style="margin-bottom:16px;padding:12px 16px;background:var(--amber-soft);border:1px solid var(--amber);border-radius:var(--radius);font-size:13.5px;color:var(--ink);">
+        <strong>已核对今年 QQ 群 10 份有效课件（共 350 页，第四章2 与 第四章2(1) 重复）：</strong>
+        与学习通目录和模拟卷完全一致！今年<strong>不考电化学/氧化还原、不考分子轨道理论、不考晶体场理论</strong>，复习量比往年课件直接减半。
+        <div style="margin-top:6px;color:var(--ink-muted);font-size:12.5px;">
+          今年课件对应关系：第一章1--4（152页）= 热力学/平衡/速率；第二章1--4（82页）= 溶液浓度/酸碱缓冲/溶度积 K<sub>s</sub><sup>⊖</sup>/配合平衡；第四章1--2（116页）= 原子结构/周期律/化学键/杂化/晶体。
+        </div>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>今年课件 第一章1--3 · 热力学与化学平衡（110 页）</h3>
+          <ul>
+            <li>弹式量热计测等容热 Q<sub>V</sub> = ΔU；等压热 Q<sub>p</sub> = ΔH = Q<sub>V</sub> + Δν<sub>g</sub>RT。</li>
+            <li>自发判据：Δ<sub>r</sub>G<sub>m</sub><sup>⊖</sup> = Δ<sub>r</sub>H<sub>m</sub><sup>⊖</sup> − TΔ<sub>r</sub>S<sub>m</sub><sup>⊖</sup>（一定把 ΔS 从 J 换成 kJ）。</li>
+            <li>转向温度：T<sub>转</sub> = Δ<sub>r</sub>H<sub>m</sub><sup>⊖</sup> / Δ<sub>r</sub>S<sub>m</sub><sup>⊖</sup>；无气体参与时 ΔS 很小，ΔH ≈ ΔG。</li>
+            <li>298.15 K 时单质 S<sub>m</sub><sup>⊖</sup> ≠ 0，唯独规定 S<sub>m</sub><sup>⊖</sup>(H<sup>+</sup>, aq) = 0。</li>
+            <li>平衡计算：Δ<sub>r</sub>G<sub>m</sub><sup>⊖</sup> = −RT ln K<sup>⊖</sup>；升温使吸热反应 K<sup>⊖</sup> 增大。</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <h3>今年课件 第一章4 · 化学反应速率（42 页）</h3>
+          <ul>
+            <li>零级反应 v = k，速率与反应物初始浓度无关。</li>
+            <li>速率方程 v = k[A]<sup>x</sup>[B]<sup>y</sup>：浓度倍增时速率按对应指数倍增。</li>
+            <li>阿仑尼乌斯公式：ln(k<sub>2</sub>/k<sub>1</sub>) = (E<sub>a</sub>/R)(1/T<sub>1</sub> − 1/T<sub>2</sub>)，活化能 E<sub>a</sub> 越大，升温加速越显著。</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <h3>今年课件 第二章1--3 · 浓度、酸碱与溶度积（58 页）</h3>
+          <ul>
+            <li>溶液浓度（第二章1）：区分物质的量浓度 c (mol·L<sup>−1</sup>) 与质量摩尔浓度 b (mol·kg<sup>−1</sup>)，今年课件常用 b/b<sup>⊖</sup> 与 K<sub>s</sub><sup>⊖</sup>。</li>
+            <li>稀释定律：弱酸越稀 α 越大，但 [H<sup>+</sup>] 越小，酸性越弱。</li>
+            <li>缓冲溶液：pH = pK<sub>a</sub><sup>⊖</sup> + lg[c(碱)/c(酸)]；强碱与过量弱酸铵盐反应可构成缓冲对。</li>
+            <li>同离子效应：加 NH<sub>4</sub>Cl 使氨水 pH 减小、使 PbCl<sub>2</sub> 溶解度减小。</li>
+            <li>溶度积换算：AB 型 K<sub>s</sub><sup>⊖</sup> = S<sup>2</sup>；A<sub>2</sub>B 型 K<sub>s</sub><sup>⊖</sup> = 4S<sup>3</sup>。</li>
+            <li>沉淀判断：等体积混合先将浓度减半，再算 Q 与 K<sub>s</sub><sup>⊖</sup> 比较。</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <h3>今年课件 第四章1 · 原子结构与周期律（65 页）</h3>
+          <ul>
+            <li>波函数 ψ(r,θ,φ) = R(r)Y(θ,φ)（径向 + 角度），仅决定轨道；确定电子状态还需自旋量子数 m<sub>s</sub>。</li>
+            <li>电子具有物质波性质，无经典轨道，“8”字形不是运动轨迹。</li>
+            <li>过渡金属失电子先失 4s 再失 3d（如 V 3d<sup>3</sup>4s<sup>2</sup> → V<sup>3+</sup> 3d<sup>2</sup>）。</li>
+            <li>Fe 原子序数 26，3d<sup>6</sup>4s<sup>2</sup>，4 个未成对电子，第四周期 VIII 族；Fe<sup>3+</sup> 为 3d<sup>5</sup> 半满更稳定。</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <h3>今年课件 第四章2 · 化学键、杂化与晶体（51 页）</h3>
+          <ul>
+            <li>键的极性看电负性差，分子极性看偶极矩（几何对称如 CO<sub>2</sub>、CS<sub>2</sub>、HgCl<sub>2</sub> 为非极性）。</li>
+            <li>NF<sub>3</sub> 为 sp<sup>3</sup> 不等性杂化（1 对孤电子），构型为三角锥形。</li>
+            <li>非极性分子间只有色散力；同族无氢键氢化物 CH<sub>4</sub> &lt; SiH<sub>4</sub> &lt; GeH<sub>4</sub> &lt; SnH<sub>4</sub> 沸点递增。</li>
+            <li>离子晶体熔点看晶格能（电荷越高、半径越小熔点越高，MgO ≫ NaF）；分子晶体熔点低（如 BBr<sub>3</sub>）。</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <h3>今年课件 第二章4 · 配合物与配位平衡（24 页）</h3>
+          <ul>
+            <li>总不稳定常数 = 各分级不稳定常数的乘积。</li>
+            <li>比较配离子浓度时必须看配位数（配体浓度的 n 次方），不能只看 K<sub>稳</sub><sup>⊖</sup> 数值相近。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>公式验算工具（边刷计算题边核对）</h2>
+      <div class="calc-grid">
+        <div class="calc-box">
+          <h3>1. 吉布斯转向温度与 Δ<sub>r</sub>G<sub>m</sub><sup>⊖</sup></h3>
+          <div class="calc-field"><label for="c_dh">Δ<sub>r</sub>H<sub>m</sub><sup>⊖</sup> (kJ/mol)</label><input id="c_dh" type="number" step="0.01" value="180.50" /></div>
+          <div class="calc-field"><label for="c_ds">Δ<sub>r</sub>S<sub>m</sub><sup>⊖</sup> (J/mol·K)</label><input id="c_ds" type="number" step="0.01" value="24.77" /></div>
+          <div class="calc-field"><label for="c_t">温度 T (K)</label><input id="c_t" type="number" step="1" value="298.15" /></div>
+          <div class="calc-out" id="out_gibbs">计算中...</div>
+        </div>
+        <div class="calc-box">
+          <h3>2. 缓冲溶液 pH 计算器</h3>
+          <div class="calc-field"><label for="c_ka">K<sub>a</sub><sup>⊖</sup> (如 4.3e-7)</label><input id="c_ka" type="text" value="4.3e-7" /></div>
+          <div class="calc-field"><label for="c_acid">c(酸) (mol/L)</label><input id="c_acid" type="text" value="1.25e-3" /></div>
+          <div class="calc-field"><label for="c_base">c(共轭碱) (mol/L)</label><input id="c_base" type="text" value="2.5e-2" /></div>
+          <div class="calc-out" id="out_buffer">计算中...</div>
+        </div>
+        <div class="calc-box">
+          <h3>3. 平衡常数 K<sup>⊖</sup> 与 Δ<sub>r</sub>G<sub>m</sub><sup>⊖</sup></h3>
+          <div class="calc-field"><label for="c_k">平衡常数 K<sup>⊖</sup></label><input id="c_k" type="number" step="0.01" value="2.476" /></div>
+          <div class="calc-field"><label for="c_tk">温度 T (K)</label><input id="c_tk" type="number" step="1" value="1000" /></div>
+          <div class="calc-out" id="out_keq">计算中...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: SCORE DIAGNOSTICS -->
+  <section id="view-summary" class="full-container hidden">
+    <div class="panel">
+      <h2>全卷成绩与薄弱章节诊断</h2>
+      <div class="score-banner" id="summaryStats"></div>
+      <div id="chapterBreakdown"></div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    const CHAPTER_NAMES = {
+      m2_thermo: "考纲 2.1--2.6 基本概念与热力学",
+      m2_kineq: "考纲 2.7--2.10 反应速率与化学平衡",
+      m3_acid: "考纲 3.1--3.4 酸碱与缓冲溶液",
+      m3_ksp: "考纲 3.5--3.8 沉淀溶解与配合平衡",
+      m4_atom: "考纲 4.1--4.6 原子结构与周期律",
+      m4_bond: "考纲 4.7--4.11 化学键、杂化与晶体"
+    };
+
+    const HF_ORBITAL_SVG = `
+      <div style="margin:12px 0;padding:12px;background:#FFFFFF;border:1px solid #D4DEE4;border-radius:4px;">
+        <div style="font-size:12.5px;color:#4A6070;margin-bottom:6px;font-weight:600;">标准示意图：H(1s) 与 F(2p<sub>x</sub>) 沿核间轴头碰头同号重叠形成 σ 键</div>
+        <svg viewBox="0 0 460 110" style="width:100%;max-width:440px;height:auto;display:block;" role="img" aria-label="HF分子1s与2px轨道头碰头重叠示意图">
+          <line x1="20" y1="55" x2="435" y2="55" stroke="#8FA5B2" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="440" y="59" font-size="12" fill="#4A6070" font-style="italic">x</text>
+          <!-- H 1s -->
+          <circle cx="80" cy="55" r="24" fill="#E6F2F5" stroke="#0E5A6D" stroke-width="1.8"/>
+          <text x="74" y="60" font-size="14" font-weight="700" fill="#0E5A6D">+</text>
+          <text x="64" y="96" font-size="12" fill="#12202B">H (1s)</text>
+          <!-- plus sign -->
+          <text x="122" y="60" font-size="18" fill="#4A6070">+</text>
+          <!-- F 2px -->
+          <ellipse cx="176" cy="55" rx="26" ry="16" fill="#E6F2F5" stroke="#0E5A6D" stroke-width="1.8"/>
+          <ellipse cx="228" cy="55" rx="26" ry="16" fill="#FBF0EB" stroke="#B4532A" stroke-width="1.8"/>
+          <text x="171" y="60" font-size="14" font-weight="700" fill="#0E5A6D">+</text>
+          <text x="223" y="60" font-size="14" font-weight="700" fill="#B4532A">−</text>
+          <text x="182" y="96" font-size="12" fill="#12202B">F (2pₓ)</text>
+          <!-- arrow -->
+          <line x1="268" y1="55" x2="298" y2="55" stroke="#12202B" stroke-width="1.6"/>
+          <polygon points="298,51 306,55 298,59" fill="#12202B"/>
+          <!-- HF sigma overlap -->
+          <circle cx="338" cy="55" r="22" fill="#E6F2F5" fill-opacity="0.75" stroke="#0E5A6D" stroke-width="1.8"/>
+          <ellipse cx="368" cy="55" rx="24" ry="15" fill="#0E5A6D" fill-opacity="0.22" stroke="#0E5A6D" stroke-width="1.8"/>
+          <ellipse cx="412" cy="55" rx="22" ry="14" fill="#FBF0EB" stroke="#B4532A" stroke-width="1.8"/>
+          <text x="331" y="60" font-size="13" font-weight="700" fill="#0E5A6D">+</text>
+          <text x="366" y="60" font-size="13" font-weight="700" fill="#0E5A6D">+</text>
+          <text x="408" y="60" font-size="13" font-weight="700" fill="#B4532A">−</text>
+          <text x="335" y="96" font-size="12" font-weight="600" fill="#094150">HF (σ 键：同号重叠)</text>
+        </svg>
+      </div>
+    `;
+
+    const QUESTIONS = [
+      // 一、判断题 (24题, 1分/题)
+      { id: "tf1", sec: "一、判断题", num: 1, type: "tf", points: 1, chapter: "m3_ksp",
+        stem: "在含 [Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup> 配离子的水溶液中，由于配离子是分步解离的，所以 K<sup>⊖</sup>(不稳，[Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>) = K<sup>⊖</sup>(不稳1) × K<sup>⊖</sup>(不稳2) × K<sup>⊖</sup>(不稳3) × K<sup>⊖</sup>(不稳4)。（即总的标准不稳定常数为各分级标准不稳定常数的积）",
+        answer: true, ref: "今年课件 第二章4.pdf · 配合物稳定常数与多重平衡",
+        explain: "根据多重平衡规则，配离子的总解离反应等于 4 步分级解离反应之和，因此总标准不稳定常数等于各级标准不稳定常数的乘积。" },
+      { id: "tf2", sec: "一、判断题", num: 2, type: "tf", points: 1, chapter: "m3_ksp",
+        stem: "[AgCl<sub>2</sub>]<sup>−</sup> 和 [Co(NH<sub>3</sub>)<sub>6</sub>]<sup>2+</sup> 的 K<sup>⊖</sup>(稳) 值十分相近，所以只要溶液中中心离子 Ag<sup>+</sup> 和 Co<sup>2+</sup> 的浓度相同，配位体 Cl<sup>−</sup> 和 NH<sub>3</sub> 的浓度也相同，溶液中的两配离子的浓度也一定相近。",
+        answer: false, ref: "今年课件 第二章4.pdf · 稳定常数表达式",
+        explain: "两配离子的配位数不同（分别为 2 和 6）。[AgCl<sub>2</sub><sup>−</sup>] = K<sub>稳</sub>[Ag<sup>+</sup>][Cl<sup>−</sup>]<sup>2</sup>，而 [Co(NH<sub>3</sub>)<sub>6</sub><sup>2+</sup>] = K<sub>稳</sub>[Co<sup>2+</sup>][NH<sub>3</sub>]<sup>6</sup>。只要配体浓度不等于 1 mol·L<sup>−1</sup>，2 次方与 6 次方会导致浓度相差极大。" },
+      { id: "tf3", sec: "一、判断题", num: 3, type: "tf", points: 1, chapter: "m4_atom",
+        stem: "p 轨道的角度分布图为“8”字形，这表明电子是沿“8”字形轨迹运动的。",
+        answer: false, ref: "今年课件 第四章1.pdf · 原子轨道与电子云",
+        explain: "微观粒子具有波粒二象性，不存在经典轨道。“8”字形只是波函数角度部分 Y(θ,φ) 随方向变化的分布图，不代表电子的运动轨迹。" },
+      { id: "tf4", sec: "一、判断题", num: 4, type: "tf", points: 1, chapter: "m2_thermo",
+        stem: "利用弹式量热计可以较准确地测得等压反应热。",
+        answer: false, ref: "今年课件 第一章1.pdf · 等容热与等压热",
+        explain: "弹式量热计是密闭的恒容钢弹，测得的是等容反应热 Q<sub>V</sub> = ΔU，而非等压反应热 Q<sub>p</sub> = ΔH。" },
+      { id: "tf5", sec: "一、判断题", num: 5, type: "tf", points: 1, chapter: "m2_kineq",
+        stem: "零级反应的特点是它的反应速率与反应物的初始浓度无关。",
+        answer: true, ref: "今年课件 第一章4.pdf · 反应级数",
+        explain: "零级反应的速率方程为 v = k·c<sup>0</sup> = k，反应速率为常数，与反应物浓度无关。" },
+      { id: "tf6", sec: "一、判断题", num: 6, type: "tf", points: 1, chapter: "m2_kineq",
+        stem: "温度升高能引起反应速率增大，而且反应活化能 E<sub>a</sub> 越大的反应，速率增加得越显著。",
+        answer: true, ref: "今年课件 第一章4.pdf · 阿仑尼乌斯方程",
+        explain: "由 ln(k<sub>2</sub>/k<sub>1</sub>) = (E<sub>a</sub>/R)(1/T<sub>1</sub> − 1/T<sub>2</sub>) 可知，升高相同温度时，E<sub>a</sub> 越大，k<sub>2</sub>/k<sub>1</sub> 的比值越大，速率增加越显著。" },
+      { id: "tf7", sec: "一、判断题", num: 7, type: "tf", points: 1, chapter: "m2_kineq",
+        stem: "已知反应 1/2 N<sub>2</sub>(g) + CO<sub>2</sub>(g) = NO(g) + CO(g)，Δ<sub>r</sub>H<sub>m</sub><sup>⊖</sup> &gt; 0。则当温度升高时，v<sub>正</sub> 增大，K<sup>⊖</sup> 也增大。",
+        answer: true, ref: "今年课件 第一章2--3.pdf · 温度对平衡的影响 & 第 3 章",
+        explain: "升高温度总能加快正逆反应速率（v<sub>正</sub> 增大）；同时该反应为吸热反应（Δ<sub>r</sub>H<sub>m</sub><sup>⊖</sup> &gt; 0），升温使平衡右移，标准平衡常数 K<sup>⊖</sup> 增大。" },
+      { id: "tf8", sec: "一、判断题", num: 8, type: "tf", points: 1, chapter: "m2_thermo",
+        stem: "对于 CO<sub>2</sub>(s) → CO<sub>2</sub>(g) 这一过程，Δ<sub>r</sub>H<sub>m</sub><sup>⊖</sup> 与 Δ<sub>r</sub>S<sub>m</sub><sup>⊖</sup> 应具有相同的（正、负）符号。",
+        answer: true, ref: "今年课件 第一章2--3.pdf · 熵变与焓变符号判断",
+        explain: "固体升华为气体需要吸热（Δ<sub>r</sub>H<sub>m</sub><sup>⊖</sup> &gt; 0），且气体混乱度远大于固体（Δ<sub>r</sub>S<sub>m</sub><sup>⊖</sup> &gt; 0），两者均为正号。" },
+      { id: "tf9", sec: "一、判断题", num: 9, type: "tf", points: 1, chapter: "m2_kineq",
+        stem: "在给定条件下，正向自发进行的反应，其逆反应不可能进行。",
+        answer: false, ref: "今年课件 第一章2--3.pdf · 化学平衡的动态性",
+        explain: "可逆反应在正向自发进行时，逆反应仍在同时进行，只是 v<sub>正</sub> &gt; v<sub>逆</sub>；此外，若改变条件或外界做功，逆反应也可以发生。" },
+      { id: "tf10", sec: "一、判断题", num: 10, type: "tf", points: 1, chapter: "m3_ksp",
+        stem: "常温下，在难溶电解质 AB 的水溶液中，若 [c(A<sup>+</sup>)/c<sup>⊖</sup>] · [c(B<sup>−</sup>)/c<sup>⊖</sup>] &gt; K<sub>s</sub><sup>⊖</sup>(AB)，则此系统达到平衡后一定是多相系统。",
+        answer: true, ref: "今年课件 第二章3.pdf · 溶度积规则",
+        explain: "离子积 Q &gt; K<sub>s</sub><sup>⊖</sup> 时必然有固体沉淀 AB 析出，平衡时存在固体与水溶液两相，因此一定是多相系统。" },
+      { id: "tf11", sec: "一、判断题", num: 11, type: "tf", points: 1, chapter: "m3_acid",
+        stem: "根据 K<sup>⊖</sup> = (c/c<sup>⊖</sup>)α<sup>2</sup>（式中 c<sup>⊖</sup> 为标准浓度），则弱酸的浓度 c 越小，解离度 α 越大；浓度越稀，酸性越强。",
+        answer: false, ref: "今年课件 第二章2.pdf · 稀释定律",
+        explain: "稀释定律确实说明 c 越小 α 越大，但溶液中 [H<sup>+</sup>] = cα ≈ √(cK<sub>a</sub><sup>⊖</sup>) 随稀释而减小，pH 升高，因此酸性反而变弱！" },
+      { id: "tf12", sec: "一、判断题", num: 12, type: "tf", points: 1, chapter: "m3_acid",
+        stem: "0.10 dm<sup>3</sup> 1.0 mol·dm<sup>−3</sup> 的 NaOH 溶液与 0.10 dm<sup>3</sup> 2.0 mol·dm<sup>−3</sup> 的 NH<sub>4</sub>Cl 溶液混合即可作为缓冲溶液。",
+        answer: true, ref: "今年课件 第二章2.pdf · 缓冲溶液的配制",
+        explain: "0.10 mol NaOH 与 0.20 mol NH<sub>4</sub>Cl 反应后，生成 0.10 mol NH<sub>3</sub>·H<sub>2</sub>O 并剩余 0.10 mol NH<sub>4</sub><sup>+</sup>，组成浓度比 1:1 的共轭酸碱缓冲对。" },
+      { id: "tf13", sec: "一、判断题", num: 13, type: "tf", points: 1, chapter: "m3_ksp",
+        stem: "已知 K<sub>s</sub><sup>⊖</sup>(CaSO<sub>4</sub>) &gt; K<sub>s</sub><sup>⊖</sup>(CaCO<sub>3</sub>)，则反应 CaSO<sub>4</sub>(s) + CO<sub>3</sub><sup>2−</sup>(aq) = CaCO<sub>3</sub>(s) + SO<sub>4</sub><sup>2−</sup>(aq) 有利于向右进行。",
+        answer: true, ref: "今年课件 第二章3.pdf · 沉淀的转化",
+        explain: "同类型难溶盐的沉淀转化常数 K<sup>⊖</sup> = K<sub>s</sub><sup>⊖</sup>(CaSO<sub>4</sub>) / K<sub>s</sub><sup>⊖</sup>(CaCO<sub>3</sub>) &gt; 1，说明反应有利于向右（向更难溶的 CaCO<sub>3</sub>）进行。" },
+      { id: "tf14", sec: "一、判断题", num: 14, type: "tf", points: 1, chapter: "m3_acid",
+        stem: "25℃ 时，一定浓度的 H<sub>2</sub>S 水溶液中，c(H<sup>+</sup>) : c(S<sup>2−</sup>) = 2 : 1。",
+        answer: false, ref: "今年课件 第二章2.pdf · 多元弱酸分步解离",
+        explain: "H<sub>2</sub>S 为二元弱酸且 K<sub>a1</sub><sup>⊖</sup> ≫ K<sub>a2</sub><sup>⊖</sup>，第一步电离为主，第二步极微弱，[H<sup>+</sup>] ≈ [HS<sup>−</sup>] ≫ [S<sup>2−</sup>]，二者远不是 2:1。" },
+      { id: "tf15", sec: "一、判断题", num: 15, type: "tf", points: 1, chapter: "m4_bond",
+        stem: "NF<sub>3</sub> 分子的空间构型为平面三角形。",
+        answer: false, ref: "今年课件 第四章2.pdf · 不等性杂化轨道",
+        explain: "中心 N 原子价层有 3 个成键电子对和 1 对孤电子对，采取 sp<sup>3</sup> 不等性杂化，分子空间构型为三角锥形（与 NH<sub>3</sub> 相同）。" },
+      { id: "tf16", sec: "一、判断题", num: 16, type: "tf", points: 1, chapter: "m4_bond",
+        stem: "分子晶体物质的物理性质与分子内部的共价键的强度直接相关。",
+        answer: false, ref: "今年课件 第四章2.pdf · 分子间作用力与分子晶体",
+        explain: "分子晶体熔化或汽化时克服的是分子间作用力（范德华力和氢键），不破坏分子内共价键；共价键强度决定的是化学热稳定性。" },
+      { id: "tf17", sec: "一、判断题", num: 17, type: "tf", points: 1, chapter: "m4_bond",
+        stem: "具有正四面体构型的分子，其中心原子的杂化轨道类型一定是 sp<sup>3</sup>。",
+        answer: false, ref: "今年课件 第四章2.pdf · 杂化轨道理论",
+        explain: "不一定。例如白磷 P<sub>4</sub> 为正四面体分子但不存在中心原子；此外部分过渡金属配离子（如 MnO<sub>4</sub><sup>−</sup>）采取 d<sup>3</sup>s 杂化也为正四面体。" },
+      { id: "tf18", sec: "一、判断题", num: 18, type: "tf", points: 1, chapter: "m4_bond",
+        stem: "HgCl<sub>2</sub> 与 HCN 都是直线型分子，所以它们都是非极性分子。",
+        answer: false, ref: "今年课件 第四章2.pdf · 分子极性与偶极矩",
+        explain: "HgCl<sub>2</sub>（Cl−Hg−Cl）对称是非极性分子；但 HCN（H−C≡N）两端原子不同，键偶极不能抵消，是极性分子。" },
+      { id: "tf19", sec: "一、判断题", num: 19, type: "tf", points: 1, chapter: "m4_atom",
+        stem: "同一主量子数的原子轨道并不一定属于同一能级组。",
+        answer: true, ref: "今年课件 第四章1.pdf · 鲍林近似能级图与能级组",
+        explain: "因钻穿效应导致能级交错，例如 n = 3 的 3s、3p 属于第 3 能级组，而 3d 属于第 4 能级组（4s、3d、4p）。" },
+      { id: "tf20", sec: "一、判断题", num: 20, type: "tf", points: 1, chapter: "m4_atom",
+        stem: "铁原子失去 2 个电子成为 Fe<sup>2+</sup>，失去 3 个电子才成为 Fe<sup>3+</sup>，故在水溶液中 Fe<sup>2+</sup> 比 Fe<sup>3+</sup> 更稳定。",
+        answer: false, ref: "今年课件 第四章1.pdf · 洪特规则特例（半充满稳定）",
+        explain: "Fe<sup>3+</sup> 的外层电子构型为 3d<sup>5</sup>（半充满稳定结构），且水合能更大，因此在含氧水溶液中 Fe<sup>3+</sup> 比 Fe<sup>2+</sup> 更稳定。" },
+      { id: "tf21", sec: "一、判断题", num: 21, type: "tf", points: 1, chapter: "m4_bond",
+        stem: "就分子的电偶极矩而言，可判断 CH<sub>3</sub>CH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub> 比 C(CH<sub>3</sub>)<sub>4</sub> 大。",
+        answer: true, ref: "今年课件 第四章2.pdf · 分子对称性与偶极矩",
+        explain: "C(CH<sub>3</sub>)<sub>4</sub>（新戊烷）具有正四面体高度对称性，偶极矩 μ = 0；而 CH<sub>3</sub>CH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub> 结构不对称，偶极矩 μ &gt; 0。" },
+      { id: "tf22", sec: "一、判断题", num: 22, type: "tf", points: 1, chapter: "m4_atom",
+        stem: "由原子轨道的波函数 ψ(r,θ,φ) 的具体形式可完全确定一个电子的运动状态。",
+        answer: false, ref: "今年课件 第四章1.pdf · 四个量子数",
+        explain: "ψ(r,θ,φ) 仅含 n、l、m 三个量子数，只能确定一条原子轨道；完全确定一个电子的运动状态还必须加上自旋量子数 m<sub>s</sub>。" },
+      { id: "tf23", sec: "一、判断题", num: 23, type: "tf", points: 1, chapter: "m4_bond",
+        stem: "由于 Na 与 F 的电负性之差大于 Mg 与 O 的电负性之差，所以 NaF 的熔点高于 MgO 的熔点。",
+        answer: false, ref: "今年课件 第四章2.pdf · 离子晶体与晶格能",
+        explain: "离子晶体熔点取决于晶格能大小，与离子电荷乘积成正比、核间距成反比。Mg<sup>2+</sup>/O<sup>2−</sup> 电荷数都是 Na<sup>+</sup>/F<sup>−</sup> 的 2 倍，晶格能大得多，故 MgO 熔点（约 2800℃）远高于 NaF（约 993℃）。" },
+      { id: "tf24", sec: "一、判断题", num: 24, type: "tf", points: 1, chapter: "m4_atom",
+        stem: "Y<sub>p<sub>z</sub></sub> 图是指 p 电子云在 Y 轴方向的伸展图。",
+        answer: false, ref: "今年课件 第四章1.pdf · 原子轨道角度分布图",
+        explain: "符号 Y 表示波函数的角度部分，下标 p<sub>z</sub> 表示该轨道沿 z 轴伸展；电子云角度分布图则应为 Y<sup>2</sup> 图，因此原句两处概念均错。" },
+
+      // 二、单选题 (8题, 2分/题)
+      { id: "mc1", sec: "二、单选题", num: 1, type: "mc", points: 2, chapter: "m2_kineq",
+        stem: "已知反应 NO(g) + CO(g) = (1/2)N<sub>2</sub>(g) + CO<sub>2</sub>(g) 的 Δ<sub>r</sub>H<sub>m</sub><sup>⊖</sup> = −374 kJ·mol<sup>−1</sup>，为了提高汽车尾气中有毒气体 NO 和 CO 的转化率，从温度和压力考虑，可采取的措施是：",
+        options: ["低温低压", "高温高压", "低温高压", "高温低压"],
+        answer: 2, ref: "今年课件 第一章2--3.pdf · 勒夏特列原理",
+        explain: "该反应 Δ<sub>r</sub>H<sub>m</sub><sup>⊖</sup> &lt; 0（放热），降低温度平衡右移；且气体总分子数由 2 减为 1.5，增大压力平衡右移。故应选 C（低温高压）。" },
+      { id: "mc2", sec: "二、单选题", num: 2, type: "mc", points: 2, chapter: "m4_bond",
+        stem: "下列分子中，属于非极性分子的是：",
+        options: ["CO", "H<sub>2</sub>O", "CO<sub>2</sub>", "H<sub>2</sub>S"],
+        answer: 2, ref: "今年课件 第四章2.pdf · 分子极性",
+        explain: "CO<sub>2</sub> 为直线形对称分子，两个 C=O 键偶极矩大小相等、方向相反、矢量和为 0，是非极性分子；CO 为异核双原子极性分子，H<sub>2</sub>O 与 H<sub>2</sub>S 为 V 形极性分子。" },
+      { id: "mc3", sec: "二、单选题", num: 3, type: "mc", points: 2, chapter: "m4_bond",
+        stem: "将以下物质 A. CH<sub>4</sub>；B. SiH<sub>4</sub>；C. GeH<sub>4</sub>；D. SnH<sub>4</sub> 按沸点高低的顺序排列，应是：",
+        options: ["A &lt; B &lt; C &lt; D", "A &gt; B &gt; C &gt; D", "A &lt; C &lt; B &lt; D", "A &lt; B &lt; D &lt; C"],
+        answer: 0, ref: "今年课件 第四章2.pdf · IVA 族氢化物沸点比较",
+        explain: "四者均为非极性分子晶体且无氢键，分子间只有色散力。随相对分子质量依次增大，色散力增强，沸点依次升高：CH<sub>4</sub> &lt; SiH<sub>4</sub> &lt; GeH<sub>4</sub> &lt; SnH<sub>4</sub>。" },
+      { id: "mc4", sec: "二、单选题", num: 4, type: "mc", points: 2, chapter: "m2_thermo",
+        stem: "在 298.15 K 时，下列物质中标准摩尔熵值为零的是：",
+        options: ["C（石墨）", "N<sub>2</sub>(g)", "H<sub>2</sub>(g)", "H<sup>+</sup>(aq)"],
+        answer: 3, ref: "今年课件 第一章2--3.pdf · 规定熵（高频易错！）",
+        explain: "注意区分生成焓和规定熵！298.15 K 时最稳定单质的 Δ<sub>f</sub>H<sub>m</sub><sup>⊖</sup> = 0，但 S<sub>m</sub><sup>⊖</sup> 均大于 0；只有水溶液中标准氢离子被人为规定为 S<sub>m</sub><sup>⊖</sup>(H<sup>+</sup>, aq) = 0。" },
+      { id: "mc5", sec: "二、单选题", num: 5, type: "mc", points: 2, chapter: "m2_thermo",
+        stem: "下列反应中哪一个的 Δ<sub>r</sub>H<sub>m</sub><sup>⊖</sup> 与 Δ<sub>r</sub>G<sub>m</sub><sup>⊖</sup> 最相近（298.15 K 时）：",
+        options: [
+          "CaO(s) + CO<sub>2</sub>(g) → CaCO<sub>3</sub>(s)",
+          "Cu<sup>2+</sup>(aq) + Zn(s) → Zn<sup>2+</sup>(aq) + Cu(s)",
+          "Na(s) + H<sup>+</sup>(aq) → Na<sup>+</sup>(aq) + (1/2)H<sub>2</sub>(g)",
+          "C(s) + H<sub>2</sub>O(g) → CO(g) + H<sub>2</sub>(g)"
+        ],
+        answer: 1, ref: "今年课件 第一章2--3.pdf · ΔG = ΔH − TΔS",
+        explain: "Δ<sub>r</sub>G<sub>m</sub><sup>⊖</sup> 与 Δ<sub>r</sub>H<sub>m</sub><sup>⊖</sup> 的差值为 −TΔ<sub>r</sub>S<sub>m</sub><sup>⊖</sup>。只有 B 选项反应前后均无气体参与或生成，Δ<sub>r</sub>S<sub>m</sub><sup>⊖</sup> 绝对值最小，故两者最相近。" },
+      { id: "mc6", sec: "二、单选题", num: 6, type: "mc", points: 2, chapter: "m2_kineq",
+        stem: "反应 2NO(g) + 2H<sub>2</sub>(g) = N<sub>2</sub>(g) + 2H<sub>2</sub>O(g) 的速率方程为 v = k[c(NO)]<sup>2</sup>·c(H<sub>2</sub>)。下列措施中能使反应速率增大一倍的是：",
+        options: ["使 c(NO) 增大一倍", "使 c(H<sub>2</sub>) 增大一倍", "使 c(NO) 和 c(H<sub>2</sub>) 都增大一倍", "使温度升高一倍"],
+        answer: 1, ref: "今年课件 第一章4.pdf · 速率方程与级数",
+        explain: "增大一倍即变为原来的 2 倍。H<sub>2</sub> 的分级数为 1，c(H<sub>2</sub>) 变为 2 倍时速率恰好变为 2 倍；而 A 会使速率变为 4 倍，C 会变为 8 倍。" },
+      { id: "mc7", sec: "二、单选题", num: 7, type: "mc", points: 2, chapter: "m4_atom",
+        stem: "对于电子的波动性理解正确的是：",
+        options: ["物质波", "电磁波", "机械波", "概念波"],
+        answer: 0, ref: "今年课件 第四章1.pdf · 德布罗意物质波",
+        explain: "电子等微观粒子具有波粒二象性，其波动性称为物质波（德布罗意波，概率波），不是电磁波或机械波。" },
+      { id: "mc8", sec: "二、单选题", num: 8, type: "mc", points: 2, chapter: "m4_bond",
+        stem: "下列各物质的分子间只存在色散力的是：",
+        options: ["SiH<sub>3</sub>Cl", "H<sub>2</sub>O", "NH<sub>3</sub>", "CS<sub>2</sub>"],
+        answer: 3, ref: "今年课件 第四章2.pdf · 分子间作用力类型",
+        explain: "非极性分子之间只存在色散力。CS<sub>2</sub> 与 CO<sub>2</sub> 同为直线形对称非极性分子，故只存在色散力；其余三项均为极性分子。" },
+
+      // 三、填空题 (11题, 共30分)
+      { id: "fb1", sec: "三、填空题", num: 1, type: "fb", points: 1, chapter: "m4_atom",
+        stem: "（1 分）元素 V 的原子序数为 23，V<sup>3+</sup> 的外层电子构型为 ______。",
+        blanks: [{ label: "外层电子构型", accept: ["3d2", "3s23p63d2", "[Ar]3d2"], display: "3d<sup>2</sup>（或 3s<sup>2</sup>3p<sup>6</sup>3d<sup>2</sup>）" }],
+        ref: "今年课件 第四章1.pdf · 过渡金属离子电子排布",
+        explain: "V (Z=23) 基态原子为 [Ar]3d<sup>3</sup>4s<sup>2</sup>。过渡金属失去电子时先失最外层 4s 电子，再失 3d 电子，故失去 3 个电子后 V<sup>3+</sup> 为 3d<sup>2</sup>。" },
+      { id: "fb2", sec: "三、填空题", num: 2, type: "fb", points: 2, chapter: "m4_atom",
+        stem: "（2 分）波函数 ψ(r,θ,φ) 可分解为 R(r) 和 Y(θ,φ) 两部分，其中 R(r) 叫波函数的 ______ 部分，Y(θ,φ) 叫波函数的 ______ 部分。",
+        blanks: [
+          { label: "R(r) 称为", accept: ["径向", "径向波函数"], display: "径向" },
+          { label: "Y(θ,φ) 称为", accept: ["角度", "角度波函数"], display: "角度" }
+        ],
+        ref: "今年课件 第四章1.pdf · 薛定谔方程与波函数",
+        explain: "球坐标系下波函数分离变量为径向部分 R(r)（仅与离核距离 r 有关）和角度部分 Y(θ,φ)（与空间方向有关）。" },
+      { id: "fb3", sec: "三、填空题", num: 3, type: "fb", points: 2, chapter: "m4_bond",
+        stem: "（2 分）在共价化合物中，键的极性大小可由 ______ 来衡量；分子极性的大小则由 ______ 的大小来衡量。",
+        blanks: [
+          { label: "键的极性", accept: ["电负性差", "电负性之差", "成键原子的电负性差"], display: "成键原子的电负性差" },
+          { label: "分子极性", accept: ["偶极矩", "电偶极矩", "偶极矩μ"], display: "（电）偶极矩" }
+        ],
+        ref: "今年课件 第四章2.pdf · 键的极性与分子极性",
+        explain: "成键两原子的电负性差越大，共价键极性越强；整个分子的极性大小则由分子电偶极矩 μ 衡量。" },
+      { id: "fb4", sec: "三、填空题", num: 4, type: "fb", points: 2, chapter: "m4_bond",
+        stem: "（2 分）绘出 HF 分子形成时，氢原子的 1s 轨道与氟原子的 2p<sub>x</sub> 轨道重叠的示意图。（请在下方草稿区记录要点后点击查看标准示意图并自评）",
+        blanks: [{ label: "重叠类型描述", accept: ["头碰头", "σ键", "同号重叠"], display: "1s 球形(+) 与 2p<sub>x</sub> 哑铃(+) 瓣沿 x 轴头碰头同号重叠，形成 σ 键" }],
+        extraHtml: HF_ORBITAL_SVG,
+        ref: "今年课件 第四章2.pdf · 价键理论有效重叠",
+        explain: "绘图必得分三要素：① 标出核间轴 x 轴；② 氢的 1s 画圆（标 +），氟的 2p<sub>x</sub> 画哑铃（两瓣标 +、−）；③ 必须同号（+ 与 +）头碰头重叠，形成 σ 键。" },
+      { id: "fb5", sec: "三、填空题", num: 5, type: "fb", points: 2, chapter: "m4_bond",
+        stem: "（2 分）估计晶体类型：（1）BBr<sub>3</sub>，熔点 46℃，属 ______ 晶体；（2）KI，熔点 880℃，属 ______ 晶体。",
+        blanks: [
+          { label: "(1) BBr3", accept: ["分子", "分子晶体"], display: "分子" },
+          { label: "(2) KI", accept: ["离子", "离子晶体"], display: "离子" }
+        ],
+        ref: "今年课件 第四章2.pdf · 各类晶体的基本性质",
+        explain: "BBr<sub>3</sub> 为非金属共价分子，熔点极低（46℃），属分子晶体；KI 由活泼金属 K<sup>+</sup> 与卤素 I<sup>−</sup> 组成，熔点高（880℃），属离子晶体。" },
+      { id: "fb6", sec: "三、填空题", num: 6, type: "fb", points: 2, chapter: "m2_kineq",
+        stem: "（2 分）在利用下述反应用煤制造煤气时：C(s) + H<sub>2</sub>O(g) = CO(g) + H<sub>2</sub>(g)，Δ<sub>r</sub>H<sub>m</sub><sup>⊖</sup> &gt; 0，为了提高转化率，使平衡向右移动，可采取的有效措施有：（1）______；（2）______。",
+        blanks: [
+          { label: "措施 (1)", accept: ["升高温度", "升温", "提高温度"], display: "升高温度" },
+          { label: "措施 (2)", accept: ["降低压强", "降压", "减小压力", "降低压力", "增大水蒸气浓度"], display: "降低压力（或增大 H<sub>2</sub>O(g) 浓度 / 移走产物）" }
+        ],
+        ref: "今年课件 第一章2--3.pdf · 化学平衡移动",
+        explain: "正反应吸热（ΔH &gt; 0），升高温度平衡右移；且气体分子数由 1 增至 2，降低压力（或增加反应物水蒸气浓度）也能使平衡右移。" },
+      { id: "fb7", sec: "三、填空题", num: 7, type: "fb", points: 3, chapter: "m4_bond",
+        stem: "（3 分）CO<sub>2</sub> 分子中 C−O 键是 ______ 性共价键，CO<sub>2</sub> 分子的电偶极矩为 ______，可判断 CO<sub>2</sub> 分子构型为 ______。",
+        blanks: [
+          { label: "C-O 键类型", accept: ["极", "极性"], display: "极" },
+          { label: "电偶极矩", accept: ["0", "零"], display: "0" },
+          { label: "分子构型", accept: ["直线", "直线形", "直线型"], display: "直线形" }
+        ],
+        ref: "今年课件 第四章2.pdf · 偶极矩与分子构型",
+        explain: "C 与 O 电负性不同，C−O 键是极性共价键；但实验测得 CO<sub>2</sub> 偶极矩为 0，说明两个 C=O 键必对称抵消，构型为直线形。" },
+      { id: "fb8", sec: "三、填空题", num: 8, type: "fb", points: 4, chapter: "m2_thermo",
+        stem: "（4 分）1 mol C<sub>6</sub>H<sub>6</sub>(l) 完全燃烧的热化学反应方程式为 ______；已测得 298 K 时其 Q<sub>V</sub> = −21.2 kJ·mol<sup>−1</sup>，则其 Q<sub>p</sub> 值应为 ______。",
+        blanks: [
+          { label: "热化学方程式", accept: ["C6H6(l)+15/2O2(g)=6CO2(g)+3H2O(l)", "C6H6(l)+7.5O2(g)=6CO2(g)+3H2O(l)"], display: "C<sub>6</sub>H<sub>6</sub>(l) + (15/2)O<sub>2</sub>(g) = 6CO<sub>2</sub>(g) + 3H<sub>2</sub>O(l)" },
+          { label: "Qp 数值", accept: ["-24.92", "-24.9", "-24.92kJ/mol"], display: "−24.92 kJ·mol<sup>−1</sup>" }
+        ],
+        ref: "今年课件 第一章1.pdf · Qp 与 Qv 换算",
+        explain: "298 K 时水为液态，故气体计量数变化 Δν<sub>g</sub> = 6 − 7.5 = −1.5。由 Q<sub>p</sub> = Q<sub>V</sub> + Δν<sub>g</sub>RT = −21.2 + (−1.5) × 8.314 × 10<sup>−3</sup> × 298 = −24.92 kJ·mol<sup>−1</sup>。（注：原卷 Q<sub>V</sub> = −21.2 数值偏小，但考试须按题面给定数字代入公式计算。）" },
+      { id: "fb9", sec: "三、填空题", num: 9, type: "fb", points: 4, chapter: "m3_ksp",
+        stem: "（4 分）若在下列各系统中分别加入约 1.0 g NH<sub>4</sub>Cl 固体并溶解，对所指定性质的影响（填增大、减小或不变）及原因：（1）10 cm<sup>3</sup> 0.10 mol·dm<sup>−3</sup> 氨水溶液的 pH 值 ______；（2）10 cm<sup>3</sup> 含有 PbCl<sub>2</sub> 沉淀的饱和溶液，PbCl<sub>2</sub> 的溶解度 ______。",
+        blanks: [
+          { label: "(1) 氨水 pH", accept: ["减小", "降低", "变小"], display: "减小（同离子效应，NH<sub>4</sub><sup>+</sup> 使电离平衡左移，[OH<sup>−</sup>] 减小）" },
+          { label: "(2) PbCl2 溶解度", accept: ["减小", "降低", "变小"], display: "减小（同离子效应，Cl<sup>−</sup> 使沉淀溶解平衡左移）" }
+        ],
+        ref: "今年课件 第二章2--3.pdf · 同离子效应",
+        explain: "NH<sub>4</sub>Cl 完全电离产生 NH<sub>4</sub><sup>+</sup> 和 Cl<sup>−</sup>。在氨水中因 NH<sub>4</sub><sup>+</sup> 产生同离子效应抑制电离，pH 减小；在 PbCl<sub>2</sub> 饱和溶液中因 Cl<sup>−</sup> 产生同离子效应使溶解平衡左移，溶解度减小。" },
+      { id: "fb10", sec: "三、填空题", num: 10, type: "fb", points: 4, chapter: "m3_ksp",
+        stem: "（4 分）某温度时，AB 型难溶强电解质的溶解度 S（mol·dm<sup>−3</sup>）与 K<sub>s</sub><sup>⊖</sup>(AB) 之间的关系式为 ______；A<sub>2</sub>B 型难溶强电解质的溶解度 S 与 K<sub>s</sub><sup>⊖</sup>(A<sub>2</sub>B) 之间的关系式为 ______。",
+        blanks: [
+          { label: "AB 型关系式", accept: ["Ks=S^2", "S=√Ks", "Ksp=S^2"], display: "K<sub>s</sub><sup>⊖</sup>(AB) = S<sup>2</sup>（或 S = √K<sub>s</sub><sup>⊖</sup>）" },
+          { label: "A2B 型关系式", accept: ["Ks=4S^3", "S=(Ks/4)^(1/3)", "Ksp=4S^3"], display: "K<sub>s</sub><sup>⊖</sup>(A<sub>2</sub>B) = 4S<sup>3</sup>（或 S = ∛[K<sub>s</sub><sup>⊖</sup>/4]）" }
+        ],
+        ref: "今年课件 第二章3.pdf · 溶度积与溶解度换算",
+        explain: "对 A<sub>m</sub>B<sub>n</sub> 型难溶盐，通式为 K<sub>s</sub><sup>⊖</sup> = m<sup>m</sup> n<sup>n</sup> S<sup>m+n</sup>。AB 型为 S<sup>2</sup>，A<sub>2</sub>B 型为 (2S)<sup>2</sup>·S = 4S<sup>3</sup>。" },
+      { id: "fb11", sec: "三、填空题", num: 11, type: "fb", points: 4, chapter: "m4_atom",
+        stem: "（4 分）外层电子构型为 3d<sup>6</sup>4s<sup>2</sup> 的元素原子序数是 ______，未成对电子数是 ______，它位于周期表中第 ______ 周期，第 ______ 族。",
+        blanks: [
+          { label: "原子序数", accept: ["26"], display: "26" },
+          { label: "未成对电子数", accept: ["4"], display: "4" },
+          { label: "周期", accept: ["4", "四"], display: "四（4）" },
+          { label: "族", accept: ["VIII", "Ⅷ", "8", "第八"], display: "VIII" }
+        ],
+        ref: "今年课件 第四章1.pdf · 电子排布与周期表位置",
+        explain: "该元素为铁（Fe），[Ar] 占 18 个电子，加 3d<sup>6</sup>4s<sup>2</sup> 共 26 个电子；3d 亚层 5 条轨道填 6 个电子，按洪特规则有 1 对成对电子和 4 个未成对电子；最高能层 n=4（第四周期），价电子总数 6+2=8（第 VIII 族）。" },
+
+      // 四、计算题 (5题, 共30分)
+      { id: "cal1", sec: "四、计算题", num: 1, type: "calc", points: 5, chapter: "m2_thermo",
+        stem: `（5 分）利用下表数据，通过近似计算说明反应 N<sub>2</sub>(g) + O<sub>2</sub>(g) = 2NO(g) 于标准条件下在何种温度时能正向自发进行。（注：原卷文字“任何温度”实为“何种温度”之误）
+          <table>
+            <thead><tr><th>热力学函数（298.15 K）</th><th>N<sub>2</sub>(g)</th><th>O<sub>2</sub>(g)</th><th>NO(g)</th></tr></thead>
+            <tbody>
+              <tr><td>Δ<sub>f</sub>G<sub>m</sub><sup>⊖</sup> / kJ·mol<sup>−1</sup></td><td>0</td><td>0</td><td>86.57</td></tr>
+              <tr><td>Δ<sub>f</sub>H<sub>m</sub><sup>⊖</sup> / kJ·mol<sup>−1</sup></td><td>0</td><td>0</td><td>90.25</td></tr>
+              <tr><td>S<sub>m</sub><sup>⊖</sup> / J·mol<sup>−1</sup>·K<sup>−1</sup></td><td>191.50</td><td>205.03</td><td>210.65</td></tr>
+            </tbody>
+          </table>`,
+        ref: "今年课件 第一章2--3.pdf · 吉布斯-亥姆霍兹方程与转向温度",
+        steps: [
+          "第一步：算 Δ<sub>r</sub>H<sub>m</sub><sup>⊖</sup> = 2 × 90.25 − (0 + 0) = +180.50 kJ·mol<sup>−1</sup>",
+          "第二步：算 Δ<sub>r</sub>S<sub>m</sub><sup>⊖</sup> = 2 × 210.65 − (191.50 + 205.03) = +24.77 J·mol<sup>−1</sup>·K<sup>−1</sup> = 0.02477 kJ·mol<sup>−1</sup>·K<sup>−1</sup>",
+          "第三步：令 Δ<sub>r</sub>G<sub>m</sub><sup>⊖</sup>(T) ≈ Δ<sub>r</sub>H<sub>m</sub><sup>⊖</sup> − TΔ<sub>r</sub>S<sub>m</sub><sup>⊖</sup> &lt; 0，解得 T &gt; 180.50 / 0.02477 = 7287 K（约 7014℃）。",
+          "结论：该反应吸热且熵增，只有在高于 7287 K 的极高温下才能在标准态正向自发进行。"
+        ] },
+      { id: "cal2", sec: "四、计算题", num: 2, type: "calc", points: 5, chapter: "m3_ksp",
+        stem: "（5 分）25℃ 时，将 0.010 mol·dm<sup>−3</sup> 的 NaOH 溶液与 0.020 mol·dm<sup>−3</sup> 的 FeCl<sub>3</sub> 溶液等体积混合，试通过计算说明有无 Fe(OH)<sub>3</sub> 沉淀产生？（已知 K<sub>s</sub><sup>⊖</sup>[Fe(OH)<sub>3</sub>] = 2.64 × 10<sup>−37</sup>）",
+        ref: "今年课件 第二章3.pdf · 溶度积规则判断沉淀",
+        steps: [
+          "第一步（别忘等体积稀释！）：混合后体积加倍，浓度各减半：c(OH<sup>−</sup>) = 0.010 / 2 = 0.0050 mol·dm<sup>−3</sup>，c(Fe<sup>3+</sup>) = 0.020 / 2 = 0.010 mol·dm<sup>−3</sup>。",
+          "第二步：计算离子积 Q = [c(Fe<sup>3+</sup>)/c<sup>⊖</sup>] · [c(OH<sup>−</sup>)/c<sup>⊖</sup>]<sup>3</sup> = 0.010 × (0.0050)<sup>3</sup> = 1.25 × 10<sup>−9</sup>。",
+          "第三步：比较大小：Q = 1.25 × 10<sup>−9</sup> ≫ K<sub>s</sub><sup>⊖</sup> = 2.64 × 10<sup>−37</sup>。",
+          "结论：有 Fe(OH)<sub>3</sub> 沉淀产生。"
+        ] },
+      { id: "cal3", sec: "四、计算题", num: 3, type: "calc", points: 5, chapter: "m3_acid",
+        stem: "（5 分）已知由 H<sub>2</sub>CO<sub>3</sub>−HCO<sub>3</sub><sup>−</sup> 组成的缓冲溶液，其中 c(H<sub>2</sub>CO<sub>3</sub>) = 1.25 × 10<sup>−3</sup> mol·dm<sup>−3</sup>，c(HCO<sub>3</sub><sup>−</sup>) = 2.5 × 10<sup>−2</sup> mol·dm<sup>−3</sup>，求此缓冲溶液的 pH 值。（已知 H<sub>2</sub>CO<sub>3</sub>：K<sub>a1</sub><sup>⊖</sup> = 4.3 × 10<sup>−7</sup>，K<sub>a2</sub><sup>⊖</sup> = 5.61 × 10<sup>−11</sup>）",
+        ref: "今年课件 第二章2.pdf · 缓冲溶液 pH 公式",
+        steps: [
+          "第一步：识别共轭酸碱对为 H<sub>2</sub>CO<sub>3</sub> / HCO<sub>3</sub><sup>−</sup>，对应一级电离常数 K<sub>a1</sub><sup>⊖</sup> = 4.3 × 10<sup>−7</sup>（K<sub>a2</sub><sup>⊖</sup> 是干扰项，不要选错！）。",
+          "第二步：计算 pK<sub>a1</sub><sup>⊖</sup> = −lg(4.3 × 10<sup>−7</sup>) = 6.37。",
+          "第三步：代入缓冲公式 pH = pK<sub>a1</sub><sup>⊖</sup> + lg[c(HCO<sub>3</sub><sup>−</sup>) / c(H<sub>2</sub>CO<sub>3</sub>)] = 6.37 + lg[(2.5 × 10<sup>−2</sup>) / (1.25 × 10<sup>−3</sup>)] = 6.37 + lg 20 = 6.37 + 1.30 = 7.67。",
+          "结论：该缓冲溶液的 pH = 7.67。"
+        ] },
+      { id: "cal4", sec: "四、计算题", num: 4, type: "calc", points: 7, chapter: "m3_acid",
+        stem: "（7 分）20℃ 时，取甲酸（HCOOH）5.00 g 溶于 1.00 dm<sup>3</sup> 水中，测得该溶液的 pH 值为 2.35，试计算此温度下甲酸的解离常数。（HCOOH 的相对分子质量是 46）",
+        ref: "今年课件 第二章2.pdf · 一元弱酸解离常数计算",
+        steps: [
+          "第一步：求甲酸初始浓度 c = (5.00 / 46.0) / 1.00 = 0.1087 mol·dm<sup>−3</sup>。",
+          "第二步：由 pH 求平衡氢离子浓度：[H<sup>+</sup>] = [HCOO<sup>−</sup>] = 10<sup>−2.35</sup> = 4.47 × 10<sup>−3</sup> mol·dm<sup>−3</sup>。",
+          "第三步：代入精确定义式：K<sub>a</sub><sup>⊖</sup> = [H<sup>+</sup>][HCOO<sup>−</sup>] / (c − [H<sup>+</sup>]) = (4.47 × 10<sup>−3</sup>)<sup>2</sup> / (0.1087 − 0.00447) = 1.91 × 10<sup>−4</sup>。",
+          "提示：若使用最简式 K<sub>a</sub><sup>⊖</sup> ≈ [H<sup>+</sup>]<sup>2</sup> / c 得 1.84 × 10<sup>−4</sup>；因解离度约 4.1% 接近 5% 边界，保留分母减项（1.91 × 10<sup>−4</sup>）更严谨。"
+        ] },
+      { id: "cal5", sec: "四、计算题", num: 5, type: "calc", points: 8, chapter: "m2_kineq",
+        stem: "（8 分）反应 C(s) + H<sub>2</sub>O(g) = CO(g) + H<sub>2</sub>(g) 在 1000 K 达到平衡时，系统总压力为 100 kPa，H<sub>2</sub>O(g) 的转化率为 84.4%。试求该温度下的 K<sup>⊖</sup> 和 Δ<sub>r</sub>G<sub>m</sub><sup>⊖</sup>。",
+        ref: "今年课件 第一章2--3.pdf · 三段式求 K⊖ 与等温方程",
+        steps: [
+          "第一步（三段式，设起始 H<sub>2</sub>O(g) 为 1 mol，纯固体 C 不计入气体总量）：平衡时 n(H<sub>2</sub>O) = 1 − 0.844 = 0.156 mol，n(CO) = 0.844 mol，n(H<sub>2</sub>) = 0.844 mol；气体总物质的量 n<sub>总</sub> = 0.156 + 0.844 + 0.844 = 1.844 mol。",
+          "第二步：因系统总压 p<sub>总</sub> = 100 kPa = p<sup>⊖</sup>，各气体相对分压 p<sub>i</sub>/p<sup>⊖</sup> 恰好等于其物质的量分数 x<sub>i</sub> = n<sub>i</sub>/n<sub>总</sub>。",
+          "第三步：K<sup>⊖</sup> = [x(CO)·x(H<sub>2</sub>)] / x(H<sub>2</sub>O) = (0.844 / 1.844)<sup>2</sup> / (0.156 / 1.844) = 0.844<sup>2</sup> / (0.156 × 1.844) = 2.48。",
+          "第四步：Δ<sub>r</sub>G<sub>m</sub><sup>⊖</sup> = −RT ln K<sup>⊖</sup> = −8.314 × 1000 × ln(2.476) = −7540 J·mol<sup>−1</sup> = −7.54 kJ·mol<sup>−1</sup>。"
+        ] }
+    ];
+
+    const STORAGE_KEY = "chem_exam_workbench_v1";
+    let state = {
+      currentView: "practice",
+      currentId: QUESTIONS[0].id,
+      chapterFilter: "all",
+      instantExplain: true,
+      seconds: 0,
+      timerRunning: true,
+      answers: {},   // id -> { status: 'correct'|'wrong', value: any, revealed: bool, score: number }
+      marks: {}      // id -> true
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state.answers = parsed.answers || {};
+        state.marks = parsed.marks || {};
+        state.seconds = parsed.seconds || 0;
+        if (parsed.currentId && QUESTIONS.some(q => q.id === parsed.currentId)) {
+          state.currentId = parsed.currentId;
+        }
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          marks: state.marks,
+          seconds: state.seconds,
+          currentId: state.currentId
+        }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function getFilteredQuestions() {
+      if (state.chapterFilter === "all") return QUESTIONS;
+      return QUESTIONS.filter(q => q.chapter === state.chapterFilter);
+    }
+
+    function computeStats() {
+      let answered = 0, score = 0, correct = 0, wrong = 0;
+      QUESTIONS.forEach(q => {
+        const a = state.answers[q.id];
+        if (a && a.status) {
+          answered++;
+          if (a.status === "correct") {
+            correct++;
+            score += (typeof a.score === "number" ? a.score : q.points);
+          } else {
+            wrong++;
+            score += (typeof a.score === "number" ? a.score : 0);
+          }
+        }
+      });
+      const mistakeIds = QUESTIONS.filter(q => (state.answers[q.id]?.status === "wrong") || state.marks[q.id]).map(q => q.id);
+      return { answered, score, correct, wrong, mistakeCount: mistakeIds.length, mistakeIds };
+    }
+
+    function renderTopStats() {
+      const s = computeStats();
+      document.getElementById("topAnswered").textContent = s.answered;
+      document.getElementById("topScore").textContent = s.score;
+      document.getElementById("mistakeCount").textContent = s.mistakeCount;
+      const pct = Math.round((s.answered / QUESTIONS.length) * 100);
+      document.getElementById("sidebarRatio").textContent = pct + "%";
+      document.getElementById("progressBar").style.width = pct + "%";
+    }
+
+    function renderSidebarGrid() {
+      const container = document.getElementById("answerGrid");
+      const list = getFilteredQuestions();
+      const groups = ["一、判断题", "二、单选题", "三、填空题", "四、计算题"];
+      let html = "";
+      groups.forEach(g => {
+        const qs = list.filter(q => q.sec === g);
+        if (!qs.length) return;
+        const pts = qs.reduce((acc, q) => acc + q.points, 0);
+        html += `<div class="grid-section-label"><span>${g}</span><span>${qs.length}题 / ${pts}分</span></div><div class="q-grid">`;
+        qs.forEach(q => {
+          const a = state.answers[q.id];
+          const cls = [
+            "q-cell",
+            q.id === state.currentId ? "current" : "",
+            a?.status === "correct" ? "correct" : "",
+            a?.status === "wrong" ? "wrong" : "",
+            state.marks[q.id] ? "marked" : ""
+          ].filter(Boolean).join(" ");
+          html += `<button type="button" class="${cls}" data-qid="${q.id}" title="${g} 第${q.num}题">${q.num}</button>`;
+        });
+        html += `</div>`;
+      });
+      container.innerHTML = html || `<div class="empty-state" style="padding:20px 0;font-size:13px;">该章节在本卷暂无题目</div>`;
+    }
+
+    function normalizeAnswer(str) {
+      return (str || "").trim().toLowerCase().replace(/\s+/g, "").replace(/（/g, "(").replace(/）/g, ")").replace(/−/g, "-");
+    }
+
+    function renderQuestion() {
+      const list = getFilteredQuestions();
+      let q = list.find(item => item.id === state.currentId);
+      if (!q && list.length) {
+        q = list[0];
+        state.currentId = q.id;
+      }
+      const area = document.getElementById("questionArea");
+      if (!q) {
+        area.innerHTML = `<div class="empty-state">当前筛选条件下没有题目，请切换其他章节。</div>`;
+        return;
+      }
+
+      const idx = list.findIndex(item => item.id === q.id);
+      const ans = state.answers[q.id] || {};
+      const isMarked = !!state.marks[q.id];
+      const showExplain = !!(ans.revealed || (state.instantExplain && ans.status));
+
+      let interactiveHtml = "";
+
+      if (q.type === "tf") {
+        const vals = [{ v: true, label: "√ 正确" }, { v: false, label: "× 错误" }];
+        interactiveHtml = `<div class="tf-row">` + vals.map(opt => {
+          let cls = "opt-btn tf-btn";
+          if (showExplain) {
+            if (opt.v === q.answer) cls += " is-correct";
+            else if (ans.value === opt.v && ans.value !== q.answer) cls += " is-wrong";
+          } else if (ans.value === opt.v) {
+            cls += " selected";
+          }
+          return `<button type="button" class="${cls}" data-tf="${opt.v}">${opt.label}</button>`;
+        }).join("") + `</div>`;
+      } else if (q.type === "mc") {
+        const letters = ["A", "B", "C", "D"];
+        interactiveHtml = `<div class="options-list">` + q.options.map((optText, i) => {
+          let cls = "opt-btn";
+          if (showExplain) {
+            if (i === q.answer) cls += " is-correct";
+            else if (ans.value === i && ans.value !== q.answer) cls += " is-wrong";
+          } else if (ans.value === i) {
+            cls += " selected";
+          }
+          return `<button type="button" class="${cls}" data-mc="${i}"><span class="opt-key">${letters[i]}</span><span>${optText}</span></button>`;
+        }).join("") + `</div>`;
+      } else if (q.type === "fb") {
+        const savedVals = Array.isArray(ans.value) ? ans.value : [];
+        interactiveHtml = `<div class="blank-group">` + q.blanks.map((b, i) => `
+          <div class="blank-row">
+            <label class="blank-label" for="fb_in_${i}">${b.label}</label>
+            <input id="fb_in_${i}" class="text-input" type="text" placeholder="输入你的答案..." value="${(savedVals[i] || "").replace(/"/g, '&quot;')}" data-fb-idx="${i}" />
+          </div>
+        `).join("") + `</div>
+        <div class="action-bar">
+          <button type="button" class="btn-primary" id="checkFbBtn">核对答案与解析</button>
+        </div>`;
+      } else if (q.type === "calc") {
+        const draft = typeof ans.value === "string" ? ans.value : "";
+        interactiveHtml = `
+          <label for="calcDraft" style="display:block;font-size:13px;color:var(--ink-muted);margin-bottom:6px;">解题草稿区（写下你的公式与最终数值，再核对分步解析）</label>
+          <textarea id="calcDraft" class="scratchpad" placeholder="例如：第一步写出公式，代入已知量计算...">${draft}</textarea>
+          <div class="action-bar">
+            <button type="button" class="btn-primary" id="revealCalcBtn">${showExplain ? "已展开分步解析" : "查看分步标准解答"}</button>
+          </div>
+        `;
+      }
+
+      let explainHtml = "";
+      if (showExplain) {
+        let verdictClass = "verdict-info";
+        let verdictText = "参考答案与解析";
+        let boxClass = "explain-box";
+        if (ans.status === "correct") {
+          verdictClass = "verdict-ok";
+          verdictText = `回答正确（+${q.points} 分）`;
+          boxClass += " state-correct";
+        } else if (ans.status === "wrong") {
+          verdictClass = "verdict-err";
+          verdictText = "回答有误，已自动加入错题本";
+          boxClass += " state-wrong";
+        }
+
+        let bodyHtml = "";
+        if (q.type === "tf") {
+          bodyHtml = `<p><strong>标准答案：</strong>${q.answer ? "√（正确）" : "×（错误）"}</p><p>${q.explain}</p>`;
+        } else if (q.type === "mc") {
+          const letters = ["A", "B", "C", "D"];
+          bodyHtml = `<p><strong>标准答案：</strong>${letters[q.answer]}（${q.options[q.answer]}）</p><p>${q.explain}</p>`;
+        } else if (q.type === "fb") {
+          bodyHtml = `<p><strong>标准答案：</strong></p>` +
+            q.blanks.map(b => `<div class="formula-line"><strong>${b.label}：</strong>${b.display}</div>`).join("") +
+            (q.extraHtml || "") +
+            `<p style="margin-top:8px;"><strong>考点解析：</strong>${q.explain}</p>` +
+            `<div class="self-grade-row"><span>填空题如表述等价可手动判定：</span>
+              <button type="button" class="btn-ok" data-self="correct">记为做对 (+${q.points}分)</button>
+              <button type="button" class="btn-err" data-self="wrong">记为错题</button>
+            </div>`;
+        } else if (q.type === "calc") {
+          bodyHtml = q.steps.map(st => `<div class="formula-line">${st}</div>`).join("") +
+            `<div class="self-grade-row"><span>对照分步解析自评本题：</span>
+              <button type="button" class="btn-ok" data-self="correct">思路与结果均对 (+${q.points}分)</button>
+              <button type="button" class="btn-err" data-self="wrong">有错漏，加入错题本</button>
+            </div>`;
+        }
+
+        explainHtml = `
+          <div class="${boxClass}">
+            <div class="explain-head">
+              <span class="explain-verdict ${verdictClass}">${verdictText}</span>
+              <span class="explain-ref">${q.ref}</span>
+            </div>
+            <div class="explain-body">${bodyHtml}</div>
+          </div>
+        `;
+      } else if ((q.type === "tf" || q.type === "mc") && ans.value !== undefined) {
+        explainHtml = `<div class="action-bar"><button type="button" class="btn-secondary" id="revealObjBtn">查看本题解析</button></div>`;
+      }
+
+      area.innerHTML = `
+        <div class="q-meta">
+          <div class="q-badges">
+            <span class="badge badge-type">${q.sec} · 第 ${q.num} 题</span>
+            <span class="badge">${q.points} 分</span>
+            <span class="badge badge-chapter">${CHAPTER_NAMES[q.chapter]}</span>
+          </div>
+          <button type="button" class="mark-btn ${isMarked ? "active" : ""}" id="markBtn">
+            ${isMarked ? "已收藏" : "收藏此题"}
+          </button>
+        </div>
+
+        <div class="q-stem">${q.stem}</div>
+        ${interactiveHtml}
+        ${explainHtml}
+
+        <div class="sheet-footer">
+          <button type="button" class="btn-secondary" id="prevBtn" ${idx <= 0 ? "disabled style='opacity:0.45;cursor:not-allowed'" : ""}>上一题</button>
+          <span style="font-size:13px;color:var(--ink-muted);font-variant-numeric:tabular-nums;">当前列表第 ${idx + 1} / ${list.length} 题</span>
+          <button type="button" class="btn-primary" id="nextBtn" ${idx >= list.length - 1 ? "disabled style='opacity:0.45;cursor:not-allowed'" : ""}>下一题</button>
+        </div>
+      `;
+
+      bindQuestionEvents(q, list, idx);
+    }
+
+    function bindQuestionEvents(q, list, idx) {
+      const area = document.getElementById("questionArea");
+
+      area.querySelectorAll("[data-tf]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.tf === "true";
+          const isOk = val === q.answer;
+          state.answers[q.id] = { value: val, status: isOk ? "correct" : "wrong", score: isOk ? q.points : 0, revealed: state.instantExplain };
+          saveState();
+          renderAll();
+        });
+      });
+
+      area.querySelectorAll("[data-mc]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = Number(btn.dataset.mc);
+          const isOk = val === q.answer;
+          state.answers[q.id] = { value: val, status: isOk ? "correct" : "wrong", score: isOk ? q.points : 0, revealed: state.instantExplain };
+          saveState();
+          renderAll();
+        });
+      });
+
+      const checkFb = document.getElementById("checkFbBtn");
+      if (checkFb) {
+        checkFb.addEventListener("click", () => {
+          const vals = Array.from(area.querySelectorAll("[data-fb-idx]")).map(el => el.value);
+          let allMatch = true;
+          q.blanks.forEach((b, i) => {
+            const norm = normalizeAnswer(vals[i]);
+            const matched = b.accept.some(acc => normalizeAnswer(acc) === norm);
+            if (!matched) allMatch = false;
+          });
+          state.answers[q.id] = { value: vals, status: allMatch ? "correct" : "wrong", score: allMatch ? q.points : 0, revealed: true };
+          saveState();
+          renderAll();
+        });
+      }
+
+      const revealCalc = document.getElementById("revealCalcBtn");
+      if (revealCalc) {
+        revealCalc.addEventListener("click", () => {
+          const draft = document.getElementById("calcDraft").value;
+          const prev = state.answers[q.id] || {};
+          state.answers[q.id] = { ...prev, value: draft, revealed: true };
+          saveState();
+          renderAll();
+        });
+      }
+
+      const revealObj = document.getElementById("revealObjBtn");
+      if (revealObj) {
+        revealObj.addEventListener("click", () => {
+          state.answers[q.id].revealed = true;
+          saveState();
+          renderAll();
+        });
+      }
+
+      area.querySelectorAll("[data-self]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const st = btn.dataset.self;
+          const prev = state.answers[q.id] || {};
+          const draftEl = document.getElementById("calcDraft");
+          const val = draftEl ? draftEl.value : prev.value;
+          state.answers[q.id] = { value: val, status: st, score: st === "correct" ? q.points : 0, revealed: true };
+          saveState();
+          renderAll();
+          showToast(st === "correct" ? `已记为做对 (+${q.points}分)` : "已收入错题本");
+        });
+      });
+
+      const markBtn = document.getElementById("markBtn");
+      if (markBtn) {
+        markBtn.addEventListener("click", () => {
+          if (state.marks[q.id]) {
+            delete state.marks[q.id];
+            showToast("已取消收藏");
+          } else {
+            state.marks[q.id] = true;
+            showToast("已加入错题与收藏本");
+          }
+          saveState();
+          renderAll();
+        });
+      }
+
+      const prevBtn = document.getElementById("prevBtn");
+      if (prevBtn && idx > 0) {
+        prevBtn.addEventListener("click", () => {
+          state.currentId = list[idx - 1].id;
+          saveState();
+          renderAll();
+        });
+      }
+
+      const nextBtn = document.getElementById("nextBtn");
+      if (nextBtn && idx < list.length - 1) {
+        nextBtn.addEventListener("click", () => {
+          state.currentId = list[idx + 1].id;
+          saveState();
+          renderAll();
+        });
+      }
+    }
+
+    function renderMistakes() {
+      const container = document.getElementById("mistakesList");
+      const { mistakeIds } = computeStats();
+      if (!mistakeIds.length) {
+        container.innerHTML = `<div class="empty-state">目前还没有错题或收藏题。在刷题页答错或点击“收藏此题”后会自动汇总在这里。</div>`;
+        return;
+      }
+      container.innerHTML = mistakeIds.map(id => {
+        const q = QUESTIONS.find(x => x.id === id);
+        const isWrong = state.answers[id]?.status === "wrong";
+        const isMark = !!state.marks[id];
+        const plainStem = q.stem.replace(/<table[\s\S]*?<\/table>/g, " [含数据表]").replace(/<[^>]+>/g, "");
+        return `
+          <div class="mistake-item">
+            <div>
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap;">
+                <span class="badge badge-type">${q.sec} 第 ${q.num} 题</span>
+                <span class="badge badge-chapter">${CHAPTER_NAMES[q.chapter]}</span>
+                ${isWrong ? `<span class="badge" style="background:var(--copper-soft);color:var(--copper);border-color:var(--copper);">错题</span>` : ""}
+                ${isMark ? `<span class="badge" style="background:var(--amber-soft);color:var(--amber);border-color:var(--amber);">已收藏</span>` : ""}
+              </div>
+              <div style="font-size:14px;color:var(--ink);">${plainStem.slice(0, 120)}${plainStem.length > 120 ? "..." : ""}</div>
+            </div>
+            <button type="button" class="btn-secondary" data-jump="${q.id}" style="white-space:nowrap;">去重做</button>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.chapterFilter = "all";
+          document.getElementById("chapterFilter").value = "all";
+          state.currentId = btn.dataset.jump;
+          switchView("practice");
+        });
+      });
+    }
+
+    function renderSummary() {
+      const s = computeStats();
+      const acc = s.answered ? Math.round((s.correct / s.answered) * 100) : 0;
+      document.getElementById("summaryStats").innerHTML = `
+        <div class="score-box"><div class="label">当前总得分</div><div class="val">${s.score} / 100</div></div>
+        <div class="score-box"><div class="label">完成题数</div><div class="val">${s.answered} / 48</div></div>
+        <div class="score-box"><div class="label">已答题正确率</div><div class="val">${acc}%</div></div>
+        <div class="score-box"><div class="label">待攻克错题</div><div class="val" style="color:var(--copper);">${s.wrong}</div></div>
+      `;
+
+      const chKeys = Object.keys(CHAPTER_NAMES);
+      let rows = `<table style="width:100%;border-collapse:collapse;font-size:14px;">
+        <thead><tr style="background:var(--surface-alt);text-align:left;">
+          <th style="padding:9px 12px;border-bottom:1px solid var(--border);">对应课件章节</th>
+          <th style="padding:9px 12px;border-bottom:1px solid var(--border);">本卷题数</th>
+          <th style="padding:9px 12px;border-bottom:1px solid var(--border);">本卷分值</th>
+          <th style="padding:9px 12px;border-bottom:1px solid var(--border);">得分情况</th>
+          <th style="padding:9px 12px;border-bottom:1px solid var(--border);">操作</th>
+        </tr></thead><tbody>`;
+
+      chKeys.forEach(ck => {
+        const qs = QUESTIONS.filter(q => q.chapter === ck);
+        const totalPts = qs.reduce((acc, q) => acc + q.points, 0);
+        const gotPts = qs.reduce((acc, q) => acc + (state.answers[q.id]?.score || 0), 0);
+        const done = qs.filter(q => state.answers[q.id]?.status).length;
+        rows += `<tr>
+          <td style="padding:9px 12px;border-bottom:1px solid var(--border);font-weight:600;">${CHAPTER_NAMES[ck]}</td>
+          <td style="padding:9px 12px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums;">${done} / ${qs.length} 题</td>
+          <td style="padding:9px 12px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums;">${totalPts} 分</td>
+          <td style="padding:9px 12px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums;color:var(--cobalt);font-weight:600;">${gotPts} / ${totalPts} 分</td>
+          <td style="padding:9px 12px;border-bottom:1px solid var(--border);"><button type="button" class="btn-secondary" data-focus-ch="${ck}" style="padding:4px 10px;font-size:12.5px;">专项刷本章</button></td>
+        </tr>`;
+      });
+      rows += `</tbody></table>`;
+      document.getElementById("chapterBreakdown").innerHTML = rows;
+
+      document.querySelectorAll("[data-focus-ch]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.chapterFilter = btn.dataset.focusCh;
+          document.getElementById("chapterFilter").value = state.chapterFilter;
+          const first = getFilteredQuestions()[0];
+          if (first) state.currentId = first.id;
+          switchView("practice");
+        });
+      });
+    }
+
+    function switchView(viewName) {
+      state.currentView = viewName;
+      document.querySelectorAll(".nav-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.view === viewName);
+      });
+      ["practice", "mistakes", "guide", "summary"].forEach(v => {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
+      });
+      renderAll();
+    }
+
+    function renderAll() {
+      renderTopStats();
+      if (state.currentView === "practice") {
+        renderSidebarGrid();
+        renderQuestion();
+      } else if (state.currentView === "mistakes") {
+        renderMistakes();
+      } else if (state.currentView === "summary") {
+        renderSummary();
+      }
+    }
+
+    // Mini Calculators
+    function updateCalculators() {
+      // 1. Gibbs
+      const dh = parseFloat(document.getElementById("c_dh").value);
+      const ds = parseFloat(document.getElementById("c_ds").value);
+      const t = parseFloat(document.getElementById("c_t").value);
+      const outG = document.getElementById("out_gibbs");
+      if (!isNaN(dh) && !isNaN(ds) && !isNaN(t)) {
+        const dg = dh - t * (ds / 1000);
+        const tTurn = ds !== 0 ? (dh * 1000 / ds) : NaN;
+        const turnTxt = isFinite(tTurn) && tTurn > 0 ? `；转向温度 T = ${tTurn.toFixed(1)} K` : "";
+        outG.textContent = `ΔrGm⊖ = ${dg.toFixed(2)} kJ/mol（${dg < 0 ? "正向自发" : "正向非自发"}）${turnTxt}`;
+      } else {
+        outG.textContent = "请输入有效数值";
+      }
+
+      // 2. Buffer
+      const ka = parseFloat(document.getElementById("c_ka").value);
+      const ca = parseFloat(document.getElementById("c_acid").value);
+      const cb = parseFloat(document.getElementById("c_base").value);
+      const outB = document.getElementById("out_buffer");
+      if (ka > 0 && ca > 0 && cb > 0) {
+        const pka = -Math.log10(ka);
+        const ph = pka + Math.log10(cb / ca);
+        outB.textContent = `pKa⊖ = ${pka.toFixed(2)}；pH = ${ph.toFixed(2)}`;
+      } else {
+        outB.textContent = "请输入正数（支持科学计数法如 4.3e-7）";
+      }
+
+      // 3. Keq
+      const k = parseFloat(document.getElementById("c_k").value);
+      const tk = parseFloat(document.getElementById("c_tk").value);
+      const outK = document.getElementById("out_keq");
+      if (k > 0 && tk > 0) {
+        const dg = -8.314 * tk * Math.log(k) / 1000;
+        outK.textContent = `ΔrGm⊖ = ${dg.toFixed(2)} kJ/mol`;
+      } else {
+        outK.textContent = "请输入大于 0 的 K⊖ 与温度";
+      }
+    }
+
+    // Event bindings
+    document.querySelectorAll(".nav-tab").forEach(tab => {
+      tab.addEventListener("click", () => switchView(tab.dataset.view));
+    });
+
+    document.getElementById("answerGrid").addEventListener("click", e => {
+      const btn = e.target.closest("[data-qid]");
+      if (!btn) return;
+      state.currentId = btn.dataset.qid;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("chapterFilter").addEventListener("change", e => {
+      state.chapterFilter = e.target.value;
+      const list = getFilteredQuestions();
+      if (list.length) state.currentId = list[0].id;
+      renderAll();
+    });
+
+    document.getElementById("toggleInstantBtn").addEventListener("click", e => {
+      state.instantExplain = !state.instantExplain;
+      e.currentTarget.textContent = "即时解析：" + (state.instantExplain ? "开" : "关");
+      showToast(state.instantExplain ? "已开启答题后立即显示解析" : "已切换为模拟考模式（手动展开解析）");
+      renderQuestion();
+    });
+
+    let resetArmed = false;
+    document.getElementById("resetBtn").addEventListener("click", e => {
+      if (!resetArmed) {
+        resetArmed = true;
+        e.currentTarget.textContent = "再次点击确认清空";
+        e.currentTarget.style.borderColor = "var(--copper)";
+        e.currentTarget.style.color = "var(--copper)";
+        setTimeout(() => {
+          resetArmed = false;
+          e.currentTarget.textContent = "清空记录";
+          e.currentTarget.style.borderColor = "";
+          e.currentTarget.style.color = "";
+        }, 3000);
+        return;
+      }
+      resetArmed = false;
+      state.answers = {};
+      state.marks = {};
+      state.seconds = 0;
+      e.currentTarget.textContent = "清空记录";
+      e.currentTarget.style.borderColor = "";
+      e.currentTarget.style.color = "";
+      saveState();
+      renderAll();
+      showToast("已清空全部做题记录");
+    });
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    document.getElementById("timerText").textContent = formatTime(state.seconds);
+    document.getElementById("timerBtn").addEventListener("click", () => {
+      state.timerRunning = !state.timerRunning;
+      showToast(state.timerRunning ? "计时已继续" : "计时已暂停");
+    });
+
+    setInterval(() => {
+      if (state.timerRunning && state.currentView === "practice") {
+        state.seconds++;
+        document.getElementById("timerText").textContent = formatTime(state.seconds);
+        if (state.seconds % 10 === 0) saveState();
+      }
+    }, 1000);
+
+    ["c_dh", "c_ds", "c_t", "c_ka", "c_acid", "c_base", "c_k", "c_tk"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateCalculators);
+    });
+
+    // Keyboard navigation (Left/Right arrows when not typing)
+    document.addEventListener("keydown", e => {
+      if (state.currentView !== "practice") return;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      const list = getFilteredQuestions();
+      const idx = list.findIndex(q => q.id === state.currentId);
+      if (e.key === "ArrowRight" && idx >= 0 && idx < list.length - 1) {
+        state.currentId = list[idx + 1].id;
+        saveState();
+        renderAll();
+      } else if (e.key === "ArrowLeft" && idx > 0) {
+        state.currentId = list[idx - 1].id;
+        saveState();
+        renderAll();
+      }
+    });
+
+    updateCalculators();
+    renderAll();
+  </script>
+</body>
+</html>
