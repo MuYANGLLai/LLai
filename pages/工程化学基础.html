@@ -412,9 +412,19 @@
 
     .tf-btn {
       justify-content: center;
+      align-items: center;
       font-size: 15.5px;
       padding: 15px 18px;
     }
+    .tf-icon {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      flex: none;
+      vertical-align: -0.32em;
+    }
+    .tf-icon-true { color: var(--emerald); }
+    .tf-icon-false { color: var(--copper); }
 
     /* Fill-in & Calculation Areas */
     .blank-group {
@@ -1392,6 +1402,11 @@
       return (str || "").trim().toLowerCase().replace(/\s+/g, "").replace(/（/g, "(").replace(/）/g, ")").replace(/−/g, "-");
     }
 
+    function tfIcon(isTrue) {
+      const path = isTrue ? 'M6.5 11.9l3.4 3.4 7.5-7.5' : 'M8 8l8 8M16 8l-8 8';
+      return `<svg class="tf-icon ${isTrue ? "tf-icon-true" : "tf-icon-false"}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".1"/><circle cx="12" cy="12" r="9.4" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2"/><path d="${path}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    }
+
     function renderQuestion() {
       const list = getFilteredQuestions();
       let q = list.find(item => item.id === state.currentId);
@@ -1413,7 +1428,7 @@
       let interactiveHtml = "";
 
       if (q.type === "tf") {
-        const vals = [{ v: true, label: "√ 正确" }, { v: false, label: "× 错误" }];
+        const vals = [{ v: true, label: "正确" }, { v: false, label: "错误" }];
         interactiveHtml = `<div class="tf-row">` + vals.map(opt => {
           let cls = "opt-btn tf-btn";
           if (showExplain) {
@@ -1422,7 +1437,7 @@
           } else if (ans.value === opt.v) {
             cls += " selected";
           }
-          return `<button type="button" class="${cls}" data-tf="${opt.v}">${opt.label}</button>`;
+          return `<button type="button" class="${cls}" data-tf="${opt.v}">${tfIcon(opt.v)}<span>${opt.label}</span></button>`;
         }).join("") + `</div>`;
       } else if (q.type === "mc") {
         const letters = ["A", "B", "C", "D"];
@@ -1475,7 +1490,7 @@
 
         let bodyHtml = "";
         if (q.type === "tf") {
-          bodyHtml = `<p><strong>标准答案：</strong>${q.answer ? "√（正确）" : "×（错误）"}</p><p>${q.explain}</p>`;
+          bodyHtml = `<p><strong>标准答案：</strong>${tfIcon(q.answer)} ${q.answer ? "正确" : "错误"}</p><p>${q.explain}</p>`;
         } else if (q.type === "mc") {
           const letters = ["A", "B", "C", "D"];
           bodyHtml = `<p><strong>标准答案：</strong>${letters[q.answer]}（${q.options[q.answer]}）</p><p>${q.explain}</p>`;
