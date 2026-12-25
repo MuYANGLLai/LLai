@@ -1067,7 +1067,9 @@ button, input { font-family: inherit; }
   padding: 0.08em 0.2em 0 0.08em;
   line-height: 1.2;
 }
-.native-sqrt { font-size: 1em; vertical-align: middle; margin: 0 0.1em; }
+.drawn-sqrt { position: relative; display: inline-flex; align-items: center; vertical-align: middle; margin: 0 0.1em; padding: 0.16em 0.16em 0.02em 0.85em; white-space: nowrap; }
+.drawn-sqrt > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.drawn-radicand { display: inline-block; white-space: nowrap; line-height: 1.2; }
 .mvec {
   position: relative;
   display: inline-block;
@@ -2169,6 +2171,7 @@ const APP_DATA = {"chapters": [{"num": 1, "title": "物理学和力学", "lectur
 
   // ---- Formula Quick-Reference Drawer ----
   function renderFormulaDrawer() {
+    releaseRadicals($("formulaBody"));
     const tabsEl = $("formulaTabs");
     tabsEl.innerHTML = APP_DATA.formulas.map((t) =>
       `<button class="filter-pill ${t.id === state.formulaTabId ? "active" : ""}" data-ftab="${t.id}">${t.label}</button>`
@@ -2191,7 +2194,7 @@ const APP_DATA = {"chapters": [{"num": 1, "title": "物理学和力学", "lectur
         </table>
       </div>
     `;
-    renderNativeRadicals($("formulaBody"));
+    renderRadicals($("formulaBody"));
   }
 
   function openFormulaDrawer() {
@@ -2209,29 +2212,56 @@ const APP_DATA = {"chapters": [{"num": 1, "title": "物理学和力学", "lectur
     $("sidebarScrim").classList.remove("open");
   }
 
-  function renderNativeRadicals(container) {
-    const mathNS = "http://www.w3.org/1998/Math/MathML";
+  function updateRadicalShape(element) {
+    const width = element.offsetWidth;
+    const height = element.offsetHeight;
+    if (!width || !height) return;
+    const em = parseFloat(getComputedStyle(element).fontSize);
+    const svg = element.querySelector(":scope > svg");
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    svg.firstElementChild.setAttribute("d", `M 0.5 ${height * 0.56} L ${em * 0.18} ${height * 0.51} L ${em * 0.36} ${height - 1} L ${em * 0.76} 0.75 L ${width - 0.5} 0.75`);
+  }
+  const radicalObserver = typeof ResizeObserver === "function" ? new ResizeObserver((entries) => {
+    entries.forEach((entry) => updateRadicalShape(entry.target));
+  }) : null;
+  function releaseRadicals(container) {
+    if (radicalObserver) container.querySelectorAll(".drawn-sqrt").forEach((element) => radicalObserver.unobserve(element));
+  }
+  function renderRadicals(container) {
+    const svgNS = "http://www.w3.org/2000/svg";
     Array.from(container.querySelectorAll(".msqrt")).reverse().forEach((oldRoot) => {
       const body = Array.from(oldRoot.children).find((child) => child.classList.contains("mrad-body"));
       if (!body) return;
-      const math = document.createElementNS(mathNS, "math");
-      const root = document.createElementNS(mathNS, "msqrt");
-      const content = document.createElementNS(mathNS, "mtext");
-      math.setAttribute("class", "native-sqrt");
-      while (body.firstChild) content.appendChild(body.firstChild);
-      root.appendChild(content);
-      math.appendChild(root);
-      oldRoot.replaceWith(math);
+      const root = document.createElement("span");
+      const radicand = document.createElement("span");
+      const svg = document.createElementNS(svgNS, "svg");
+      const path = document.createElementNS(svgNS, "path");
+      root.className = "drawn-sqrt";
+      radicand.className = "drawn-radicand";
+      svg.setAttribute("aria-hidden", "true");
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", "currentColor");
+      path.setAttribute("stroke-width", "1.2");
+      path.setAttribute("stroke-linejoin", "round");
+      svg.appendChild(path);
+      while (body.firstChild) radicand.appendChild(body.firstChild);
+      root.setAttribute("aria-label", `平方根 ${radicand.textContent}`);
+      root.append(svg, radicand);
+      oldRoot.replaceWith(root);
+      updateRadicalShape(root);
+      if (radicalObserver) radicalObserver.observe(root);
     });
   }
+  if (!radicalObserver) window.addEventListener("resize", () => document.querySelectorAll(".drawn-sqrt").forEach(updateRadicalShape));
 
   function renderViewOnly() {
     stopActiveAnimations();
     const root = $("appRoot");
+    releaseRadicals(root);
     if (state.activeView === "lecture") renderLectureView(root);
     else if (state.activeView === "practice") renderPracticeView(root);
     else renderNotebookView(root);
-    renderNativeRadicals(root);
+    renderRadicals(root);
   }
 
   function renderAll() {
