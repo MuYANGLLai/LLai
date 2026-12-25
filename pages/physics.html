@@ -1648,6 +1648,7 @@ const APP_DATA = {"chapters": [{"num": 1, "title": "物理学和力学", "lectur
         <div class="lab-canvas-wrap">
           <canvas id="rvCanvas" class="lab-canvas"></canvas>
         </div>
+        <p style="margin:-4px 0 12px;font-size:0.8rem;color:var(--ink-muted);">蓝点沿圆周匀速旋转；红点是 x 轴上的位移投影，到达两端时会自然减速并反向。</p>
         <div class="lab-readout">
           <div class="readout-item"><div class="readout-label">时间 t</div><div class="readout-val" id="rvT">0.00 s</div></div>
           <div class="readout-item"><div class="readout-label">相位 ωt + φ₀</div><div class="readout-val" id="rvPhase">0.00 rad</div></div>
@@ -1680,9 +1681,16 @@ const APP_DATA = {"chapters": [{"num": 1, "title": "物理学和力学", "lectur
     let t = 0;
     let lastTs = performance.now();
     let rafId = null;
+    let lastReadoutTs = -Infinity;
+    let rect = canvas.getBoundingClientRect();
+    const updateCanvasSize = () => { rect = canvas.getBoundingClientRect(); };
+    const resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(updateCanvasSize) : null;
+    if (resizeObserver) resizeObserver.observe(canvas);
+    else window.addEventListener("resize", updateCanvasSize);
 
     const ampEl = $("rvAmp"), omEl = $("rvOmega"), phiEl = $("rvPhi");
     const playBtn = $("rvPlayBtn"), resetBtn = $("rvResetBtn");
+    const readouts = { t: $("rvT"), phase: $("rvPhase"), x: $("rvX"), v: $("rvV"), a: $("rvA") };
 
     function fmtPhi(deg) {
       const map = {
@@ -1722,7 +1730,6 @@ const APP_DATA = {"chapters": [{"num": 1, "title": "物理学和力学", "lectur
       if (playing) t += dt;
 
       const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
       if (rect.width > 0) {
         const width = Math.round(rect.width * dpr);
         const height = Math.round(rect.height * dpr);
@@ -1745,12 +1752,15 @@ const APP_DATA = {"chapters": [{"num": 1, "title": "物理学和力学", "lectur
       const a = -omega * omega * x;
 
       // Update numeric readout
-      $("rvT").textContent = `${t.toFixed(2)} s`;
-      const normP = ((phase % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-      $("rvPhase").textContent = `${(normP / Math.PI).toFixed(2)}π rad`;
-      $("rvX").textContent = `${x >= 0 ? "+" : ""}${x.toFixed(2)} m`;
-      $("rvV").textContent = `${v >= 0 ? "+" : ""}${v.toFixed(2)} m/s (${v > 0.02 ? "向右" : v < -0.02 ? "向左" : "瞬时静止"})`;
-      $("rvA").textContent = `${a >= 0 ? "+" : ""}${a.toFixed(2)} m/s²`;
+      if (now - lastReadoutTs >= 100) {
+        lastReadoutTs = now;
+        readouts.t.textContent = `${t.toFixed(2)} s`;
+        const normP = ((phase % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+        readouts.phase.textContent = `${(normP / Math.PI).toFixed(2)}π rad`;
+        readouts.x.textContent = `${x >= 0 ? "+" : ""}${x.toFixed(2)} m`;
+        readouts.v.textContent = `${v >= 0 ? "+" : ""}${v.toFixed(2)} m/s (${v > 0.02 ? "向右" : v < -0.02 ? "向左" : "瞬时静止"})`;
+        readouts.a.textContent = `${a >= 0 ? "+" : ""}${a.toFixed(2)} m/s²`;
+      }
 
       // Geometry: Left circle centered at (cx, cy), right wave graph
       const scale = Math.min(54, (H - 64) / 3.4);
@@ -1801,8 +1811,11 @@ const APP_DATA = {"chapters": [{"num": 1, "title": "物理学和力学", "lectur
       ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(vx, vy); ctx.stroke();
 
       // x-axis projection dot
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, Math.abs(vy - cy) / 18);
       ctx.fillStyle = "#B03028";
       ctx.beginPath(); ctx.arc(vx, cy, 5.5, 0, 2 * Math.PI); ctx.fill();
+      ctx.restore();
 
       // Keep the rotating tip visible when it overlaps its projection.
       ctx.fillStyle = "#163E6E";
@@ -1848,7 +1861,11 @@ const APP_DATA = {"chapters": [{"num": 1, "title": "物理学和力学", "lectur
     }
 
     rafId = requestAnimationFrame(draw);
-    activeAnimCleanup = () => { if (rafId) cancelAnimationFrame(rafId); };
+    activeAnimCleanup = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (resizeObserver) resizeObserver.disconnect();
+      else window.removeEventListener("resize", updateCanvasSize);
+    };
   }
 
   // ---- Interactive Demo 2: Standing Wave & Half-Wave Loss Lab (Ch 10) ----
