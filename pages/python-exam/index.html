@@ -39,17 +39,17 @@
           <button type="button" class="nav-tab" role="tab" id="tab-btn-mcq" aria-selected="false" data-tab="mcq">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m9 12 2 2 4-4"></path></svg>
             <span>极速刷单选</span>
-            <span class="nav-count" id="nav-mcq-count">52</span>
+            <span class="nav-count" id="nav-mcq-count">66</span>
           </button>
           <button type="button" class="nav-tab" role="tab" id="tab-btn-blanks" aria-selected="false" data-tab="blanks">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
             <span>程序填空特训</span>
-            <span class="nav-count" id="nav-blanks-count">16</span>
+            <span class="nav-count" id="nav-blanks-count">20</span>
           </button>
           <button type="button" class="nav-tab" role="tab" id="tab-btn-coding" aria-selected="false" data-tab="coding">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
             <span>编程大题实战</span>
-            <span class="nav-count" id="nav-coding-count">9</span>
+            <span class="nav-count" id="nav-coding-count">12</span>
           </button>
           <button type="button" class="nav-tab" role="tab" id="tab-btn-cheatsheet" aria-selected="false" data-tab="cheatsheet">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
@@ -90,11 +90,11 @@
           <div class="page-header">
             <div>
               <h1 class="page-title">考情与模拟卷总览</h1>
-              <p class="page-desc">整合《模拟卷 2 / 3 / 4》、课程复习 PPT 与往期作业的考点分布与避坑要点</p>
+              <p class="page-desc">完整整合《模拟卷 A / B / C》、《模拟卷 2》、课程复习 PPT 与往期作业的考点分布与避坑要点</p>
             </div>
             <div class="card-actions">
               <button type="button" class="btn" onclick="switchTab('bootcamp')">零基础通关</button>
-              <button type="button" class="btn btn-primary" onclick="switchTab('coding'); selectCoding(7);">练最新大题</button>
+              <button type="button" class="btn btn-primary" onclick="switchTab('coding'); selectCoding(9);">练 C 卷大题</button>
             </div>
           </div>
 
@@ -130,58 +130,65 @@
             </div>
             <div class="alert alert-warning" style="margin-bottom:20px;">
               <strong>考纲对齐说明</strong><br>
-              模拟卷 2 的第 8–10 题和模拟卷 3/4 的第 7、9、10 题涉及第 9–11 章。正式考只考到第 8 章（输入输出、数据类型、控制结构、函数、文件、GUI），刷题时优先掌握考纲内题目。
+              模拟卷 2 与模拟卷 A / B / C 的第 8–10 题（及 A 卷第 7 题）涉及第 9–11 章。正式考只考到第 8 章（输入输出、数据类型、控制结构、函数、文件、GUI），刷题时优先掌握考纲内题目。
             </div>
           </div>
 
           <div class="card">
             <div class="card-title">
-              <span>《模拟卷 4》逐题考点透视（最新）</span>
+              <span>《模拟卷 C》完整版逐题考点透视</span>
               <div class="card-actions">
-                <button type="button" class="btn btn-sm" onclick="switchTab('blanks'); selectBlank(13);">练填空 11–13</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('coding'); selectCoding(7);">写大题 14–15</button>
+                <button type="button" class="btn btn-sm" onclick="switchTab('mcq'); setMcqFilter('mockC');">刷 C 卷单选</button>
+                <button type="button" class="btn btn-sm" onclick="switchTab('blanks'); selectBlank(17);">练填空 11–13</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('coding'); selectCoding(9);">写大题 1–2</button>
               </div>
             </div>
-            <div class="table-wrapper" role="region" tabindex="0" aria-label="模拟卷4考点表">
+            <div class="table-wrapper" role="region" tabindex="0" aria-label="模拟卷C考点表">
               <table class="styled-table">
                 <thead>
                   <tr><th>题号</th><th>题型</th><th>核心考点与细节</th><th>状态</th></tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td class="tabular">1–10</td>
+                    <td class="tabular">1–7</td>
                     <td>单选</td>
-                    <td>与《模拟卷 3》完全重合（高频：<code class="inline-code">5e-2</code>、<code class="inline-code">'r+'</code>、<code class="inline-code">s.find()</code>、条件逻辑、列表可变、函数可无返回值）</td>
-                    <td><span class="tag tag-green">高复现</span></td>
+                    <td>计算思维特征、合法标识符 <code class="inline-code">My_Name</code>、列表重复乘法、<code class="inline-code">upper()</code>、空集合 <code class="inline-code">set()</code>、<code class="inline-code">'w'</code> 覆盖写、默认参数函数</td>
+                    <td><span class="tag tag-green">考纲内</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">8–10</td>
+                    <td>单选</td>
+                    <td>WordCloud 词云库、过拟合 (Overfitting)、LLM Token</td>
+                    <td><span class="tag tag-amber">超纲了解</span></td>
                   </tr>
                   <tr>
                     <td class="tabular">11</td>
                     <td>填空</td>
-                    <td>随机整数列表求奇数之和（<code class="inline-code">n % 2 == 1</code>）与降序排序最大值（<code class="inline-code">sorted_nums[0]</code>）</td>
+                    <td>集合自动去重并降序排列（<code class="inline-code">while</code>、<code class="inline-code">randint</code>、<code class="inline-code">add(n)</code>、<code class="inline-code">reverse=True</code>）</td>
                     <td><span class="tag tag-blue">重点</span></td>
                   </tr>
                   <tr>
                     <td class="tabular">12</td>
                     <td>填空</td>
-                    <td>英汉字典查询与添加（<code class="inline-code">while True</code>、<code class="inline-code">break</code>、<code class="inline-code">d[word]</code>、<code class="inline-code">len(d)</code>）</td>
+                    <td>统计字符串数字与大写字母个数（标准写法 <code class="inline-code">char.isdigit()</code>，原答案误作 <code class="inline-code">isdigit(char)</code>）</td>
                     <td><span class="tag tag-blue">重点</span></td>
                   </tr>
                   <tr>
                     <td class="tabular">13</td>
                     <td>填空</td>
-                    <td>双函数嵌套：阶乘函数 <code class="inline-code">f1(n)</code> 与列表阶乘和 <code class="inline-code">f2(lst)</code></td>
-                    <td><span class="tag tag-blue">函数必练</span></td>
+                    <td>递归计算斐波那契数列第 n 项（<code class="inline-code">return 1</code>、<code class="inline-code">fib(n-1)</code>、<code class="inline-code">main()</code>）</td>
+                    <td><span class="tag tag-blue">递归必练</span></td>
                   </tr>
                   <tr>
-                    <td class="tabular">14</td>
+                    <td class="tabular">编程 1</td>
                     <td>GUI 编程</td>
-                    <td>游乐园门票计费：单选 <code class="inline-code">Radiobutton</code> + 复选 <code class="inline-code">Checkbutton</code> 混合使用（20 分）</td>
+                    <td>酒店客房预订（3 档房型单选 + 双早/加床复选 + 入住天数，保存为 <code class="inline-code">exam_c_1.py</code>，20 分）</td>
                     <td><span class="tag tag-purple">可模拟运行</span></td>
                   </tr>
                   <tr>
-                    <td class="tabular">15</td>
-                    <td>文件编程</td>
-                    <td><code class="inline-code">fruit.txt</code> 逗号分隔跳表头（原题误拼 furit；参考输出含 4000.00，条件用 <code class="inline-code">&gt;= 4000</code>）</td>
+                    <td class="tabular">编程 2</td>
+                    <td>文件读写</td>
+                    <td><code class="inline-code">scores_raw.txt</code> 跳表头算总评并写入 <code class="inline-code">final_report.txt</code>（9 名学生，<code class="inline-code">exam_c_2.py</code>，15 分）</td>
                     <td><span class="tag tag-purple">可模拟运行</span></td>
                   </tr>
                 </tbody>
@@ -191,13 +198,76 @@
 
           <div class="card">
             <div class="card-title">
-              <span>《模拟卷 3》与复习 PPT 考点透视</span>
+              <span>《模拟卷 B》完整版逐题考点透视</span>
               <div class="card-actions">
-                <button type="button" class="btn btn-sm" onclick="switchTab('mcq'); setMcqFilter('mock3');">刷模拟卷 3 单选</button>
-                <button type="button" class="btn btn-sm" onclick="switchTab('coding'); selectCoding(4);">写模拟卷 3 大题</button>
+                <button type="button" class="btn btn-sm" onclick="switchTab('mcq'); setMcqFilter('mockB');">刷 B 卷单选</button>
+                <button type="button" class="btn btn-sm" onclick="switchTab('blanks'); selectBlank(14);">练填空 11–13</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('coding'); selectCoding(7);">写大题 1–2</button>
               </div>
             </div>
-            <div class="table-wrapper" role="region" tabindex="0" aria-label="模拟卷3考点表">
+            <div class="table-wrapper" role="region" tabindex="0" aria-label="模拟卷B考点表">
+              <table class="styled-table">
+                <thead>
+                  <tr><th>题号</th><th>题型</th><th>核心考点与细节</th><th>状态</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="tabular">1–7</td>
+                    <td>单选</td>
+                    <td>分解思想、元组与列表比较、元组可含列表、<code class="inline-code">{:.2f}</code>、<code class="inline-code">pip install</code>、追加模式 <code class="inline-code">'a'</code>、函数默认参数位置</td>
+                    <td><span class="tag tag-green">考纲内</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">8–10</td>
+                    <td>单选</td>
+                    <td>pandas 表格处理、监督学习、大模型幻觉</td>
+                    <td><span class="tag tag-amber">超纲了解</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">11</td>
+                    <td>填空</td>
+                    <td>20 个 <code class="inline-code">[10, 50]</code> 随机整数求奇数和与最大值（<code class="inline-code">n%2==1</code>、<code class="inline-code">max_val=n</code>）</td>
+                    <td><span class="tag tag-blue">重点</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">12</td>
+                    <td>填空</td>
+                    <td>英汉字典查询与添加（<code class="inline-code">while True</code>、<code class="inline-code">break</code>、<code class="inline-code">dictionary[word]</code>、<code class="inline-code">len(dictionary)</code>）</td>
+                    <td><span class="tag tag-blue">重点</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">13</td>
+                    <td>填空</td>
+                    <td>双函数嵌套：阶乘函数 <code class="inline-code">factorial(n)</code> 与列表阶乘和 <code class="inline-code">sum_factorials(lst)</code></td>
+                    <td><span class="tag tag-blue">函数必练</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">编程 1</td>
+                    <td>GUI 编程</td>
+                    <td>游乐园门票计费：3 档单选 + 双复选（VIP +40、保险 +5，<code class="inline-code">exam_final_1.py</code>，20 分）</td>
+                    <td><span class="tag tag-purple">可模拟运行</span></td>
+                  </tr>
+                  <tr>
+                    <td class="tabular">编程 2</td>
+                    <td>文件编程</td>
+                    <td><code class="inline-code">fruit_sales.txt</code> 跳表头，筛选销售额超过 300 元的水果及总销售额（<code class="inline-code">exam_final_2.py</code>，15 分）</td>
+                    <td><span class="tag tag-purple">可模拟运行</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>《模拟卷 A》与复习 PPT 考点透视</span>
+              <div class="card-actions">
+                <button type="button" class="btn btn-sm" onclick="switchTab('mcq'); setMcqFilter('mock3');">刷 A 卷单选</button>
+                <button type="button" class="btn btn-sm" onclick="switchTab('blanks'); selectBlank(10);">练填空 11–13</button>
+                <button type="button" class="btn btn-sm" onclick="switchTab('coding'); selectCoding(4);">写 A 卷大题</button>
+              </div>
+            </div>
+            <div class="table-wrapper" role="region" tabindex="0" aria-label="模拟卷A考点表">
               <table class="styled-table">
                 <thead>
                   <tr><th>题号</th><th>题型</th><th>核心考点与细节</th><th>状态</th></tr>
@@ -216,21 +286,21 @@
                     <td><span class="tag tag-amber">超纲了解</span></td>
                   </tr>
                   <tr>
-                    <td class="tabular">11–12</td>
+                    <td class="tabular">11–13</td>
                     <td>填空</td>
-                    <td><code class="inline-code">sum(data)/len(data)</code> 与 <code class="inline-code">math.sqrt(var)</code>；去标点 <code class="inline-code">replace</code> + <code class="inline-code">lower().split()</code> + <code class="inline-code">get()</code></td>
+                    <td>均值与标准差（<code class="inline-code">math.sqrt(var)</code>，原答案误写 var）；句子词频统计；平方和函数 <code class="inline-code">calculate_square_sum</code></td>
                     <td><span class="tag tag-blue">重点</span></td>
                   </tr>
                   <tr>
-                    <td class="tabular">13</td>
+                    <td class="tabular">编程 1</td>
                     <td>GUI 编程</td>
-                    <td>图书借阅收费（4 档会员单选 + 本数输入 + 计算按钮，20 分）</td>
+                    <td>图书借阅收费（4 档会员单选 + 本数输入 + 计算按钮，<code class="inline-code">exam2_1.py</code>，20 分）</td>
                     <td><span class="tag tag-purple">可模拟运行</span></td>
                   </tr>
                   <tr>
-                    <td class="tabular">14</td>
+                    <td class="tabular">编程 2</td>
                     <td>文件编程</td>
-                    <td><code class="inline-code">scores.txt</code> 跳表头 <code class="inline-code">f1.readline()</code>，按 40%+60% 写入 <code class="inline-code">scored.txt</code>（15 分）</td>
+                    <td>武侠 <code class="inline-code">record.txt</code>：筛选武功数 &gt; 3 的人物并用集合去重统计总数（17 种，<code class="inline-code">exam2_2.py</code>，15 分）</td>
                     <td><span class="tag tag-purple">可模拟运行</span></td>
                   </tr>
                   <tr>
@@ -269,9 +339,9 @@
             <div class="card">
               <div class="card-title">考前冲刺顺序</div>
               <ol style="padding-inline-start:18px; font-size:0.875rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:8px; line-height:1.6;">
-                <li><strong>先通三大弱项（35 分大题）：</strong>到「零基础通关」看 GUI 贴纸模型、文件流水线和函数黑盒，再到「编程大题实战」亲手跑通模拟卷 4 的第 14、15 题。</li>
-                <li><strong>再刷程序填空（45 分）：</strong>集中完成模拟卷 2/3/4 的填空题，重点练 <code class="inline-code">while True/break</code>、字典 <code class="inline-code">d.get()</code> 与函数嵌套。</li>
-                <li><strong>最后过速记与单选（20 分）：</strong>用「速记与语法表」分清函数与方法，刷完考纲内 52 道单选并清空错题本。</li>
+                <li><strong>先通三大弱项（35 分大题）：</strong>到「零基础通关」看 GUI 贴纸模型、文件流水线和函数黑盒，再到「编程大题实战」亲手跑通模拟卷 A / B / C 的编程大题。</li>
+                <li><strong>再刷程序填空（45 分）：</strong>集中完成模拟卷 A / B / C 与模拟卷 2 的填空题，重点练 <code class="inline-code">while True/break</code>、字典 <code class="inline-code">d.get()</code> 与函数/递归嵌套。</li>
+                <li><strong>最后过速记与单选（20 分）：</strong>用「速记与语法表」分清函数与方法，刷完考纲内 66 道单选并清空错题本。</li>
               </ol>
             </div>
 
@@ -281,7 +351,7 @@
               <div class="pitfall-item"><strong>2. 按钮绑定：</strong><code class="inline-code">command=calc</code> 不能写成 <code class="inline-code">command=calc()</code>，加括号会在启动时立刻执行。</div>
               <div class="pitfall-item"><strong>3. randint 边界：</strong><code class="inline-code">random.randint(0, 25)</code> 两端都是闭区间，26 个字母最大下标是 25。</div>
               <div class="pitfall-item"><strong>4. 空集合写法：</strong><code class="inline-code">{}</code> 是空字典，空集合必须写 <code class="inline-code">set()</code>。</div>
-              <div class="pitfall-item"><strong>5. 文件首行表头：</strong>遇到第一行是中文标题的文件（<code class="inline-code">scores.txt</code>、<code class="inline-code">fruit.txt</code>），循环前必须先调用一次 <code class="inline-code">f.readline()</code>。</div>
+              <div class="pitfall-item"><strong>5. 文件首行表头：</strong>遇到第一行是中文标题的文件（<code class="inline-code">scores.txt</code>、<code class="inline-code">fruit_sales.txt</code>、<code class="inline-code">scores_raw.txt</code>），循环前必须先调用一次 <code class="inline-code">f.readline()</code>。</div>
               <div class="pitfall-item"><strong>6. 保存与路径：</strong>Windows 路径加 <code class="inline-code">r"C:\素材\record.txt"</code> 防转义；文件保存到 <code class="inline-code">C:\KS</code> 指定目录。</div>
             </div>
           </div>
@@ -314,9 +384,11 @@
           </div>
           <div class="card">
             <div class="filter-bar" id="mcq-filters">
-              <button type="button" class="chip active" data-filter="scope">1–8 章考纲全部（<span id="scope-chip-count">52</span>）</button>
+              <button type="button" class="chip active" data-filter="scope">1–8 章考纲全部（<span id="scope-chip-count">66</span>）</button>
               <button type="button" class="chip" data-filter="mock2">模拟卷 2（10）</button>
-              <button type="button" class="chip" data-filter="mock3">模拟卷 3 / 4（10）</button>
+              <button type="button" class="chip" data-filter="mock3">模拟卷 A（10）</button>
+              <button type="button" class="chip" data-filter="mockB">模拟卷 B（10）</button>
+              <button type="button" class="chip" data-filter="mockC">模拟卷 C（10）</button>
               <button type="button" class="chip" data-filter="wrong">错题本（<span id="wrong-chip-count">0</span>）</button>
               <button type="button" class="chip" data-filter="ch1">Ch1</button>
               <button type="button" class="chip" data-filter="ch2">Ch2</button>
@@ -336,7 +408,7 @@
           <div class="page-header">
             <div>
               <h1 class="page-title">程序填空特训</h1>
-              <p class="page-desc">完整收录模拟卷 2 / 3 / 4 与往期作业改编的 16 道填空题，直接在代码中填答判分</p>
+              <p class="page-desc">完整收录模拟卷 A / B / C、模拟卷 2 与往期作业改编的 20 道填空题，直接在代码中填答判分</p>
             </div>
           </div>
           <div class="sub-tabs" id="blank-tabs"></div>

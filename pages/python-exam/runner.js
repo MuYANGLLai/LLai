@@ -57,6 +57,26 @@ const PySimulator = (() => {
       "香蕉,1000,4",
       "火龙果,200,7",
       "草莓,800,20"
+    ].join("\n"),
+    "fruit_sales.txt": [
+      "水果名称,销售数量,单价",
+      "苹果,500,8.5",
+      "芒果,300,10",
+      "香蕉,1000,4",
+      "火龙果,200,7",
+      "草莓,800,20"
+    ].join("\n"),
+    "scores_raw.txt": [
+      "姓名,平时成绩,期末成绩",
+      "张晓华,80,90",
+      "肖萍,95,99",
+      "王娜拉,60,79",
+      "张佳,90,86",
+      "刘晓虎,85,90",
+      "刘智,94,99",
+      "张灵灵,95,99",
+      "杨柳,95,99",
+      "赵嘉,95,99"
     ].join("\n")
   };
 
@@ -148,25 +168,32 @@ const PySimulator = (() => {
     let bufLineNo = 0;
     let bufIndent = 0;
     let depth = 0;
+    let contBackslash = false;
 
     for (let idx = 0; idx < rawLines.length; idx++) {
       const cleaned = stripComment(rawLines[idx]);
-      if (depth === 0) {
-        if (!cleaned.trim()) continue;
-        const indentMatch = cleaned.match(/^(\s*)/);
+      const trimmedRight = cleaned.trimEnd();
+      const endsWithBackslash = trimmedRight.endsWith("\\");
+      const content = endsWithBackslash ? trimmedRight.slice(0, -1).trimEnd() : cleaned;
+
+      if (depth === 0 && !contBackslash) {
+        if (!content.trim()) continue;
+        const indentMatch = content.match(/^(\s*)/);
         bufIndent = indentMatch ? indentMatch[1].replace(/\t/g, "    ").length : 0;
         bufLineNo = idx + 1;
-        buf = cleaned.trim();
+        buf = content.trim();
         depth = bracketDelta(buf);
-        if (depth <= 0) {
+        contBackslash = endsWithBackslash;
+        if (depth <= 0 && !contBackslash) {
           result.push({ lineNo: bufLineNo, indent: bufIndent, text: buf });
           buf = "";
           depth = 0;
         }
       } else {
-        buf += " " + cleaned.trim();
-        depth += bracketDelta(cleaned);
-        if (depth <= 0) {
+        buf += " " + content.trim();
+        depth += bracketDelta(content);
+        contBackslash = endsWithBackslash;
+        if (depth <= 0 && !contBackslash) {
           result.push({ lineNo: bufLineNo, indent: bufIndent, text: buf });
           buf = "";
           depth = 0;
@@ -194,7 +221,8 @@ const PySimulator = (() => {
       // 检查是否块语句头部
       if (
         (txt.startsWith("def ") || txt.startsWith("if ") || txt.startsWith("elif ") ||
-         txt === "else:" || txt.startsWith("for ") || txt.startsWith("while ")) &&
+         txt === "else:" || txt.startsWith("for ") || txt.startsWith("while ") ||
+         txt.startsWith("with ") || txt === "try:" || txt === "except:" || txt.startsWith("except ")) &&
         txt.endsWith(":")
       ) {
         i++;
@@ -638,6 +666,20 @@ const PySimulator = (() => {
     for (const cls of ["Label", "Entry", "Button", "Radiobutton", "Checkbutton", "Text", "Frame"]) {
       globalScope[cls] = (...args) => makeWidget(cls, args, consumeKw());
     }
+    const tkModule = {
+      Tk: globalScope.Tk,
+      StringVar: globalScope.StringVar,
+      IntVar: globalScope.IntVar,
+      Label: globalScope.Label,
+      Entry: globalScope.Entry,
+      Button: globalScope.Button,
+      Radiobutton: globalScope.Radiobutton,
+      Checkbutton: globalScope.Checkbutton,
+      Text: globalScope.Text,
+      Frame: globalScope.Frame,
+      END: "end"
+    };
+    globalScope.END = "end";
 
     // 表达式求值器
     function evalExpr(exprStr, scope) {
@@ -1003,6 +1045,8 @@ const PySimulator = (() => {
           endswith: (p) => obj.endsWith(p),
           lower: () => obj.toLowerCase(),
           upper: () => obj.toUpperCase(),
+          isdigit: () => obj.length > 0 && /^[0-9]+$/.test(obj),
+          isalpha: () => obj.length > 0 && /^[a-zA-Z]+$/.test(obj),
           find: (sub) => obj.indexOf(sub),
           format: (...args) => applyStrFormat(obj, args, consumeKw())
         };
@@ -1033,6 +1077,7 @@ const PySimulator = (() => {
       if (obj instanceof Set) {
         const setMethods = {
           add: (x) => { obj.add(x); return null; },
+          update: (iterable) => { for (const x of iterable) obj.add(x); return null; },
           remove: (x) => { obj.delete(x); return null; },
           discard: (x) => { obj.delete(x); return null; },
           clear: () => { obj.clear(); return null; }
@@ -1068,8 +1113,94 @@ const PySimulator = (() => {
         const txt = st.text;
 
         try {
-          if (txt === "pass" || txt.startsWith("import ") || txt.startsWith("from ")) {
+          if (txt.startsWith("import ")) {
+            const aliasMatch = txt.match(/^import\s+tkinter\s+as\s+([a-zA-Z_][a-zA-Z0-9_]*)$/);
+            if (aliasMatch) {
+              assignVar(aliasMatch[1], tkModule, scope);
+            } else if (/^import\s+tkinter(\s|$)/.test(txt)) {
+              assignVar("tkinter", tkModule, scope);
+            }
             i++; continue;
+          }
+          if (txt === "pass" || txt.startsWith("from ")) {
+            i++; continue;
+          }
+          // with ... as ... (支持单个或逗号分隔多个上下文，自动 close)
+          if (txt.startsWith("with ") && st.body) {
+            const header = txt.slice(5, -1).trim();
+            const parts = [];
+            let cur = "";
+            let q = null;
+            let dp = 0;
+            for (let ci = 0; ci < header.length; ci++) {
+              const ch = header[ci];
+              if (q) {
+                cur += ch;
+                if (ch === "\\" && ci + 1 < header.length) { cur += header[++ci]; continue; }
+                if (ch === q) q = null;
+              } else {
+                if (ch === "'" || ch === '"') { q = ch; cur += ch; }
+                else if ("([{".includes(ch)) { dp++; cur += ch; }
+                else if (")]}".includes(ch)) { dp--; cur += ch; }
+                else if (ch === "," && dp === 0) {
+                  if (cur.trim()) parts.push(cur.trim());
+                  cur = "";
+                } else cur += ch;
+              }
+            }
+            if (cur.trim()) parts.push(cur.trim());
+
+            const opened = [];
+            try {
+              for (const part of parts) {
+                const wm = part.match(/^(.+?)\s+as\s+([a-zA-Z_][a-zA-Z0-9_]*)$/);
+                if (!wm) throw new Error("with 语句格式有误，请使用 with open(...) as f:");
+                const obj = evalExpr(wm[1].trim(), scope);
+                assignVar(wm[2], obj, scope);
+                opened.push(obj);
+              }
+              execStmts(st.body, scope);
+            } finally {
+              for (const obj of opened) {
+                if (obj && typeof obj.close === "function") {
+                  try { obj.close(); } catch (_) {}
+                }
+              }
+            }
+            i++; continue;
+          }
+          // try / except
+          if (txt === "try:" && st.body) {
+            let caught = null;
+            try {
+              execStmts(st.body, scope);
+            } catch (err) {
+              if (err instanceof BreakSignal || err instanceof ContinueSignal || err instanceof ReturnSignal) throw err;
+              caught = err;
+            }
+            i++;
+            let handled = false;
+            while (i < stmts.length && (stmts[i].text === "except:" || stmts[i].text.startsWith("except "))) {
+              const br = stmts[i];
+              if (caught && !handled) {
+                const asMatch = br.text.match(/^except\s+[a-zA-Z0-9_.]+\s+as\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*:$/);
+                const isValErr = /except\s+ValueError/.test(br.text);
+                const isFileErr = /except\s+FileNotFoundError/.test(br.text);
+                const matchErr =
+                  br.text === "except:" ||
+                  /except\s+Exception/.test(br.text) ||
+                  (isValErr && /数字|int|float|ValueError|NaN/.test(caught.message)) ||
+                  (isFileErr && /找不到虚拟文件|FileNotFound/.test(caught.message));
+                if (matchErr) {
+                  if (asMatch) assignVar(asMatch[1], caught.message, scope);
+                  execStmts(br.body, scope);
+                  handled = true;
+                }
+              }
+              i++;
+            }
+            if (caught && !handled) throw caught;
+            continue;
           }
           if (txt === "break") throw new BreakSignal();
           if (txt === "continue") throw new ContinueSignal();
@@ -1479,40 +1610,110 @@ const PySimulator = (() => {
       const entries = app ? app.widgets.filter(w => w.__tkType === "Entry") : [];
       const btns = app ? app.widgets.filter(w => w.__tkType === "Button" && typeof w.props.command === "function") : [];
       checks.push({ ok: Boolean(app) && radios.length >= 3, pts: 4, text: `创建主窗体与 3 个票型单选按钮 Radiobutton（当前 ${radios.length} 个）` });
-      checks.push({ ok: cbs.length >= 1, pts: 3, text: `创建快速通道复选框 Checkbutton（当前 ${cbs.length} 个）` });
-      checks.push({ ok: entries.length >= 1 && btns.length >= 1, pts: 5, text: "创建购票数量 Entry 与计算 Button（无括号绑定）" });
+      checks.push({ ok: cbs.length >= 2, pts: 4, text: `创建 2 个附加服务复选框 Checkbutton（快速通道 + 保险，当前 ${cbs.length} 个）` });
+      checks.push({ ok: entries.length >= 1 && btns.length >= 1, pts: 4, text: "创建购票数量 Entry 与计算 Button（无括号绑定）" });
 
-      let okVip = false, okNormal = false;
-      if (radios.length >= 3 && cbs.length >= 1 && entries.length >= 1 && btns.length >= 1) {
+      let okVip = false, okBoth = false, okNormal = false;
+      if (radios.length >= 3 && cbs.length >= 2 && entries.length >= 1 && btns.length >= 1) {
         try {
           if (radios[0].props.variable) radios[0].props.variable.set(radios[0].props.value);
           entries[0].entryValue = "3";
-          // 勾选快速通道 => (100+40)*3 = 420
-          if (cbs[0].props.variable) cbs[0].props.variable.set(cbs[0].props.onvalue !== undefined ? cbs[0].props.onvalue : 1);
+          const on0 = cbs[0].props.onvalue !== undefined ? cbs[0].props.onvalue : 1;
+          const off0 = cbs[0].props.offvalue !== undefined ? cbs[0].props.offvalue : 0;
+          const on1 = cbs[1].props.onvalue !== undefined ? cbs[1].props.onvalue : 1;
+          const off1 = cbs[1].props.offvalue !== undefined ? cbs[1].props.offvalue : 0;
+
+          // 仅勾选快速通道 => (100+40)*3 = 420
+          if (cbs[0].props.variable) cbs[0].props.variable.set(on0);
+          if (cbs[1].props.variable) cbs[1].props.variable.set(off1);
           btns[0].props.command();
-          const afterVip = app.widgets.filter(w => w.__tkType === "Label").map(l => String(l.props.text || "")).join("|");
-          if (afterVip.includes("420")) okVip = true;
-          // 取消勾选 => 100*3 = 300
-          if (cbs[0].props.variable) cbs[0].props.variable.set(cbs[0].props.offvalue !== undefined ? cbs[0].props.offvalue : 0);
+          if (app.widgets.filter(w => w.__tkType === "Label").map(l => String(l.props.text || "")).join("|").includes("420")) okVip = true;
+
+          // 勾选快速通道 + 保险 => (100+40+5)*3 = 435
+          if (cbs[1].props.variable) cbs[1].props.variable.set(on1);
           btns[0].props.command();
-          const afterNormal = app.widgets.filter(w => w.__tkType === "Label").map(l => String(l.props.text || "")).join("|");
-          if (afterNormal.includes("300")) okNormal = true;
+          if (app.widgets.filter(w => w.__tkType === "Label").map(l => String(l.props.text || "")).join("|").includes("435")) okBoth = true;
+
+          // 全不勾选 => 100*3 = 300
+          if (cbs[0].props.variable) cbs[0].props.variable.set(off0);
+          if (cbs[1].props.variable) cbs[1].props.variable.set(off1);
+          btns[0].props.command();
+          if (app.widgets.filter(w => w.__tkType === "Label").map(l => String(l.props.text || "")).join("|").includes("300")) okNormal = true;
         } catch (e) {
           checks.push({ ok: false, pts: 0, text: `点击计算时报错：${e.message}` });
         }
       }
-      checks.push({ ok: okVip, pts: 3, text: "模拟成人票+勾选快速通道+3张，正确算出总费用 420 元" });
-      checks.push({ ok: okNormal, pts: 3, text: "模拟成人票+不勾快速通道+3张，正确算出总费用 300 元" });
+      checks.push({ ok: okVip, pts: 2, text: "成人票 + 快速通道 + 3 张，正确算出 420 元" });
+      checks.push({ ok: okBoth, pts: 2, text: "成人票 + 快速通道 + 保险 + 3 张，正确算出 435 元" });
+      checks.push({ ok: okNormal, pts: 2, text: "成人票（无附加服务）+ 3 张，正确算出 300 元" });
       checks.push({ ok: Boolean(app && app.mainloopCalled), pts: 2, text: "结尾调用 root.mainloop()" });
     } else if (problemId === "code4_15") {
       maxScore = 15;
       const out = runResult.output;
-      checks.push({ ok: /open\s*\(/.test(code) && /\.close\s*\(/.test(code), pts: 2, text: "使用 open() 打开文件并在结尾 close() 关闭" });
+      checks.push({ ok: /open\s*\(/.test(code) && (/\.close\s*\(/.test(code) || /with\s+open/.test(code)), pts: 2, text: "使用 open() 打开文件并正确关闭（close 或 with）" });
       checks.push({ ok: out.includes("苹果") && out.includes("4250"), pts: 3, text: "跳过表头并正确输出 苹果 4250.00 元" });
-      checks.push({ ok: out.includes("香蕉") && out.includes("4000"), pts: 3, text: "正确输出 香蕉 4000.00 元（注意截图标准答案含 4000，用 >= 4000）" });
-      checks.push({ ok: out.includes("草莓") && out.includes("16000"), pts: 3, text: "正确输出 草莓 16000.00 元" });
-      checks.push({ ok: !out.includes("芒果") && !out.includes("火龙果"), pts: 1, text: "没有误输出低于 4000 的芒果和火龙果" });
+      checks.push({ ok: out.includes("芒果") && out.includes("3000") && out.includes("火龙果") && out.includes("1400"), pts: 3, text: "按 B 卷超过 300 元条件正确包含芒果（3000.00）和火龙果（1400.00）" });
+      checks.push({ ok: out.includes("香蕉") && out.includes("4000") && out.includes("草莓") && out.includes("16000"), pts: 4, text: "正确输出香蕉（4000.00）与草莓（16000.00）" });
       checks.push({ ok: out.includes("28650"), pts: 3, text: "正确输出所有水果总销售额 28650.00 元" });
+    } else if (problemId === "codec_1") {
+      maxScore = 20;
+      const app = runResult.tkApp;
+      const radios = app ? app.widgets.filter(w => w.__tkType === "Radiobutton") : [];
+      const cbs = app ? app.widgets.filter(w => w.__tkType === "Checkbutton") : [];
+      const entries = app ? app.widgets.filter(w => w.__tkType === "Entry") : [];
+      const btns = app ? app.widgets.filter(w => w.__tkType === "Button" && typeof w.props.command === "function") : [];
+      checks.push({ ok: Boolean(app) && radios.length >= 3, pts: 4, text: `创建主窗体与 3 个房型单选按钮 Radiobutton（当前 ${radios.length} 个）` });
+      checks.push({ ok: cbs.length >= 2, pts: 4, text: `创建 2 个加值服务复选框 Checkbutton（双早 + 加床，当前 ${cbs.length} 个）` });
+      checks.push({ ok: entries.length >= 1 && btns.length >= 1, pts: 4, text: "创建入住天数 Entry 与计算报价 Button（无括号绑定）" });
+
+      let okStd = false, okLux = false;
+      if (radios.length >= 3 && cbs.length >= 2 && entries.length >= 1 && btns.length >= 1) {
+        try {
+          const on0 = cbs[0].props.onvalue !== undefined ? cbs[0].props.onvalue : 1;
+          const off0 = cbs[0].props.offvalue !== undefined ? cbs[0].props.offvalue : 0;
+          const on1 = cbs[1].props.onvalue !== undefined ? cbs[1].props.onvalue : 1;
+          const off1 = cbs[1].props.offvalue !== undefined ? cbs[1].props.offvalue : 0;
+
+          // 标准间(280) + 含双早(60) * 2 晚 = 680
+          if (radios[0].props.variable) radios[0].props.variable.set(radios[0].props.value);
+          if (cbs[0].props.variable) cbs[0].props.variable.set(on0);
+          if (cbs[1].props.variable) cbs[1].props.variable.set(off1);
+          entries[0].entryValue = "2";
+          btns[0].props.command();
+          if (app.widgets.filter(w => w.__tkType === "Label").map(l => String(l.props.text || "")).join("|").includes("680")) okStd = true;
+
+          // 豪华大床房(450) + 加床(150) * 2 晚 = 1200
+          if (radios[1].props.variable) radios[1].props.variable.set(radios[1].props.value);
+          if (cbs[0].props.variable) cbs[0].props.variable.set(off0);
+          if (cbs[1].props.variable) cbs[1].props.variable.set(on1);
+          entries[0].entryValue = "2";
+          btns[0].props.command();
+          if (app.widgets.filter(w => w.__tkType === "Label").map(l => String(l.props.text || "")).join("|").includes("1200")) okLux = true;
+        } catch (e) {
+          checks.push({ ok: false, pts: 0, text: `点击计算报价时报错：${e.message}` });
+        }
+      }
+      checks.push({ ok: okStd, pts: 3, text: "标准间 + 含双早 + 2 晚，正确算出 680 元" });
+      checks.push({ ok: okLux, pts: 3, text: "豪华大床房 + 加床 + 2 晚，正确算出 1200 元" });
+      checks.push({ ok: Boolean(app && app.mainloopCalled), pts: 2, text: "结尾调用 root.mainloop()" });
+    } else if (problemId === "codec_2") {
+      maxScore = 15;
+      const out = runResult.output;
+      const rep = runResult.vfsOut["final_report.txt"] || "";
+      checks.push({ ok: /open\s*\(/.test(code) && (/\.close\s*\(/.test(code) || /with\s+open/.test(code)), pts: 2, text: "打开 scores_raw.txt 与 final_report.txt 并正确关闭" });
+      checks.push({ ok: rep.includes("张晓华") && rep.includes("86.0"), pts: 4, text: "跳过表头并按 0.4+0.6 写入 final_report.txt（如 张晓华: 86.0）" });
+      checks.push({ ok: rep.includes("赵嘉") && rep.includes("97.4") && rep.split("\n").filter(Boolean).length === 9, pts: 4, text: "完整写入 9 名学生成绩并保留 1 位小数" });
+      checks.push({ ok: rep.includes("王娜拉") && rep.includes("71.4"), pts: 2, text: "王娜拉成绩计算准确（60*0.4+79*0.6 = 71.4）" });
+      checks.push({ ok: out.includes("9") && out.includes("处理完成"), pts: 3, text: "屏幕正确打印“处理完成，共处理了 9 名学生数据”" });
+    } else if (problemId === "codea_15") {
+      maxScore = 15;
+      const out = runResult.output;
+      checks.push({ ok: /open\s*\(/.test(code) && (/\.close\s*\(/.test(code) || /with\s+open/.test(code)), pts: 2, text: "使用 open() 读取 record.txt 并正确关闭（close 或 with）" });
+      checks.push({ ok: out.includes("乔峰") && out.includes("4"), pts: 3, text: "正确输出 乔峰（4 项武功，>3）" });
+      checks.push({ ok: out.includes("段誉") && out.includes("4"), pts: 3, text: "正确输出 段誉（4 项武功，>3）" });
+      checks.push({ ok: out.includes("虚竹") && out.includes("5"), pts: 3, text: "正确输出 虚竹（5 项武功，>3）" });
+      checks.push({ ok: !out.includes("段正淳") && !out.includes("鸠摩智") && !out.includes("游坦之"), pts: 1, text: "没有误输出武功数 <= 3 的人物" });
+      checks.push({ ok: out.includes("17"), pts: 3, text: "用集合去重正确统计唯一武功总数（17）" });
     }
 
     score = checks.reduce((acc, c) => acc + (c.ok ? (c.pts || 0) : 0), 0);

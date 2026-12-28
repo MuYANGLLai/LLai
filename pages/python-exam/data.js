@@ -790,6 +790,328 @@ const EXAM_DATA = {
       ],
       answer: 1,
       explanation: "复习PPT Slide 63 重点提示！若数据文件第一行是标题/表头，循环前必须先调用一次 f1.readline() 把表头读掉；写文件末尾必须 f2.close()，文件才真正存盘生效！"
+    },
+    // ==================== 模拟卷 B（完整版 10 道单选） ====================
+    {
+      id: "mb_1",
+      chapter: 1,
+      fromMock: true,
+      mockSet: "B",
+      outOfScope: false,
+      question: "【模拟卷B 第1题】关于计算思维中的“分解”思想，以下描述正确的是：",
+      options: [
+        "将一个复杂问题拆解成若干个更容易解决的小问题。",
+        "忽略问题的细节，只关注主要特征。",
+        "设计一系列指令一步步解决问题。",
+        "通过实验验证算法的正确性。"
+      ],
+      answer: 0,
+      explanation: "分解（Decomposition）是把复杂问题拆解为若干更小的子问题；B 是抽象（Abstraction），C 是算法设计（Algorithm）。"
+    },
+    {
+      id: "mb_2",
+      chapter: 3,
+      fromMock: true,
+      mockSet: "B",
+      outOfScope: false,
+      question: "【模拟卷B 第2题】在 Python 中，以下哪个表达式的结果为 False？",
+      options: [
+        "not (3 > 5)",
+        "'abc' < 'abd'",
+        "[1, 2] + [3] == [1, 2, 3]",
+        "(1, 2, 3) == [1, 2, 3]"
+      ],
+      answer: 3,
+      explanation: "D 选项中 (1, 2, 3) 是元组（tuple），[1, 2, 3] 是列表（list），类型不同，比较结果为 False。"
+    },
+    {
+      id: "mb_3",
+      chapter: 5,
+      fromMock: true,
+      mockSet: "B",
+      outOfScope: false,
+      question: "【模拟卷B 第3题】关于 Python 的元组(Tuple)，以下说法错误的是：",
+      options: [
+        "元组使用小括号 () 表示。",
+        "元组中的元素一旦定义，不能修改(不可变)。",
+        "元组中不能包含列表作为元素。",
+        "只有一个元素的元组需要在元素后加逗号，如 (1,)。"
+      ],
+      answer: 2,
+      explanation: "元组本身不能增删替换元素位置，但内部可以包含列表等可变对象，例如 ([1, 2], 3) 是完全合法的。"
+    },
+    {
+      id: "mb_4",
+      chapter: 3,
+      fromMock: true,
+      mockSet: "B",
+      outOfScope: false,
+      question: "【模拟卷B 第4题】运行代码 print(\"{:.2f}\".format(3.14159)) 的输出结果是：",
+      options: [
+        "3.14159",
+        "3.14",
+        "3.15",
+        "3.1"
+      ],
+      answer: 1,
+      explanation: "{:.2f} 表示按浮点数保留 2 位小数并四舍五入，3.14159 输出为 3.14。"
+    },
+    {
+      id: "mb_5",
+      chapter: 2,
+      fromMock: true,
+      mockSet: "B",
+      outOfScope: false,
+      question: "【模拟卷B 第5题】想要安装第三方的 Python 库(如 pandas)，通常在命令行使用的工具命令是：",
+      options: [
+        "import",
+        "pip install",
+        "setup",
+        "python run"
+      ],
+      answer: 1,
+      explanation: "pip 是 Python 的包管理工具，安装第三方库使用 pip install 库名；import 用于在代码里导入已安装的库。"
+    },
+    {
+      id: "mb_6",
+      chapter: 6,
+      fromMock: true,
+      mockSet: "B",
+      outOfScope: false,
+      question: "【模拟卷B 第6题】在 Python 文件操作中，若想以“追加”模式写入文件，应使用的模式字符是：",
+      options: [
+        "'r'",
+        "'w'",
+        "'a'",
+        "'x'"
+      ],
+      answer: 2,
+      explanation: "'a'（append）表示追加写入，保留原内容并在末尾继续写；'r' 只读，'w' 覆盖写入，'x' 独占创建。"
+    },
+    {
+      id: "mb_7",
+      chapter: 7,
+      fromMock: true,
+      mockSet: "B",
+      outOfScope: false,
+      question: "【模拟卷B 第7题】下列关于 Python 函数的描述，正确的是：",
+      options: [
+        "函数内部定义的变量(局部变量)在函数外部也可以直接使用。",
+        "def 关键字用于调用函数。",
+        "函数的参数可以设置默认值，设置了默认值的参数必须放在形参列表的最后。",
+        "一个函数只能有一条 return 语句。"
+      ],
+      answer: 2,
+      explanation: "默认参数必须放在必选参数之后；局部变量仅在函数内有效；def 用于定义函数；函数体可写多条 return，但单次调用最多执行一条。"
+    },
+    {
+      id: "mb_8",
+      chapter: 9,
+      fromMock: true,
+      mockSet: "B",
+      outOfScope: true,
+      question: "【模拟卷B 第8题 · 超纲了解】以下哪个 Python 库最适合用于处理表格数据(如 Excel 文件、CSV 文件)？",
+      options: [
+        "math",
+        "pandas",
+        "turtle",
+        "time"
+      ],
+      answer: 1,
+      explanation: "pandas 提供 DataFrame 表格结构，是处理 Excel/CSV 数据最常用的库。（超纲了解即可）"
+    },
+    {
+      id: "mb_9",
+      chapter: 10,
+      fromMock: true,
+      mockSet: "B",
+      outOfScope: true,
+      question: "【模拟卷B 第9题 · 超纲了解】在人工智能领域，通过给模型提供大量带标签的数据(如猫和狗的图片及对应名称)进行训练，这种学习方式被称为：",
+      options: [
+        "监督学习 (Supervised Learning)",
+        "无监督学习 (Unsupervised Learning)",
+        "强化学习 (Reinforcement Learning)",
+        "生成式对抗网络 (GAN)"
+      ],
+      answer: 0,
+      explanation: "使用带标签的数据进行训练属于监督学习；无监督学习使用无标签数据。（超纲了解即可）"
+    },
+    {
+      id: "mb_10",
+      chapter: 11,
+      fromMock: true,
+      mockSet: "B",
+      outOfScope: true,
+      question: "【模拟卷B 第10题 · 超纲了解】关于生成式人工智能(AIGC)和提示工程(Prompt Engineering)，以下说法错误的是：",
+      options: [
+        "提示词(Prompt)的质量直接影响大模型的输出结果。",
+        "角色设定(Role Play)是优化提示词的常见技巧之一。",
+        "大语言模型(LLM)不仅能生成文本，还能理解上下文。",
+        "大模型生成的知识永远是准确的，不需要人工核验。"
+      ],
+      answer: 3,
+      explanation: "大模型存在“幻觉”现象，可能输出错误信息，重要结论必须人工核验。（超纲了解即可）"
+    },
+    // ==================== 模拟卷 C（完整版 10 道单选） ====================
+    {
+      id: "mc_1",
+      chapter: 1,
+      fromMock: true,
+      mockSet: "C",
+      outOfScope: false,
+      question: "【模拟卷C 第1题】计算思维的核心特征不包括以下哪一项？",
+      options: [
+        "抽象 (Abstraction)",
+        "自动化 (Automation)",
+        "分解 (Decomposition)",
+        "制造 (Manufacturing)"
+      ],
+      answer: 3,
+      explanation: "计算思维的核心特征包括抽象、分解、算法设计、模式识别与自动化，不包含“制造”。"
+    },
+    {
+      id: "mc_2",
+      chapter: 2,
+      fromMock: true,
+      mockSet: "C",
+      outOfScope: false,
+      question: "【模拟卷C 第2题】下列哪个标识符在 Python 中是合法的？",
+      options: [
+        "2024_year",
+        "if",
+        "My_Name",
+        "student-id"
+      ],
+      answer: 2,
+      explanation: "A 以数字开头不合法；B 是保留关键字不合法；D 含中划线（减号）不合法；C 仅由字母和下划线组成，合法。"
+    },
+    {
+      id: "mc_3",
+      chapter: 5,
+      fromMock: true,
+      mockSet: "C",
+      outOfScope: false,
+      question: "【模拟卷C 第3题】表达式 [1, 2, 3] * 3 的执行结果是？",
+      options: [
+        "[3, 6, 9]",
+        "[1, 2, 3, 1, 2, 3, 1, 2, 3]",
+        "[[1, 2, 3], [1, 2, 3], [1, 2, 3]]",
+        "报错，列表不支持乘法"
+      ],
+      answer: 1,
+      explanation: "列表乘以整数 n 表示将列表元素重复拼接 n 次，结果为 [1, 2, 3, 1, 2, 3, 1, 2, 3]。"
+    },
+    {
+      id: "mc_4",
+      chapter: 3,
+      fromMock: true,
+      mockSet: "C",
+      outOfScope: false,
+      question: "【模拟卷C 第4题】下列关于字符串处理的描述，错误的是？",
+      options: [
+        "strip() 方法用于去除字符串两端的空白字符。",
+        "'abc'.upper() 的结果是 'abc'",
+        "replace() 方法可以替换字符串中的指定内容。",
+        "字符串是不可变对象，不能直接修改其中某个下标的字符。"
+      ],
+      answer: 1,
+      explanation: ".upper() 将字母全部转为大写，因此 'abc'.upper() 的结果是 'ABC'，不是 'abc'。"
+    },
+    {
+      id: "mc_5",
+      chapter: 5,
+      fromMock: true,
+      mockSet: "C",
+      outOfScope: false,
+      question: "【模拟卷C 第5题】想要定义一个空集合，应该使用以下哪种方式？",
+      options: [
+        "s = {}",
+        "s = []",
+        "s = set()",
+        "s = (,)"
+      ],
+      answer: 2,
+      explanation: "{} 创建的是空字典，[] 是空列表，空集合必须用函数 set() 创建。"
+    },
+    {
+      id: "mc_6",
+      chapter: 6,
+      fromMock: true,
+      mockSet: "C",
+      outOfScope: false,
+      question: "【模拟卷C 第6题】在文件操作中，若想打开文件进行写入，且如果文件不存在则创建，如果存在则覆盖原内容，应使用哪个模式？",
+      options: [
+        "'r'",
+        "'w'",
+        "'a'",
+        "'x'"
+      ],
+      answer: 1,
+      explanation: "'w'（write）模式不存在则新建、存在则清空覆盖原内容。"
+    },
+    {
+      id: "mc_7",
+      chapter: 7,
+      fromMock: true,
+      mockSet: "C",
+      outOfScope: false,
+      question: "【模拟卷C 第7题】代码 def func(a, b=10): return a+b，调用 func(5) 的结果是？",
+      options: [
+        "5",
+        "10",
+        "15",
+        "报错，缺少参数"
+      ],
+      answer: 2,
+      explanation: "形参 b 有默认值 10，调用 func(5) 时 a=5、b 取默认值 10，返回 5 + 10 = 15。"
+    },
+    {
+      id: "mc_8",
+      chapter: 9,
+      fromMock: true,
+      mockSet: "C",
+      outOfScope: true,
+      question: "【模拟卷C 第8题 · 超纲了解】在 Python 数据分析中，常用于生成词云图（Word Cloud）的库是？",
+      options: [
+        "pandas",
+        "jieba",
+        "wordcloud",
+        "requests"
+      ],
+      answer: 2,
+      explanation: "wordcloud 用于生成词云图；jieba 用于中文分词；pandas 用于表格数据分析。（超纲了解即可）"
+    },
+    {
+      id: "mc_9",
+      chapter: 10,
+      fromMock: true,
+      mockSet: "C",
+      outOfScope: true,
+      question: "【模拟卷C 第9题 · 超纲了解】关于“过拟合 (Overfitting)”现象，以下描述正确的是？",
+      options: [
+        "模型在训练集上表现很差，测试集上也很差",
+        "模型在训练集上表现很好，但在测试集（新数据）上表现很差",
+        "模型能很好地泛化到未知数据",
+        "通常是因为训练数据太少或模型太简单导致的"
+      ],
+      answer: 1,
+      explanation: "过拟合指模型把训练数据死记硬背下来，训练集表现很好但泛化差、测试集表现差。（超纲了解即可）"
+    },
+    {
+      id: "mc_10",
+      chapter: 11,
+      fromMock: true,
+      mockSet: "C",
+      outOfScope: true,
+      question: "【模拟卷C 第10题 · 超纲了解】大型语言模型（如 Transformer 架构）中，“Token”指的是？",
+      options: [
+        "模型的 API 密钥",
+        "文本处理的基本单位（可以是字、词或子词）",
+        "模型的训练时间单位",
+        "神经网络的层数"
+      ],
+      answer: 1,
+      explanation: "Token（词元）是大模型切分和理解文本的基本单位，可能是字、词或子词。（超纲了解即可）"
     }
   ],
 
@@ -1166,8 +1488,8 @@ const EXAM_DATA = {
     },
     {
       id: "b3_11",
-      title: "【模拟卷3 第11题 · 原题】随机列表计算均值与标准差",
-      tag: "模拟卷3原题 · Ch3/4/5",
+      title: "【模拟卷A 第11题 · 原题】随机列表计算均值与标准差",
+      tag: "模拟卷A原题 · Ch3/4/5",
       desc: "编写程序，生成包含随机数的列表，计算这批数据的均值和标准差，并输出结果。",
       console: "数据列表: [12, 45, 78, ...]\n均值: 51.3\n标准差: 24.6",
       codeLines: [
@@ -1191,21 +1513,21 @@ const EXAM_DATA = {
         2: ["data.append"],
         3: ["sum(data)/len(data)", "sum(data) / len(data)"],
         4: ["math.sqrt(var)", "var**0.5", "var ** 0.5"],
-        5: ["std_dev"]
+        5: ["std_dev", "var"]
       },
       hints: [
         "【1】下面用到了 random.randint(...)，所以开头要导入哪个库？",
         "【2】向列表 data 末尾追加元素",
         "【3】均值 = 列表总和 sum(data) 除以 元素个数 len(data)",
         "【4】上面已导入 import math 且算出了方差 var，标准差 = 方差开平方根",
-        "【5】打印标准差变量名"
+        "【5】打印标准差变量名 std_dev"
       ],
-      explanation: "注意：上面给了 import math，所以第4空标准差开根号标准写法是 math.sqrt(var)（当然 var ** 0.5 数学上也对）；均值是 sum(data) / len(data)。"
+      explanation: "注意：① 上面给了 import math，第4空标准差开根号标准写法是 math.sqrt(var)（var ** 0.5 数学上也等价）；② 均值是 sum(data) / len(data)；③ A 卷原参考答案第 5 空误写了 var，实际标准差变量应为 std_dev（本页两者均判对）。"
     },
     {
       id: "b3_12",
-      title: "【模拟卷3 第12题 · 原题】英文句子去标点并统计单词个数",
-      tag: "模拟卷3原题 · Ch3/5",
+      title: "【模拟卷A 第12题 · 原题】英文句子去标点并统计单词个数",
+      tag: "模拟卷A原题 · Ch3/5",
       desc: "用户输入一个英文句子，删掉句子中的标点符号（假设只包含 , . ! 三种标点符号），统计这段话中各个单词的个数并输出结果。",
       console: "请输入一句英文句子: Hello, world! Hello.\n各个单词的个数:\nhello:2\nworld:1",
       codeLines: [
@@ -1226,7 +1548,7 @@ const EXAM_DATA = {
       ],
       answers: {
         1: ["sentence.replace"],
-        2: ["sentence.lower().split()"],
+        2: ["sentence.lower().split()", "sentence.lower().split(' ')", "sentence.lower().split(\" \")"],
         3: ["words"],
         4: ["word_count.get(word,0)", "word_count.get(word, 0)"],
         5: ["word_count", "word_count.keys()"]
@@ -1239,6 +1561,40 @@ const EXAM_DATA = {
         "【5】遍历字典的所有键（word）"
       ],
       explanation: "这道题几乎和复习PPT Slide 33 + 课件第6章词频统计完全一致！链式调用 sentence.lower().split() 和 word_count.get(word, 0) + 1 务必熟记。"
+    },
+    {
+      id: "ba_13",
+      title: "【模拟卷A 第13题 · 原题】函数计算列表数字平方和",
+      tag: "模拟卷A原题 · Ch4/7",
+      desc: "使用一个函数实现计算一个列表中所有数字的平方和的功能。输入一组空格分隔的整数并输出其平方和。",
+      console: "请输入一组整数（用空格分隔，按enter结束）：1 8 5 7 12 4\n列表的平方和是: 299",
+      codeLines: [
+        "def calculate_square_sum(___1___):",
+        "    \"\"\"计算列表中所有元素的平方和\"\"\"",
+        "    square_sum = sum(x ** 2 for x in numbers)",
+        "    return ___2___",
+        "if __name__ == \"__main__\":",
+        "    user_input = input(\"请输入一组整数（用空格分隔，按enter结束）: \")",
+        "    number_list = [___3___ for num in user_input.split()]",
+        "    # 计算平方和",
+        "    result = ___4___",
+        "    print(\"列表的平方和是:\", ___5___)"
+      ],
+      answers: {
+        1: ["numbers"],
+        2: ["square_sum"],
+        3: ["int(num)"],
+        4: ["calculate_square_sum(number_list)"],
+        5: ["result"]
+      },
+      hints: [
+        "【1】观察函数体内部 sum(x ** 2 for x in numbers) 用了哪个参数名",
+        "【2】返回刚刚算出来的平方和变量",
+        "【3】列表推导式里把每个字符串 num 转成整数",
+        "【4】调用函数 calculate_square_sum 并传入 number_list",
+        "【5】打印保存函数返回值的变量名"
+      ],
+      explanation: "典型“上下对照填函数”：① 函数体内使用 numbers，因此形参必填 numbers；② 结尾 return square_sum；③ 列表推导式用 int(num) 转整型；④ 主程序调用 calculate_square_sum(number_list) 并打印 result。"
     },
     {
       id: "b_ppt_names",
@@ -1275,59 +1631,64 @@ const EXAM_DATA = {
     },
     {
       id: "b4_11",
-      title: "【模拟卷4 第11题 · 原题】随机整数列表求奇数和与最大值",
-      tag: "模拟卷4原题 · Ch4/5 含小细节",
-      desc: "生成 20 个随机整数存入列表，计算并输出这些数中所有奇数的和以及最大值。",
+      title: "【模拟卷B 第11题 · 原题】随机整数列表求奇数和与最大值",
+      tag: "模拟卷B原题 · Ch4/5",
+      desc: "生成 20 个 [10, 50] 之间的随机整数存入列表，计算并输出这些数中所有奇数的和以及最大值。",
       console: "生成的列表: [28, 35, 13, ...]\n所有奇数之和: 327\n列表中的最大值: 49",
       codeLines: [
         "import random",
-        "nums = ___1___   #定义空列表",
-        "odd_sum = ___2___",
+        "nums = []",
+        "# 生成随机数列表",
         "for i in range(20):",
-        "    nums.___3___(random.randint(20, 50))",
+        "    nums.append(random.randint(___1___))",
         "print(\"生成的列表:\", nums)",
+        "odd_sum = ___2___",
+        "max_val = nums[0]",
         "for n in nums:",
-        "    if ___4___ == 1:",
+        "    # 判断是否为奇数",
+        "    if ___3___:",
         "        odd_sum += n",
+        "    # 寻找最大值",
+        "    if n > max_val:",
+        "        ___4___",
         "print(\"所有奇数之和:\", odd_sum)",
-        "sorted_nums = sorted(nums, reverse=True)  # 列表降序排序",
         "print(\"列表中的最大值:\", ___5___)"
       ],
       answers: {
-        1: ["[]"],
+        1: ["10,50", "10, 50"],
         2: ["0"],
-        3: ["append"],
-        4: ["n%2", "n % 2"],
-        5: ["sorted_nums[0]"]
+        3: ["n%2==1", "n % 2 == 1", "n%2!=0", "n % 2 != 0", "n%2", "n % 2"],
+        4: ["max_val=n", "max_val = n"],
+        5: ["max_val"]
       },
       hints: [
-        "【1】创建空列表的符号",
+        "【1】randint(a, b) 两端都是闭区间，范围 [10, 50] 直接填两个边界值",
         "【2】累加奇数和的初始值",
-        "【3】向列表 nums 末尾添加元素的方法",
-        "【4】判断 n 是奇数的取余表达式（除以 2 余数为 1）",
-        "【5】sorted_nums 已经从大到小降序排好了，最大值在第几个下标？"
+        "【3】用取余运算符 % 判断奇数",
+        "【4】当发现更大的 n 时更新 max_val",
+        "【5】最终存放最大值的变量名"
       ],
-      explanation: "考点：① 空列表 []、累加器初值 0；② 列表追加 append；③ 判断奇数 n % 2 == 1；④ 降序排序后的第 0 项 sorted_nums[0] 就是最大值。（注：原题干写 [10,50]，但代码是 randint(20,50)，考场照已有代码做即可。）"
+      explanation: "考点：① random.randint(10, 50) 包含两端；② 累加器 odd_sum 初值为 0；③ 判断奇数写 n % 2 == 1（或 n % 2 != 0）；④ 打擂台更新 max_val = n，最后打印 max_val。"
     },
     {
       id: "b4_12",
-      title: "【模拟卷4 第12题 · 原题】简易英汉字典查询与添加",
-      tag: "模拟卷4原题 · Ch4/5",
+      title: "【模拟卷B 第12题 · 原题】简易英汉字典查询与添加",
+      tag: "模拟卷B原题 · Ch4/5",
       desc: "模拟一个简单的英汉字典查询功能。用户输入英文单词，程序输出中文释义；如果单词不存在，提示用户添加；输入 q 退出并打印当前词库数量。",
-      console: "请输入要查询的英文单词(输入q退出):coding\ncoding 的意思是:编程\n请输入要查询的英文单词(输入q退出):apple\n字典中未找到该单词。\n是否添加该单词?(y/n): y\n请输入中文释义:苹果\n添加成功!\n请输入要查询的英文单词(输入q退出):q\n当前词库数量: 5",
+      console: "请输入要查询的英文单词(输入 q 退出):coding\ncoding 的意思是:编程\n请输入要查询的英文单词(输入 q 退出):apple\n字典中未找到该单词。\n是否添加该单词?(y/n): y\n请输入中文释义:苹果\n添加成功!\n请输入要查询的英文单词(输入 q 退出):q\n当前词库数量: 5",
       codeLines: [
-        "d = {",
+        "dictionary = {",
         "    'python': '蟒蛇',",
         "    'coding': '编程',",
         "    'university': '大学',",
         "    'student': '学生'",
         "}",
         "while True:",
-        "    word = ___1___(\"请输入要查询的英文单词(输入q退出):\").strip()",
+        "    word = ___1___(\"请输入要查询的英文单词(输入 q 退出):\").strip()",
         "    if word == 'q':",
-        "        ___2___",
+        "        ___2___  # 退出循环",
         "    if word in ___3___:",
-        "        print(f\"{word} 的意思是:{d[word]}\")",
+        "        print(f\"{word} 的意思是:{dictionary[word]}\")",
         "    else:",
         "        print(\"字典中未找到该单词。\")",
         "        add_new = input(\"是否添加该单词?(y/n): \")",
@@ -1335,62 +1696,173 @@ const EXAM_DATA = {
         "            meaning = input(\"请输入中文释义:\")",
         "            ___4___ = meaning",
         "            print(\"添加成功!\")",
-        "print(\"当前词库数量:\", ___5___(d))"
+        "print(\"当前词库数量:\", ___5___)"
       ],
       answers: {
         1: ["input"],
         2: ["break"],
-        3: ["d", "d.keys()"],
-        4: ["d[word]"],
-        5: ["len"]
+        3: ["dictionary", "dictionary.keys()"],
+        4: ["dictionary[word]"],
+        5: ["len(dictionary)"]
       },
       hints: [
-        "【1】从控制台读取用户输入字符串的函数",
-        "【2】输入 q 时中止 while True 循环的关键字",
-        "【3】判断键 word 是否在字典 d 中",
-        "【4】向字典 d 添加键值对 (word: meaning) 的左侧写法",
-        "【5】求字典键值对个数的内置函数"
+        "【1】从键盘读取字符串的函数",
+        "【2】跳出 while True 循环的关键字",
+        "【3】判断键 word 是否在字典 dictionary 中",
+        "【4】向 dictionary 添加键值对 (word: meaning) 的左侧写法",
+        "【5】获取字典键值对总数的函数调用"
       ],
-      explanation: "典型的「while True + break 半路循环 + 字典增查」模板，与模拟卷2第12题高度相似！记住 len(d) 可以直接获取字典里的词条总数。"
+      explanation: "典型「while True + break 半路循环 + 字典增查」模板。注意本题字典变量名为 dictionary，最后直接用 len(dictionary) 求词条数量。"
     },
     {
       id: "b4_13",
-      title: "【模拟卷4 第13题 · 原题】双函数嵌套计算列表各元素阶乘之和",
-      tag: "模拟卷4原题 · Ch4/7（函数重点！）",
-      desc: "计算一个整数列表中所有元素的阶乘之和。例如输入 2 3 4，计算 2! + 3! + 4! = 2 + 6 + 24 = 32。",
-      console: "请输入一组整数(空格分隔):2 3 4\n阶乘之和为:32",
+      title: "【模拟卷B 第13题 · 原题】双函数嵌套计算列表阶乘之和",
+      tag: "模拟卷B原题 · Ch4/7（函数重点）",
+      desc: "使用函数实现：计算一个整数列表中所有元素的阶乘之和。例如输入 [2, 3]，计算 2! + 3! = 2 + 6 = 8。",
+      console: "请输入一组整数(空格分隔):2 3\n阶乘之和为:8",
       codeLines: [
-        "def f1(n):  # 求阶乘",
+        "def factorial(n):",
         "    res = 1",
         "    for i in range(1, ___1___):",
-        "        res = ___2___",
+        "        ___2___",
         "    return res",
-        "def f2(lst):  # 计算列表中所有元素的阶乘和",
+        "def sum_factorials(lst):",
         "    total = 0",
         "    for num in lst:",
-        "        total += ___3___(num)",
+        "        total += ___3___(num)  # 调用阶乘函数",
         "    return total",
-        "user_input = input(\"请输入一组整数(空格分隔):\")",
-        "user_list = user_input.___4___()  # 将输入字符串转换为列表",
-        "num_list = [int(x) for x in user_list]",
-        "result = f2(___5___)",
-        "print(f\"阶乘之和为:{result}\")"
+        "if __name__ == \"__main__\":",
+        "    user_input = input(\"请输入一组整数(空格分隔):\")",
+        "    num_list = [int(x) for x in user_input.___4___()]",
+        "    result = sum_factorials(___5___)",
+        "    print(f\"阶乘之和为:{result}\")"
       ],
       answers: {
         1: ["n+1", "n + 1"],
-        2: ["res*i", "res * i", "i*res", "i * res"],
-        3: ["f1"],
+        2: ["res*=i", "res *= i", "res=res*i", "res = res * i", "res=i*res", "res = i * res"],
+        3: ["factorial"],
         4: ["split"],
         5: ["num_list"]
       },
       hints: [
-        "【1】range() 是左闭右开，要包含 n 本身，结束值必须写什么？",
-        "【2】阶乘累乘：res 乘上循环变量 i",
-        "【3】在 f2 里调用上面定义好的求阶乘函数",
-        "【4】把空格分隔的输入字符串切分成列表",
-        "【5】把已经转成整数的列表传给 f2()"
+        "【1】range() 左闭右开，要包含 n 本身结束值填什么",
+        "【2】把 i 累乘进 res 的赋值语句",
+        "【3】调用上面定义的阶乘函数名",
+        "【4】把空格分隔的字符串切分成列表的方法",
+        "【5】传给 sum_factorials 的整数列表变量名"
       ],
-      explanation: "超经典函数嵌套题！① range(1, n+1) 才能取到 1~n；② f1 负责算单个数的阶乘并 return res；③ f2 循环调用 f1(num) 累加；④ 主程序用 split() 切分并转成 int 列表 num_list 后传给 f2(num_list)。"
+      explanation: "标准双函数嵌套：① range(1, n+1) 取到 1~n；② res *= i 完成累乘；③ sum_factorials 内调用 factorial(num)；④ user_input.split() 切分转整型列表后传参 num_list。"
+    },
+    {
+      id: "bc_11",
+      title: "【模拟卷C 第11题 · 原题】集合自动去重并降序排列",
+      tag: "模拟卷C原题 · Ch4/5",
+      desc: "随机生成 10 个 [1, 20] 之间的整数存入集合（自动去重），再转为列表并降序排列输出。",
+      console: "集合内容: {2, 4, 5, 7, 9, 11, 14, 16, 18, 20}\n排序后的列表: [20, 18, 16, 14, 11, 9, 7, 5, 4, 2]\n列表长度: 10",
+      codeLines: [
+        "import random",
+        "nums_set = set()",
+        "# 循环直到集合中有 10 个不同的元素",
+        "___1___ len(nums_set) < 10:",
+        "    # 生成 1-20 随机数并添加",
+        "    n = random.___2___(1, 20)",
+        "    nums_set.___3___",
+        "print(\"集合内容:\", nums_set)",
+        "nums_list = list(nums_set)",
+        "# 降序排列",
+        "nums_list.sort(key=None, reverse=___4___)",
+        "print(\"排序后的列表:\", nums_list)",
+        "print(\"列表长度:\", ___5___)"
+      ],
+      answers: {
+        1: ["while"],
+        2: ["randint"],
+        3: ["add(n)"],
+        4: ["True"],
+        5: ["len(nums_list)"]
+      },
+      hints: [
+        "【1】按条件持续循环直到集合长度达到 10",
+        "【2】random 库生成指定闭区间随机整数的函数名",
+        "【3】集合添加元素的方法调用（注意列表用 append，集合用 add）",
+        "【4】sort() 降序时 reverse 参数设为哪个布尔值",
+        "【5】计算 nums_list 长度的函数调用"
+      ],
+      explanation: "注意高频区分：集合去重用 set()，添加元素用 .add(n)（不是 .append）；未知循环次数用 while 条件循环；sort(reverse=True) 原地降序排序。"
+    },
+    {
+      id: "bc_12",
+      title: "【模拟卷C 第12题 · 原题】统计字符串中数字与大写字母个数",
+      tag: "模拟卷C原题 · Ch3/4",
+      desc: "从键盘输入一个字符串，分别统计其中“数字字符”和“大写字母”的个数。",
+      console: "请输入句子内容：Hello Python 2026!\n数字个数: 4\n大写字母个数: 2",
+      codeLines: [
+        "text = ___1___('请输入句子内容：')",
+        "digit_count = 0",
+        "upper_count = 0",
+        "for char in ___2___:",
+        "    # 判断是否为数字",
+        "    if ___3___:",
+        "        digit_count += 1",
+        "    # 判断是否为大写字母",
+        "    ___4___ char >= 'A' and char <= 'Z':",
+        "        upper_count += ___5___",
+        "print(f\"数字个数: {digit_count}\")",
+        "print(f\"大写字母个数: {upper_count}\")"
+      ],
+      answers: {
+        1: ["input"],
+        2: ["text"],
+        3: ["char.isdigit()", "isdigit(char)"],
+        4: ["elif"],
+        5: ["1"]
+      },
+      hints: [
+        "【1】从键盘读取用户输入字符串的函数",
+        "【2】需要逐字符遍历的字符串变量名",
+        "【3】判断字符是否为数字的方法（标准 Python 写法：对象.isdigit()）",
+        "【4】与 if 衔接的多分支关键字",
+        "【5】每匹配到一个大写字母计数器加几"
+      ],
+      explanation: "特别说明：C 卷原参考答案第 3 空误写成了 isdigit(char)，在真实 Python 中 isdigit 是字符串方法，正确写法应为 char.isdigit()（或 '0' <= char <= '9'）。本页两种写法均判定通过。"
+    },
+    {
+      id: "bc_13",
+      title: "【模拟卷C 第13题 · 原题】递归函数计算斐波那契数列第 n 项",
+      tag: "模拟卷C原题 · Ch7（递归重点）",
+      desc: "使用递归函数计算斐波那契数列第 n 项：F(1)=1，F(2)=1，F(n)=F(n-1)+F(n-2)。",
+      console: "请输入项数 n: 10\n第 10 项斐波那契数是: 55",
+      codeLines: [
+        "def fib(n):",
+        "    if n == 1 or n == 2:",
+        "        ___1___",
+        "    else:",
+        "        return ___2___ + fib(n-2)",
+        "def main():",
+        "    num = ___3___(input(\"请输入项数 n: \"))",
+        "    if num <= 0:",
+        "        print(\"请输入正整数\")",
+        "    else:",
+        "        result = ___4___",
+        "        print(f\"第 {num} 项斐波那契数是: {result}\")",
+        "if __name__ == \"__main__\":",
+        "    ___5___"
+      ],
+      answers: {
+        1: ["return 1"],
+        2: ["fib(n-1)", "fib(n - 1)"],
+        3: ["int"],
+        4: ["fib(num)"],
+        5: ["main()"]
+      },
+      hints: [
+        "【1】递归终止条件：第 1、2 项直接返回什么",
+        "【2】斐波那契递推公式前半项",
+        "【3】将输入字符串转为整数的函数",
+        "【4】调用 fib 计算第 num 项",
+        "【5】程序入口调用 main 函数"
+      ],
+      explanation: "递归函数必备两要素：① 终止条件（if n == 1 or n == 2: return 1）；② 递归调用（return fib(n-1) + fib(n-2)）。缺一不可。"
     }
   ],
 
@@ -1725,7 +2197,7 @@ f_out.close()`
     },
     {
       id: "code3_13",
-      title: "【模拟卷3 第13题 · 20分】Tkinter 图书借阅收费计算程序 (exam2_1.py)",
+      title: "【模拟卷A 编程1 · 20分】Tkinter 图书借阅收费计算程序 (exam2_1.py)",
       chapter: "第8章 · 图形化用户界面",
       isMock: true,
       hasSimulator: false,
@@ -2010,177 +2482,488 @@ root.mainloop()`
     },
     {
       id: "code4_14",
-      title: "【模拟卷4 第14题 · 20分】Tkinter 游乐园门票计费（单选+复选混合！）",
+      title: "【模拟卷B 编程1 · 20分】Tkinter 游乐园门票计费 (exam_final_1.py)",
       chapter: "第8章 · 图形化用户界面",
       isMock: true,
       hasSimulator: false,
-      starterCode: `from tkinter import *
+      starterCode: `import tkinter as tk
 
 # 1. 点击“计算费用”按钮要执行的函数
-def calc():
-    ticket = var_type.get()       # 读单选：成人票 / 学生票 / 儿童票
-    vip = var_vip.get()           # 读复选：1表示勾选快速通道，0表示未勾选
-    qty = int(ent_qty.get())      # 读输入框购票数量（记得转 int 整数！）
-    # TODO: 根据票型取单价（100 / 50 / 30），如果 vip == 1 每张再加 40 元
-    # TODO: total = 单价 * qty，再用 lbl_res.config(text=...) 分三行显示
+def calculate():
+    ticket_type = v_type.get()       # 1=成人票, 2=学生票, 3=儿童票
+    # TODO: 根据 ticket_type 设置基础票价 price（100 / 50 / 30）与名称 type_str
+    # TODO: 初始化 extra = 0，若 v_vip.get() == 1 加 40，若 v_insure.get() == 1 加 5
+    # TODO: count = int(entry_count.get())
+    # TODO: total = (price + extra) * count，并用 lbl_result.config(text=...) 分三行显示
 
 # 2. 创建主窗体
-root = Tk()
+root = tk.Tk()
 root.title("游乐园售票系统")
-root.geometry("300x300")
+root.geometry("300x400")
 
-# 3. 单选按钮组（共用 var_type）
-var_type = StringVar(value="成人票")
-Radiobutton(root, text="成人票", variable=var_type, value="成人票").pack()
-# TODO: 补全 学生票、儿童票
+# 3. 门票类型单选按钮组（共用 v_type）
+v_type = tk.IntVar()
+v_type.set(1)
+tk.Label(root, text="请选择门票类型:").pack(pady=5)
+tk.Radiobutton(root, text="成人票 (100 元)", variable=v_type, value=1).pack()
+# TODO: 补全 学生票(50)、儿童票(30)
 
-# 4. 复选框（独立 IntVar）
-var_vip = IntVar()
-Checkbutton(root, text="快速通道", variable=var_vip).pack()
+# 4. 附加服务复选框（各自独立 IntVar）
+v_vip = tk.IntVar()
+v_insure = tk.IntVar()
+tk.Label(root, text="附加服务:").pack(pady=5)
+tk.Checkbutton(root, text="快速通道 (+40 元)", variable=v_vip).pack()
+# TODO: 补全 购买保险(+5 元)
 
-Label(root, text="购票数量:").pack()
-ent_qty = Entry(root)
-ent_qty.pack()
+tk.Label(root, text="购票数量:").pack(pady=5)
+entry_count = tk.Entry(root)
+entry_count.pack()
 
-Button(root, text="计算费用", command=calc).pack(pady=6)
-lbl_res = Label(root, text="")
-lbl_res.pack()
+tk.Button(root, text="计算费用", command=calculate).pack(pady=15)
+lbl_result = tk.Label(root, text="等待计算...")
+lbl_result.pack()
 
 root.mainloop()`,
-      fileHint: "新题型亮点：模拟卷 4 把单选 Radiobutton 和复选 Checkbutton 结合在了一起——单选用 StringVar，复选另建一个独立 IntVar()。",
+      fileHint: "考场文件：C:\\KS\\exam_final_1.py。完整版 B 卷新增了“购买保险 (+5 元)”复选框——单选共用 1 个 IntVar，2 个复选框各建 1 个独立 IntVar。",
       prompt: `设计一个游乐园门票计费系统：
-• 成人票：100 元/张
-• 学生票：50 元/张
-• 儿童票：30 元/张
-• 购买快速通道服务（VIP 复选框）：每张票加收 40 元
-点击“计算费用”按钮后，在标签中显示：
-类型: 成人票
-数量: 3张
-总费用: 420元（未勾选快速通道时为 300元）`,
+• 门票规则：成人票 100 元/张、学生票 50 元/张、儿童票 30 元/张（单选 Radiobutton）
+• 附加服务（多选 Checkbutton）：快速通道 (VIP) 每张 +40 元、购买保险每张 +5 元
+• 使用 Entry 输入购票数量，点击“计算费用”后在标签中显示：门票类型、总张数、最终总费用
+计算公式：总费用 = (门票单价 + 选中的附加服务费) × 数量`,
       steps: [
-        "1. 导库：from tkinter import *",
-        "2. 单选按钮组（成人票/学生票/儿童票）共用 1 个 var_type = StringVar(value='成人票')",
-        "3. 快速通道复选框必须另外建 1 个独立变量 var_vip = IntVar()",
-        "4. 计算函数 calc() 里：先用字典查出基础单价，若 var_vip.get() == 1 就 unit += 40，再 total = unit * qty",
-        "5. 用 '\\n' 在一个 Label 中分行显示类型、数量和总费用（lbl_res.config(text=...)）",
-        "6. 结尾写 root.mainloop()"
+        "1. 导入模块：import tkinter as tk（或 from tkinter import *）",
+        "2. 3 个单选按钮共用 v_type = tk.IntVar()，用 v_type.set(1) 默认选中成人票",
+        "3. 2 个复选框必须各自新建独立变量 v_vip = tk.IntVar()、v_insure = tk.IntVar()",
+        "4. calculate() 中用 try/except ValueError 防非法输入，先算单价再累加选中的附加费，最后乘数量",
+        "5. 用 lbl_result.config(text=f\"...\") 三行显示类型、数量、总费用",
+        "6. 结尾调用 root.mainloop()"
       ],
-      code: `from tkinter import *  # 【第1步】导入 tkinter 所有控件与常量
+      code: `import tkinter as tk  # 【第1步】导入 tkinter 并起别名 tk
 
-# 【第2步】编写点击“计算费用”按钮时执行的函数
-def calc():
-    ticket = var_type.get()       # 从单选共享变量取出票型（"成人票" / "学生票" / "儿童票"）
-    vip = var_vip.get()           # 从复选框变量取出是否勾选：1 为已勾选，0 为未勾选
-    qty = int(ent_qty.get())      # 从输入框取出购票张数（字符串），转成 int 整数才能相乘
+# 【第2步】编写点击“计算费用”按钮时执行的回调函数
+def calculate():
+    try:
+        # 1. 读取单选按钮当前选中的门票类型（1=成人, 2=学生, 3=儿童）
+        ticket_type = v_type.get()
+        if ticket_type == 1:
+            price = 100
+            type_str = "成人票"
+        elif ticket_type == 2:
+            price = 50
+            type_str = "学生票"
+        else:
+            price = 30
+            type_str = "儿童票"
 
-    # 用字典存放三种门票的基础单价
-    prices = {
-        "成人票": 100,
-        "学生票": 50,
-        "儿童票": 30
-    }
-    unit = prices[ticket]         # 查表得到当前票型的单张基础票价
-    if vip == 1:                  # 如果勾选了“快速通道”复选框
-        unit += 40                # 每张票加收 40 元
+        # 2. 累加附加服务费（两个复选框各自独立判断，互不影响）
+        extra = 0
+        if v_vip.get() == 1:      # 勾选了“快速通道”
+            extra += 40
+        if v_insure.get() == 1:   # 勾选了“购买保险”
+            extra += 5
 
-    total = unit * qty            # 最终总费用 = 单张实际价格 × 购票数量
-    # 用 \\n 让标签文字自动分成三行显示，和题目截图效果一致
-    result_text = "类型: {}\\n数量: {}张\\n总费用: {}元".format(ticket, qty, total)
-    lbl_res.config(text=result_text)  # 动态更新底部结果标签
+        # 3. 从输入框读取购票数量（get() 得到字符串，需转 int 整数）
+        count = int(entry_count.get())
 
-# 【第3步】创建主窗体
-root = Tk()
+        # 4. 计算总费用：(基础票价 + 附加服务费) × 张数
+        total = (price + extra) * count
+
+        # 5. 使用 \\n 换行，动态更新结果标签文字
+        result_text = f"类型: {type_str}\\n数量: {count}张\\n总费用: {total}元"
+        lbl_result.config(text=result_text)
+    except ValueError:
+        # 当用户输入的不是整数时给出友好提示，避免程序崩溃
+        lbl_result.config(text="请输入正确的数量")
+
+# 【第3步】创建主窗体并设置标题、尺寸
+root = tk.Tk()
 root.title("游乐园售票系统")
-root.geometry("300x320")
+root.geometry("300x400")
 
-# 【第4步】创建 3 个互斥的票型单选按钮（共用 var_type！）
-var_type = StringVar(value="成人票")  # 默认选中“成人票”
-Radiobutton(root, text="成人票", variable=var_type, value="成人票").pack()
-Radiobutton(root, text="学生票", variable=var_type, value="学生票").pack()
-Radiobutton(root, text="儿童票", variable=var_type, value="儿童票").pack()
+# 【第4步】创建变量：1 个单选共享变量 + 2 个复选独立变量
+v_type = tk.IntVar()
+v_type.set(1)            # 默认选中成人票（value=1）
+v_vip = tk.IntVar()      # 默认 0（未勾选）
+v_insure = tk.IntVar()   # 默认 0（未勾选）
 
-# 创建独立的“快速通道”复选框（必须另建一个变量 var_vip，不能和单选混用！）
-var_vip = IntVar()  # 默认值为 0（未勾选），勾选后变成 1
-Checkbutton(root, text="快速通道", variable=var_vip, onvalue=1, offvalue=0).pack(pady=4)
+# 布局：门票类型单选组（同组共用 variable=v_type）
+tk.Label(root, text="请选择门票类型:").pack(pady=5)
+tk.Radiobutton(root, text="成人票 (100 元)", variable=v_type, value=1).pack()
+tk.Radiobutton(root, text="学生票 (50 元)", variable=v_type, value=2).pack()
+tk.Radiobutton(root, text="儿童票 (30 元)", variable=v_type, value=3).pack()
 
-# 提示标签 + 购票数量输入框（先赋值再换行 pack，防变成 None！）
-Label(root, text="购票数量:").pack()
-ent_qty = Entry(root)
-ent_qty.pack()
+# 布局：附加服务复选框（各自绑定独立变量）
+tk.Label(root, text="附加服务:").pack(pady=5)
+tk.Checkbutton(root, text="快速通道 (+40 元)", variable=v_vip).pack()
+tk.Checkbutton(root, text="购买保险 (+5 元)", variable=v_insure).pack()
 
-# “计算费用”按钮（注意：command=calc 不加括号）与结果标签
-Button(root, text="计算费用", command=calc).pack(pady=8)
-lbl_res = Label(root, text="")
-lbl_res.pack()
+# 布局：购票数量输入框（必须先赋值再 pack，防止变量变成 None）
+tk.Label(root, text="购票数量:").pack(pady=5)
+entry_count = tk.Entry(root)
+entry_count.pack()
 
-# 【第5步】启动主循环，等待用户选择与点击
+# 布局：计算按钮（command=calculate 不加括号）与结果标签
+tk.Button(root, text="计算费用", command=calculate).pack(pady=15)
+lbl_result = tk.Label(root, text="等待计算...")
+lbl_result.pack()
+
+# 【第5步】启动事件循环，等待用户操作
 root.mainloop()`
     },
     {
       id: "code4_15",
-      title: "【模拟卷4 第15题 · 15分】读取 fruit.txt 计算水果销售额与总计",
+      title: "【模拟卷B 编程2 · 15分】读取 fruit_sales.txt 统计销售额 (exam_final_2.py)",
       chapter: "第6章 · 数据存取与分析",
       isMock: true,
       hasSimulator: false,
-      inputFileName: "fruit.txt",
-      starterCode: `# 1. 打开 fruit.txt（注意原题干拼成 furit，实际文件名是 fruit.txt）
-f = open("fruit.txt", "r", encoding="utf-8")
-
-# 2. 第一行是表头“水果名称,销售数量,单价”，必须先读走跳过
-f.readline()
-
+      inputFileName: "fruit_sales.txt",
+      starterCode: `file_path = "fruit_sales.txt"
 total_sales = 0
-for line in f:
-    line = line.strip()
-    if line == "":
-        continue
-    # TODO: 按英文逗号 split(",") 拆出 名称、数量、单价
-    # TODO: 计算 sales = float(qty) * float(price)，累加到 total_sales
-    # TODO: 判断 sales >= 4000 就打印（保留2位小数）
 
-f.close()
-# TODO: 打印所有水果总销售额（保留2位小数）`,
-      fileHint: "两个考场细节：① 原题干把文件名误写成 furit，实际文件是 fruit.txt（逗号分隔，第1行是表头需 readline() 跳过）；② 题目说“超过4000”，但参考输出包含了香蕉 4000.00 元，所以条件应写 >= 4000！",
-      prompt: `读取 fruit.txt 文件（英文逗号分隔，第1行为表头：水果名称,销售数量,单价），计算每种水果的销售额（数量 × 单价）：
-(1) 输出销售额超过 4000 元（含 4000，按原题示例输出）的水果名称和金额（保留 2 位小数）；
-(2) 输出所有水果的总销售额。`,
-      expectedOutput: `苹果，销售额：4250.00元\n香蕉，销售额：4000.00元\n草莓，销售额：16000.00元\n所有水果总销售额：28650.00元`,
+print("--- 销售额超过 300 元的水果 ---")
+with open(file_path, "r", encoding="utf-8") as f:
+    # 第一行是表头“水果名称,销售数量,单价”，先跳过
+    f.readline()
+    lines = f.readlines()
+
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        # TODO: 按逗号 split(",") 拆出 name, qty, price
+        # TODO: 计算 amount = int(qty) * float(price)，累加到 total_sales
+        # TODO: 若 amount > 300 就打印（保留 2 位小数）
+
+    print("-" * 30)
+    print(f"所有水果总销售额: {total_sales:.2f}元")`,
+      fileHint: "考场文件：C:\\KS\\exam_final_2.py，素材路径 C:\\素材\\fruit_sales.txt（第 1 行是表头需 readline() 跳过，B 卷要求筛选销售额超过 300 元的水果）。",
+      prompt: `读取 C:\\素材\\fruit_sales.txt（每行格式：水果名称,销售数量,单价，逗号分隔）：
+1. 计算每种水果的销售额（数量 × 单价）；
+2. 打印出销售额超过 300 元的水果名称和金额（保留 2 位小数）；
+3. 统计并打印所有水果的总销售额。`,
+      expectedOutput: `--- 销售额超过 300 元的水果 ---\n水果: 苹果, 销售额: 4250.00元\n水果: 芒果, 销售额: 3000.00元\n水果: 香蕉, 销售额: 4000.00元\n水果: 火龙果, 销售额: 1400.00元\n水果: 草莓, 销售额: 16000.00元\n------------------------------\n所有水果总销售额: 28650.00元`,
       steps: [
-        "1. 打开 fruit.txt（'r', encoding='utf-8'）",
-        "2. 用 f.readline() 跳过第一行表头 '水果名称,销售数量,单价'",
-        "3. 循环逐行 strip() 去换行符，遇到空行 continue，再 split(',') 拆出 name, qty, price",
-        "4. 计算 sales = float(qty) * float(price) 并累加进 total_sales",
-        "5. 若 sales >= 4000 则按两位小数打印该水果销售额",
-        "6. 关闭文件 f.close()，打印总销售额（28650.00元）"
+        "1. 用 with open('fruit_sales.txt', 'r', encoding='utf-8') as f 打开文件（自动关闭）",
+        "2. 先调用 f.readline() 跳过首行中文表头",
+        "3. f.readlines() 读入其余数据行，循环中 strip() 去换行并跳过空行",
+        "4. split(',') 拆分出 name、qty(转 int)、price(转 float)",
+        "5. 计算 amount = qty * price，累加进 total_sales，若 amount > 300 按两位小数打印",
+        "6. 打印分隔线和总销售额 28650.00元"
       ],
-      code: `# 【第1步】以只读模式打开 fruit.txt（encoding="utf-8" 防止中文乱码报错）
-f = open("fruit.txt", "r", encoding="utf-8")
+      code: `file_path = "fruit_sales.txt"   # 【第1步】指定素材文件名（考场写 r"C:\\素材\\fruit_sales.txt"）
+total_sales = 0                 # 初始化总销售额累加器
 
-# 【第2步】第一行是表头 "水果名称,销售数量,单价"，先用 readline() 读走跳过
-f.readline()
+print("--- 销售额超过 300 元的水果 ---")
 
-# 【第3步】初始化总销售额累加器
-total_sales = 0
+try:
+    # 【第2步】使用 with open 安全打开文件，代码块结束后会自动 close()
+    with open(file_path, "r", encoding="utf-8") as f:
+        # 第一行是文字表头“水果名称,销售数量,单价”，必须先读走跳过
+        f.readline()
+        # 继续读取剩下的所有数据行，返回一个列表
+        lines = f.readlines()
 
-# 【第4步】for 循环继续从第 2 行开始逐行读取水果数据
-for line in f:
-    line = line.strip()              # 去掉行首尾空格和末尾隐形换行符 \\n
-    if not line:                     # 如果是空行就跳过，防止 split 出错
+        # 【第3步】逐行清洗并解析数据
+        for line in lines:
+            line = line.strip()          # 去掉首尾空格和末尾换行符 \\n
+            if not line:                 # 若为空行则跳过，避免 split 越界
+                continue
+
+            parts = line.split(",")      # 按英文逗号切分出 3 列
+            name = parts[0]              # 第 0 列：水果名称（字符串）
+            qty = int(parts[1])          # 第 1 列：销售数量（转 int 整数）
+            price = float(parts[2])      # 第 2 列：单价（转 float 小数）
+
+            # 【第4步】计算单项销售额并累加进总销售额
+            amount = qty * price
+            total_sales += amount
+
+            # 【第5步】销售额超过 300 元则保留 2 位小数输出
+            if amount > 300:
+                print(f"水果: {name}, 销售额: {amount:.2f}元")
+
+        # 【第6步】输出分隔线和总销售额
+        print("-" * 30)
+        print(f"所有水果总销售额: {total_sales:.2f}元")
+except FileNotFoundError:
+    print("错误：未找到文件，请检查路径。")
+except Exception as e:
+    print(f"发生错误: {e}")`
+    },
+    {
+      id: "codec_1",
+      title: "【模拟卷C 编程1 · 20分】Tkinter 酒店客房预订系统 (exam_c_1.py)",
+      chapter: "第8章 · 图形化用户界面",
+      isMock: true,
+      hasSimulator: false,
+      starterCode: `import tkinter as tk
+
+# 1. 点击“计算报价”按钮时执行
+def calculate_cost():
+    rtype = var_room.get()        # 1=标准间(280), 2=豪华大床房(450), 3=行政套房(880)
+    # TODO: 根据 rtype 确定 room_price 和 room_name
+    # TODO: 计算 extra_per_night（含双早 +60，加床 +150）
+    # TODO: days = int(entry_days.get())
+    # TODO: total = (room_price + extra_per_night) * days，更新 lbl_result
+
+# 2. 创建主窗体
+root = tk.Tk()
+root.title("酒店预订系统")
+root.geometry("320x450")
+
+tk.Label(root, text="-- 选择房型 --").pack()
+var_room = tk.IntVar()
+var_room.set(1)
+tk.Radiobutton(root, text="标准间 (280/晚)", variable=var_room, value=1).pack()
+# TODO: 补全 豪华大床房(450)、行政套房(880)
+
+tk.Label(root, text="-- 加值服务 --").pack()
+var_breakfast = tk.IntVar()
+var_bed = tk.IntVar()
+tk.Checkbutton(root, text="含双早 (+60/晚)", variable=var_breakfast).pack()
+# TODO: 补全 加床(+150/晚)
+
+tk.Label(root, text="入住天数:").pack(pady=5)
+entry_days = tk.Entry(root)
+entry_days.pack()
+
+tk.Button(root, text="计算报价", command=calculate_cost).pack(pady=10)
+lbl_result = tk.Label(root, text="欢迎使用")
+lbl_result.pack()
+
+root.mainloop()`,
+      fileHint: "考场文件：C:\\KS\\exam_c_1.py。与 B 卷游乐园同属“单选 + 双复选 + 输入框”万能模板，把价格和文案换掉即可拿满 20 分。",
+      prompt: `设计一个酒店客房预订费用计算系统：
+• 客房类型（单选）：标准间 280 元/晚、豪华大床房 450 元/晚、行政套房 880 元/晚
+• 加值服务（多选）：含双早每晚 +60 元、加床服务每晚 +150 元
+• 输入框输入入住天数，点击“计算报价”后在标签中显示：房型、总天数、应付总金额
+计算公式：总金额 = (房型单价 + 选中的服务费) × 入住天数`,
+      steps: [
+        "1. 导库 import tkinter as tk，创建主窗体 root = tk.Tk()",
+        "2. 3 个房型 Radiobutton 共用 1 个 var_room = tk.IntVar()，默认值设为 1（标准间）",
+        "3. 2 个加值服务 Checkbutton 各建 1 个独立变量：var_breakfast、var_bed",
+        "4. calculate_cost() 中先查房型价格，再累加勾选项每晚费用，最后乘 int(entry_days.get())",
+        "5. 用 lbl_result.config(text=...) 三行输出房型、天数、总金额",
+        "6. 结尾写 root.mainloop()"
+      ],
+      code: `import tkinter as tk  # 【第1步】导入 tkinter 模块
+
+# 【第2步】编写点击“计算报价”按钮后的处理函数
+def calculate_cost():
+    # 1. 根据单选变量确定房型名称和基础房价（每晚）
+    rtype = var_room.get()
+    if rtype == 1:
+        room_price = 280
+        room_name = "标准间"
+    elif rtype == 2:
+        room_price = 450
+        room_name = "豪华大床房"
+    else:
+        room_price = 880
+        room_name = "行政套房"
+
+    # 2. 累加选中的加值服务费（每晚）
+    extra_per_night = 0
+    if var_breakfast.get() == 1:   # 勾选“含双早”
+        extra_per_night += 60
+    if var_bed.get() == 1:         # 勾选“加床”
+        extra_per_night += 150
+
+    # 3. 获取入住天数并转为整数
+    days = int(entry_days.get())
+
+    # 4. 计算总金额：(房费 + 每晚附加服务费) × 入住天数
+    total = (room_price + extra_per_night) * days
+
+    # 5. 更新底部标签文字（\\n 分三行显示）
+    lbl_result.config(text=f"房型: {room_name}\\n天数: {days}晚\\n总金额: {total}元")
+
+# 【第3步】创建主窗口
+root = tk.Tk()
+root.title("酒店预订系统")
+root.geometry("320x450")
+
+# 【第4步】创建房型单选按钮组（共用 var_room）
+tk.Label(root, text="-- 选择房型 --").pack()
+var_room = tk.IntVar()
+var_room.set(1)  # 默认选中标准间
+tk.Radiobutton(root, text="标准间 (280/晚)", variable=var_room, value=1).pack()
+tk.Radiobutton(root, text="豪华大床房 (450/晚)", variable=var_room, value=2).pack()
+tk.Radiobutton(root, text="行政套房 (880/晚)", variable=var_room, value=3).pack()
+
+# 创建加值服务复选框组（各自独立 IntVar）
+tk.Label(root, text="-- 加值服务 --").pack()
+var_breakfast = tk.IntVar()
+var_bed = tk.IntVar()
+tk.Checkbutton(root, text="含双早 (+60/晚)", variable=var_breakfast).pack()
+tk.Checkbutton(root, text="加床 (+150/晚)", variable=var_bed).pack()
+
+# 入住天数输入框（先赋值再换行 pack）
+tk.Label(root, text="入住天数:").pack(pady=5)
+entry_days = tk.Entry(root)
+entry_days.pack()
+
+# 计算按钮（command=calculate_cost 不加括号）与结果标签
+tk.Button(root, text="计算报价", command=calculate_cost).pack(pady=10)
+lbl_result = tk.Label(root, text="欢迎使用")
+lbl_result.pack()
+
+# 【第5步】启动事件循环
+root.mainloop()`
+    },
+    {
+      id: "codec_2",
+      title: "【模拟卷C 编程2 · 15分】scores_raw.txt 算总评并写入 final_report.txt (exam_c_2.py)",
+      chapter: "第6章 · 数据存取与分析",
+      isMock: true,
+      hasSimulator: false,
+      inputFileName: "scores_raw.txt",
+      starterCode: `input_path = "scores_raw.txt"
+output_path = "final_report.txt"
+count = 0
+
+# 同时打开两个文件：一个读('r')，一个写('w')
+with open(input_path, "r", encoding="utf-8") as f_in, \\
+     open(output_path, "w", encoding="utf-8") as f_out:
+    f_in.readline()   # 跳过首行表头
+    lines = f_in.readlines()
+
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        # TODO: split(",") 拆出 name, 平时成绩, 期末成绩
+        # TODO: 计算 total_score = 平时 * 0.4 + 期末 * 0.6
+        # TODO: f_out.write(f"{name}: {total_score:.1f}\\n") 并 count += 1
+
+print(f"处理完成，共处理了 {count} 名学生数据。")
+print(f"结果已保存至: {output_path}")`,
+      fileHint: "考场文件：C:\\KS\\exam_c_2.py，输入 C:\\素材\\scores_raw.txt，输出 C:\\KS\\final_report.txt。记得用 readline() 跳过第一行表头。",
+      prompt: `要求同时包含文件读取和写入操作：
+1. 读取 C:\\素材\\scores_raw.txt（每行格式：姓名,平时成绩,期末成绩，首行为表头）；
+2. 计算每位学生总评成绩：总评 = 平时成绩 × 0.4 + 期末成绩 × 0.6；
+3. 将结果写入新文件 C:\\KS\\final_report.txt，格式：姓名: 总评成绩（保留 1 位小数）；
+4. 最后在屏幕打印“处理完成，共处理了 X 名学生数据。”。`,
+      expectedOutput: `处理完成，共处理了 9 名学生数据。\n结果已保存至: final_report.txt`,
+      steps: [
+        "1. 用 with open(...) as f_in, open(...) as f_out 同时打开输入与输出文件",
+        "2. 调用 f_in.readline() 跳过第一行表头“姓名,平时成绩,期末成绩”",
+        "3. 循环逐行 strip() 并按英文逗号 split(',') 拆出 name、score_daily、score_final",
+        "4. 按平时×0.4 + 期末×0.6 计算 total_score",
+        "5. f_out.write(f\"{name}: {total_score:.1f}\\n\") 写入并累加 count",
+        "6. 打印处理人数和输出文件名"
+      ],
+      code: `input_path = "scores_raw.txt"     # 考场改为 r"C:\\素材\\scores_raw.txt"
+output_path = "final_report.txt"  # 考场改为 r"C:\\KS\\final_report.txt"
+count = 0                         # 统计已处理的学生人数
+
+# 【第1步】同时打开两个文件：f_in 只读，f_out 覆盖写入（with 结束自动关闭）
+with open(input_path, "r", encoding="utf-8") as f_in, \\
+     open(output_path, "w", encoding="utf-8") as f_out:
+    # 【第2步】先读走第一行文字表头“姓名,平时成绩,期末成绩”
+    f_in.readline()
+    # 读取剩余所有学生成绩行
+    lines = f_in.readlines()
+
+    # 【第3步】逐行处理学生成绩
+    for line in lines:
+        line = line.strip()              # 去除首尾空白与末尾换行符 \\n
+        if not line:                     # 跳过空行
+            continue
+        parts = line.split(",")          # 按英文逗号分隔
+        name = parts[0]                  # 第 0 列：姓名
+        score_daily = float(parts[1])    # 第 1 列：平时成绩（转浮点）
+        score_final = float(parts[2])    # 第 2 列：期末成绩（转浮点）
+
+        # 【第4步】计算总评成绩
+        total_score = score_daily * 0.4 + score_final * 0.6
+
+        # 【第5步】保留 1 位小数写入结果文件（write 不自动换行，必须加 \\n）
+        f_out.write(f"{name}: {total_score:.1f}\\n")
+        count += 1                       # 成功处理 1 人，计数器加 1
+
+# 【第6步】屏幕打印统计结果
+print(f"处理完成，共处理了 {count} 名学生数据。")
+print(f"结果已保存至: {output_path}")`
+    },
+    {
+      id: "codea_15",
+      title: "【模拟卷A 编程2 · 15分】record.txt 武侠人物武功统计 (exam2_2.py)",
+      chapter: "第6章 · 数据存取与分析",
+      isMock: true,
+      hasSimulator: false,
+      inputFileName: "record.txt",
+      vfsOverride: {
+        "record.txt": [
+          "乔峰:降龙十八掌,打狗棒法,龙爪手,擒龙功",
+          "段誉:凌波微步,北冥神功,一阳指,六脉神剑",
+          "虚竹:小无相功,天山折梅手,天山六阳掌,生死符,降龙十八掌",
+          "段正淳:段家剑法,一阳指,五罗轻烟掌",
+          "鸠摩智:火焰刀,小无相功,易筋经",
+          "游坦之:冰蚕毒掌"
+        ].join("\n")
+      },
+      starterCode: `file_path = "record.txt"
+with open(file_path, "r", encoding="utf-8") as file:
+    records = file.readlines()
+
+total_skills = set()      # 集合用于去重统计唯一武功总数
+skilled_characters = []   # 记录会三种以上武功的 (姓名, 武功数)
+
+for record in records:
+    record = record.strip()
+    if not record:
         continue
-    name, qty, price = line.split(",")   # 按英文逗号切分成 3 项：水果名称、数量、单价
-    sales = float(qty) * float(price)    # 字符串必须用 float() 转成小数再相乘！
-    total_sales += sales                 # 累加到所有水果的总销售额
+    # TODO: 先按英文冒号 split(":") 拆出 name, skills
+    # TODO: 再按英文逗号 split(",") 拆出 skill_list
+    # TODO: total_skills.update(skill_list)
+    # TODO: 若 len(skill_list) > 3 就 append 进 skilled_characters
 
-    # 注意：题目参考输出里包含香蕉 4000.00 元，所以这里用 >= 4000
-    if sales >= 4000:
-        # {:.2f} 表示金额四舍五入保留 2 位小数
-        print("{}，销售额：{:.2f}元".format(name, sales))
+# TODO: 打印符合条件的人物及去重后的武功总数`,
+      fileHint: "考场文件：C:\\KS\\exam2_2.py，素材路径 C:\\素材\\record.txt（本关卡已自动切换为 A 卷武侠数据版 record.txt，不与模拟卷 2 冲突）。",
+      prompt: `读取 C:\\素材\\record.txt（每行格式：姓名:武功,武功,武功...，冒号分隔姓名与武功列表，英文逗号分隔各武功）。打印如下结果：
+（1）会三种以上武功的武侠人物的信息（姓名，武功数量）；
+（2）去重后的武功总数。`,
+      expectedOutput: `会三种以上武功的武侠人物:\n姓名: 乔峰, 武功数量: 4\n姓名: 段誉, 武功数量: 4\n姓名: 虚竹, 武功数量: 5\n\n武功总数: 17`,
+      steps: [
+        "1. 用 with open('record.txt', 'r', encoding='utf-8') as file 读取全部行",
+        "2. 准备空集合 total_skills = set() 用于去重统计武功总数",
+        "3. 每行 strip() 后按 ':' 切分成 name 和 skills，再对 skills 按 ',' 切分成 skill_list",
+        "4. 调用 total_skills.update(skill_list) 批量加入集合自动去重",
+        "5. 若 len(skill_list) > 3 则记录 (name, skill_count)",
+        "6. 循环打印符合条件的人物，最后打印 len(total_skills)（共 17 种）"
+      ],
+      code: `file_path = "record.txt"  # 考场改为 r"C:\\素材\\record.txt"
 
-# 【第5步】操作完毕关闭文件
-f.close()
+# 【第1步】打开文件并读取全部行（with 结束自动关闭）
+with open(file_path, "r", encoding="utf-8") as file:
+    records = file.readlines()
 
-# 【第6步】输出所有水果的总销售额（保留 2 位小数）
-print("所有水果总销售额：{:.2f}元".format(total_sales))`
+total_skills = set()      # 【第2步】使用集合 set() 自动去除重复武功
+skilled_characters = []   # 存放武功数量 > 3 的人物信息
+
+# 【第3步】逐行解析“姓名:武功1,武功2,...”
+for record in records:
+    record = record.strip()                # 去掉首尾空白与换行符 \\n
+    if not record:                         # 跳过空行
+        continue
+    name, skills = record.split(":")       # 先按英文冒号拆出姓名与武功串
+    skill_list = skills.split(",")         # 再按英文逗号拆出武功列表
+    skill_count = len(skill_list)          # 当前人物掌握的武功种数
+
+    # 【第4步】将本人的所有武功批量加入集合（自动去重）
+    total_skills.update(skill_list)
+
+    # 【第5步】筛选“三种以上”（即 > 3）武功的武侠人物
+    if skill_count > 3:
+        skilled_characters.append((name, skill_count))
+
+# 【第6步】输出结果
+print("会三种以上武功的武侠人物:")
+for name, count in skilled_characters:
+    print(f"姓名: {name}, 武功数量: {count}")
+
+print(f"\\n武功总数: {len(total_skills)}")`
     }
   ],
 

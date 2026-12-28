@@ -102,8 +102,10 @@ function updateHeaderStats() {
 function getFilteredMcq() {
   const f = state.mcqFilter;
   if (f === "scope") return EXAM_DATA.mcq.filter(q => !q.outOfScope);
-  if (f === "mock2") return EXAM_DATA.mcq.filter(q => q.fromMock && q.mockSet !== 3);
+  if (f === "mock2") return EXAM_DATA.mcq.filter(q => q.fromMock && !q.mockSet);
   if (f === "mock3") return EXAM_DATA.mcq.filter(q => q.mockSet === 3);
+  if (f === "mockB") return EXAM_DATA.mcq.filter(q => q.mockSet === "B");
+  if (f === "mockC") return EXAM_DATA.mcq.filter(q => q.mockSet === "C");
   if (f === "wrong") return EXAM_DATA.mcq.filter(q => state.wrongIds.includes(q.id));
   if (f.startsWith("ch")) {
     const chNum = parseInt(f.slice(2), 10);
@@ -151,7 +153,12 @@ function renderMcq() {
 
   const tagsHtml = `
     <span class="tag tag-blue">第 ${q.chapter} 章</span>
-    ${q.fromMock ? (q.mockSet === 3 ? '<span class="tag tag-purple">模拟卷 3 / 4 原题</span>' : '<span class="tag tag-purple">模拟卷 2 原题</span>') : '<span class="tag tag-green">考纲高频预测</span>'}
+    ${q.fromMock ? (
+      q.mockSet === 3 ? '<span class="tag tag-purple">模拟卷 A 原题</span>' :
+      q.mockSet === "B" ? '<span class="tag tag-purple">模拟卷 B 原题</span>' :
+      q.mockSet === "C" ? '<span class="tag tag-purple">模拟卷 C 原题</span>' :
+      '<span class="tag tag-purple">模拟卷 2 原题</span>'
+    ) : '<span class="tag tag-green">考纲高频预测</span>'}
     ${q.outOfScope ? '<span class="tag tag-amber">超纲 · 了解即可</span>' : ''}
   `;
 
@@ -295,12 +302,16 @@ function renderBlankTabs() {
     "作业·文件 7_4",
     "作业·GUI 登录 10_1",
     "作业·GUI 点餐 10_3",
-    "模拟卷3·11 均值标准差",
-    "模拟卷3·12 句子词频",
+    "模拟卷A·11 均值标准差",
+    "模拟卷A·12 句子词频",
+    "模拟卷A·13 平方和函数",
     "PPT35·找最多人名",
-    "模拟卷4·11 奇数和+最大值",
-    "模拟卷4·12 英汉字典",
-    "模拟卷4·13 双函数阶乘和"
+    "模拟卷B·11 奇数和+最大值",
+    "模拟卷B·12 英汉字典",
+    "模拟卷B·13 双函数阶乘和",
+    "模拟卷C·11 集合去重降序",
+    "模拟卷C·12 数字与大写统计",
+    "模拟卷C·13 斐波那契递归"
   ];
   tabsEl.innerHTML = EXAM_DATA.blanks.map((item, idx) => `
     <button type="button" class="chip ${idx === state.blankIndex ? "active" : ""}" onclick="selectBlank(${idx})">
@@ -422,11 +433,14 @@ function renderCodingTabs() {
     "模拟卷2·15 record 文件",
     "预测·点餐 Checkbutton",
     "预测·成绩写入 result",
-    "模拟卷3·13 图书借阅 GUI",
+    "模拟卷A·1 图书借阅 GUI",
     "模拟卷3·14 scores 文件",
     "PPT70·电影选票 GUI",
-    "模拟卷4·14 游乐园 GUI",
-    "模拟卷4·15 fruit 文件"
+    "模拟卷B·1 游乐园 GUI",
+    "模拟卷B·2 fruit_sales 文件",
+    "模拟卷C·1 酒店预订 GUI",
+    "模拟卷C·2 scores_raw 文件",
+    "模拟卷A·2 武侠 record 文件"
   ];
   tabsEl.innerHTML = EXAM_DATA.coding.map((item, idx) => `
     <button type="button" class="chip ${idx === state.codingIndex ? "active" : ""}" onclick="selectCoding(${idx})">
@@ -450,7 +464,7 @@ function renderCodingQuestion() {
     <div style="margin-top:12px;">
       <details>
         <summary style="cursor:pointer; font-weight:500; font-size:0.85rem; color:var(--accent);">查看虚拟输入文件 ${escapeHtml(item.inputFileName)} 内容</summary>
-        <div class="console-preview" style="margin-top:8px;">${escapeHtml(PySimulator.DEFAULT_VFS[item.inputFileName] || "")}</div>
+        <div class="console-preview" style="margin-top:8px;">${escapeHtml((item.vfsOverride && item.vfsOverride[item.inputFileName]) || PySimulator.DEFAULT_VFS[item.inputFileName] || "")}</div>
       </details>
     </div>
   ` : "";
@@ -571,7 +585,7 @@ function clearCodingEditor() {
 function runUserCoding(doGrade) {
   const item = EXAM_DATA.coding[state.codingIndex];
   const code = document.getElementById("coding-editor").value;
-  const res = PySimulator.run(code);
+  const res = PySimulator.run(code, item.vfsOverride);
 
   const warnEl = document.getElementById("sim-warnings");
   const tkEl = document.getElementById("sim-tk-stage");
