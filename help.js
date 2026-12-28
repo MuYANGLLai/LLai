@@ -18,30 +18,19 @@
   if (!guides[key]) return;
   const baseUrl = new URL('./', script.src).href;
   const isSubpage = key !== 'home';
-  const navLinks = pages.map(p => {
-    const active = p.key === key;
-    return `<a href="${baseUrl}${p.path}"${active ? ' aria-current="page"' : ''} title="${p.title}">${p.label}</a>`;
-  }).join('');
+  const stateKey = 'llai_nav_menu_open';
+  const readOpen = () => { try { return sessionStorage.getItem(stateKey) === '1'; } catch { return false; } };
+  const writeOpen = open => { try { if (open) sessionStorage.setItem(stateKey, '1'); else sessionStorage.removeItem(stateKey); } catch {} };
+  if (!isSubpage) writeOpen(false);
   const host = document.createElement('div');
   const root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `<style>
     :host{position:fixed;right:16px;bottom:16px;z-index:2147483000;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#182d45;font-size:13px;line-height:1.4;--ink:#182d45;--blue:#315c88;--paper:#f4f8fc;--line:#c9d8e5;--muted:#60758a}
     .dock{display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px)}
-    .nav-bar{display:flex;align-items:center;gap:2px;background:rgba(244,248,252,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:3px 4px;box-shadow:0 4px 16px rgba(24,45,69,.14)}
-    .nav-bar a{display:inline-flex;align-items:center;white-space:nowrap;padding:6px 11px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;transition:background-color .16s ease,color .16s ease}
-    .nav-bar a:hover{background:rgba(49,92,136,.1);color:var(--blue)}
-    .nav-bar a[aria-current="page"]{background:var(--blue);color:#fff;font-weight:600}
-    .nav-bar a:focus-visible{outline:2px solid #ebad36;outline-offset:2px}
-    .nav-sep{width:1px;height:16px;background:var(--line);margin:0 3px;flex-shrink:0}
-    .nav-toggle{display:none;align-items:center;justify-content:center;gap:5px;cursor:pointer;background:rgba(244,248,252,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-family:inherit;font-size:13px;font-weight:600;box-shadow:0 4px 16px rgba(24,45,69,.14);user-select:none}
+    .nav-wrap{position:relative;display:flex;align-items:center}
+    .nav-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;background:rgba(244,248,252,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-family:inherit;font-size:13px;font-weight:600;box-shadow:0 4px 16px rgba(24,45,69,.14);user-select:none;white-space:nowrap}
     .nav-toggle:hover{border-color:var(--blue);color:var(--blue)}
     .nav-toggle:focus-visible{outline:2px solid #ebad36;outline-offset:2px}
-    .collapse-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;font-size:15px;line-height:1;padding:0;flex-shrink:0}
-    .collapse-btn:hover{background:rgba(49,92,136,.1);color:var(--ink)}
-    .collapse-btn:focus-visible{outline:2px solid #ebad36;outline-offset:1px}
-    .nav-wrap{position:relative;display:flex;align-items:center}
-    .nav-wrap.collapsed .nav-bar{display:none}
-    .nav-wrap.collapsed .nav-toggle{display:inline-flex}
     .nav-menu{display:none;position:absolute;right:0;bottom:44px;min-width:176px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 8px 28px rgba(24,45,69,.18);flex-direction:column;gap:2px}
     .nav-menu.open{display:flex}
     .nav-menu-title{font-size:12px;color:var(--muted);padding:6px 10px 4px;border-bottom:1px solid #e6edf3;margin-bottom:2px;font-weight:600}
@@ -58,16 +47,9 @@
     .panel strong{font-size:15px}
     .panel ol{margin:8px 0 0;padding-left:20px}
     .panel li+li{margin-top:8px}
-    @media(max-width:720px){
-      .nav-bar{display:none!important}
-      .nav-toggle{display:inline-flex!important}
-    }
-    @media(prefers-reduced-motion:reduce){
-      .nav-bar a{transition:none}
-    }
-  </style><div class="dock">${isSubpage ? `<div class="nav-wrap"><nav class="nav-bar" aria-label="课程切换导航">${navLinks}<span class="nav-sep" aria-hidden="true"></span><button type="button" class="collapse-btn" title="收起导航条" aria-label="收起导航条">×</button></nav><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav-menu"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="9.5" y="1.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="1.5" y="9.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>切换课程</button><nav id="site-nav-menu" class="nav-menu" aria-label="LLai 学习空间页面列表"><div class="nav-menu-title">LLai 学习空间</div>${pages.map(p => {
+  </style><div class="dock">${isSubpage ? `<div class="nav-wrap"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav-menu"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="9.5" y="1.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="1.5" y="9.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>切换课程</button><nav id="site-nav-menu" class="nav-menu" aria-label="LLai 学习空间页面列表"><div class="nav-menu-title">LLai 学习空间</div>${pages.map(p => {
     const active = p.key === key;
-    return `<a href="${baseUrl}${p.path}"${active ? ' aria-current="page"' : ''}><span>${p.title}</span></a>`;
+    return `<a href="${baseUrl}${p.path}" data-target="${p.key}"${active ? ' aria-current="page"' : ''}><span>${p.title}</span></a>`;
   }).join('')}</nav></div>` : ''}<details><summary>使用说明</summary><div class="panel"><strong>功能与使用方法</strong><ol>${guides[key].map(item => `<li>${item}</li>`).join('')}</ol></div></details></div>`;
   document.body.appendChild(host);
   const details = root.querySelector('details');
@@ -77,34 +59,41 @@
       root.querySelector('summary').focus();
     });
   });
-  const navWrap = root.querySelector('.nav-wrap');
   const navToggle = root.querySelector('.nav-toggle');
   const navMenu = root.querySelector('.nav-menu');
-  const collapseBtn = root.querySelector('.collapse-btn');
-  const closeMenu = () => {
-    if (!navMenu) return;
-    navMenu.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
+  const setMenuOpen = open => {
+    if (!navMenu || !navToggle) return;
+    navMenu.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    writeOpen(open);
   };
-  if (collapseBtn && navWrap) {
-    collapseBtn.addEventListener('click', () => {
-      navWrap.classList.add('collapsed');
-      navToggle.focus();
-    });
-  }
   if (navToggle && navMenu) {
+    if (readOpen()) setMenuOpen(true);
     navToggle.addEventListener('click', event => {
       event.stopPropagation();
-      const isOpen = navMenu.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', String(isOpen));
-      if (isOpen) details.open = false;
+      const willOpen = !navMenu.classList.contains('open');
+      setMenuOpen(willOpen);
+      if (willOpen) details.open = false;
+    });
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (link.dataset.target === 'home') writeOpen(false);
+        else writeOpen(true);
+      });
     });
     details.addEventListener('toggle', () => {
-      if (details.open) closeMenu();
+      if (details.open) setMenuOpen(false);
     });
-    document.addEventListener('click', event => {
-      if (!host.contains(event.target)) closeMenu();
-    });
+    document.addEventListener('pointerdown', event => {
+      if (!event.composedPath().includes(host) && navMenu.classList.contains('open')) {
+        setMenuOpen(false);
+      }
+    }, true);
+    document.addEventListener('focusin', event => {
+      if (!event.composedPath().includes(host) && navMenu.classList.contains('open')) {
+        setMenuOpen(false);
+      }
+    }, true);
   }
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
@@ -112,7 +101,7 @@
       details.open = false;
       root.querySelector('summary').focus();
     } else if (navMenu && navMenu.classList.contains('open')) {
-      closeMenu();
+      setMenuOpen(false);
       navToggle.focus();
     }
   });
