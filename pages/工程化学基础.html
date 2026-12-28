@@ -780,6 +780,159 @@
         grid-template-columns: repeat(8, 1fr);
       }
     }
+
+    /* Expandable Non-Modal Periodic Table Window */
+    .ptable-trigger {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--cobalt);
+      background: var(--surface);
+      border-color: var(--border);
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .ptable-trigger:hover {
+      background: var(--surface-alt);
+      border-color: var(--cobalt);
+    }
+    .ptable-trigger[aria-expanded="true"] {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #fff;
+    }
+    .ptable-win {
+      position: fixed;
+      right: 16px;
+      bottom: 64px;
+      width: min(1040px, calc(100vw - 32px));
+      height: min(650px, calc(100dvh - 132px));
+      min-width: 340px;
+      min-height: 220px;
+      max-width: calc(100vw - 16px);
+      max-height: calc(100dvh - 76px);
+      display: flex;
+      flex-direction: column;
+      background: #F6F7F9;
+      border: 1px solid #B8C4D4;
+      border-radius: 10px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.22);
+      z-index: 900;
+      overflow: hidden;
+      resize: both;
+    }
+    .ptable-win.hidden {
+      display: none !important;
+    }
+    .ptable-win.minimized {
+      height: auto !important;
+      min-height: 0 !important;
+      width: min(360px, calc(100vw - 32px)) !important;
+      resize: none;
+    }
+    .ptable-win.minimized .ptable-body {
+      display: none;
+    }
+    .ptable-win.maximized {
+      top: 12px !important;
+      left: 12px !important;
+      right: 12px !important;
+      bottom: 64px !important;
+      width: auto !important;
+      height: auto !important;
+      max-width: none;
+      max-height: none;
+      resize: none;
+    }
+    .ptable-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      cursor: move;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .ptable-win.minimized .ptable-bar {
+      border-bottom: 0;
+    }
+    .ptable-bar-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ptable-bar-hint {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+    .ptable-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .ptable-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 0;
+      font-size: 15px;
+      line-height: 1;
+    }
+    .ptable-icon-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    .ptable-icon-btn:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 1px;
+    }
+    .ptable-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: #F6F7F9;
+    }
+    .ptable-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #F6F7F9;
+    }
+    @media (max-width: 720px) {
+      .ptable-win {
+        left: 8px !important;
+        right: 8px !important;
+        bottom: 62px !important;
+        top: auto !important;
+        width: auto !important;
+        height: min(68dvh, calc(100dvh - 120px));
+        min-width: 0;
+        resize: none;
+      }
+      .ptable-bar { cursor: default; }
+      .ptable-bar-hint { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ptable-trigger { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -800,6 +953,10 @@
       <div class="topbar-stats">
         <div class="stat-pill">已答 <strong id="topAnswered">0</strong>/48</div>
         <div class="stat-pill">当前得分 <strong id="topScore">0</strong>/100</div>
+        <button type="button" class="stat-pill ptable-trigger" id="ptableToggleBtn" aria-expanded="false" aria-controls="ptableWin" title="展开或收起元素周期表小窗口">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 10v10"/></svg>
+          <span>元素周期表</span>
+        </button>
         <button type="button" class="stat-pill" id="timerBtn" title="点击暂停或继续计时">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/></svg>
           <span id="timerText">00:00</span>
@@ -1903,5 +2060,112 @@
     updateCalculators();
     renderAll();
   </script>
-<script src="../help.js?v=20261228-2" data-guide="chemistry"></script></body>
+
+  <!-- Non-Modal Expandable Periodic Table Small Window -->
+  <section id="ptableWin" class="ptable-win hidden" aria-label="元素周期表小窗口">
+    <div class="ptable-bar" id="ptableDragBar">
+      <div class="ptable-bar-title">
+        <span>元素周期表 · 118种化学元素</span>
+        <span class="ptable-bar-hint">可拖动 · 可右下角缩放</span>
+      </div>
+      <div class="ptable-bar-actions">
+        <button type="button" class="ptable-icon-btn" id="ptableMinBtn" title="最小化/还原" aria-label="最小化或还原小窗口">—</button>
+        <button type="button" class="ptable-icon-btn" id="ptableMaxBtn" title="放大/还原" aria-label="放大或还原小窗口">□</button>
+        <button type="button" class="ptable-icon-btn" id="ptableCloseBtn" title="收起小窗口" aria-label="收起元素周期表">×</button>
+      </div>
+    </div>
+    <div class="ptable-body">
+      <iframe id="ptableFrame" class="ptable-frame" title="元素周期表 — 118种化学元素交互参考"></iframe>
+    </div>
+  </section>
+  <script type="application/json" id="ptable-data">"<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<title>元素周期表 — 118种化学元素交互参考<\/title>\n<style>\n  :root {\n    --bg: #F6F7F9;\n    --surface: #FFFFFF;\n    --surface-subtle: #EEF1F5;\n    --ink: #14213D;\n    --ink-muted: #526074;\n    --ink-faint: #7A889B;\n    --line: #D7DEE8;\n    --line-strong: #B8C4D4;\n    --focus: #1D4ED8;\n\n    /* Category palettes (soft mineral fill, strong accent border, dark accessible text) */\n    --c-alkali-bg: #FEE4E2; --c-alkali-bd: #D92D20; --c-alkali-tx: #7A271A;\n    --c-alkaline-bg: #FFEDD5; --c-alkaline-bd: #DC6803; --c-alkaline-tx: #7A2E0E;\n    --c-transition-bg: #FEF6C7; --c-transition-bd: #CA8A04; --c-transition-tx: #6E4506;\n    --c-post-bg: #E0F2FE; --c-post-bd: #0284C7; --c-post-tx: #0C4A6E;\n    --c-metalloid-bg: #CCFBF1; --c-metalloid-bd: #0D9488; --c-metalloid-tx: #134E4A;\n    --c-nonmetal-bg: #DCFCE7; --c-nonmetal-bd: #16A34A; --c-nonmetal-tx: #14532D;\n    --c-halogen-bg: #E0E7FF; --c-halogen-bd: #4F46E5; --c-halogen-tx: #312E81;\n    --c-noble-bg: #F3E8FF; --c-noble-bd: #9333EA; --c-noble-tx: #581C87;\n    --c-lanthanide-bg: #FCE7F3; --c-lanthanide-bd: #DB2777; --c-lanthanide-tx: #831843;\n    --c-actinide-bg: #E8EDF3; --c-actinide-bd: #475569; --c-actinide-tx: #1E293B;\n\n    /* State indicator colors */\n    --st-solid: #1E293B;\n    --st-liquid: #0284C7;\n    --st-gas: #C026D3;\n    --st-unknown: #94A3B8;\n\n    --radius: 8px;\n    --font-sans: \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, -apple-system, sans-serif;\n  }\n\n  * { box-sizing: border-box; }\n  html, body {\n    margin: 0;\n    padding: 0;\n    background: var(--bg);\n    color: var(--ink);\n    font-family: var(--font-sans);\n    -webkit-font-smoothing: antialiased;\n    min-height: 100vh;\n  }\n\n  .app {\n    max-width: 1480px;\n    margin: 0 auto;\n    padding: 18px 20px 32px;\n  }\n\n  /* Header Toolbar */\n  .topbar {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    justify-content: space-between;\n    gap: 14px;\n    padding-bottom: 14px;\n    border-bottom: 1px solid var(--line);\n    margin-bottom: 12px;\n  }\n\n  .brand {\n    display: flex;\n    align-items: baseline;\n    gap: 12px;\n    flex-wrap: wrap;\n  }\n  .brand h1 {\n    margin: 0;\n    font-size: 1.55rem;\n    font-weight: 700;\n    letter-spacing: 0.02em;\n    color: var(--ink);\n  }\n  .brand .subtitle {\n    font-size: 0.85rem;\n    color: var(--ink-muted);\n    font-variant-numeric: tabular-nums;\n  }\n\n  .controls {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 10px;\n  }\n\n  .search-wrap {\n    position: relative;\n    display: flex;\n    align-items: center;\n  }\n  .search-wrap svg {\n    position: absolute;\n    left: 10px;\n    width: 15px;\n    height: 15px;\n    color: var(--ink-faint);\n    pointer-events: none;\n  }\n  .search-input {\n    width: 220px;\n    padding: 7px 28px 7px 32px;\n    font-size: 0.875rem;\n    font-family: inherit;\n    color: var(--ink);\n    background: var(--surface);\n    border: 1px solid var(--line-strong);\n    border-radius: var(--radius);\n    outline: none;\n    transition: border-color 0.15s, box-shadow 0.15s;\n  }\n  .search-input:focus {\n    border-color: var(--focus);\n    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);\n  }\n  .clear-btn {\n    position: absolute;\n    right: 6px;\n    width: 20px;\n    height: 20px;\n    border: none;\n    background: transparent;\n    color: var(--ink-faint);\n    cursor: pointer;\n    display: none;\n    align-items: center;\n    justify-content: center;\n    border-radius: 4px;\n    font-size: 14px;\n    line-height: 1;\n  }\n  .clear-btn:hover { background: var(--surface-subtle); color: var(--ink); }\n  .clear-btn.visible { display: flex; }\n\n  .temp-control {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    padding: 5px 11px;\n    background: var(--surface);\n    border: 1px solid var(--line);\n    border-radius: var(--radius);\n    font-size: 0.82rem;\n    color: var(--ink-muted);\n  }\n  .temp-control input[type=\"range\"] {\n    width: 110px;\n    accent-color: var(--focus);\n    cursor: pointer;\n  }\n  .temp-readout {\n    min-width: 78px;\n    text-align: right;\n    font-weight: 600;\n    color: var(--ink);\n    font-variant-numeric: tabular-nums;\n  }\n\n  .btn {\n    display: inline-flex;\n    align-items: center;\n    gap: 6px;\n    padding: 7px 12px;\n    font-size: 0.82rem;\n    font-weight: 500;\n    font-family: inherit;\n    color: var(--ink);\n    background: var(--surface);\n    border: 1px solid var(--line-strong);\n    border-radius: var(--radius);\n    cursor: pointer;\n    transition: background 0.15s, border-color 0.15s;\n  }\n  .btn:hover { background: var(--surface-subtle); }\n  .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }\n  .btn svg { width: 14px; height: 14px; }\n\n  /* Category Legend */\n  .legend {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 6px;\n    margin-bottom: 14px;\n  }\n  .legend-item {\n    display: inline-flex;\n    align-items: center;\n    gap: 6px;\n    padding: 4px 10px;\n    font-size: 0.78rem;\n    font-weight: 500;\n    color: var(--ink);\n    background: var(--surface);\n    border: 1px solid var(--line);\n    border-radius: 6px;\n    cursor: pointer;\n    transition: transform 0.1s, border-color 0.15s, opacity 0.15s, background 0.15s;\n    user-select: none;\n  }\n  .legend-item:hover { border-color: var(--line-strong); }\n  .legend-item.active {\n    border-color: var(--ink);\n    background: var(--ink);\n    color: #FFFFFF;\n  }\n  .legend-swatch {\n    width: 10px;\n    height: 10px;\n    border-radius: 2px;\n    border: 1.5px solid transparent;\n    flex-shrink: 0;\n  }\n  .state-legend {\n    margin-left: auto;\n    display: inline-flex;\n    align-items: center;\n    gap: 10px;\n    font-size: 0.76rem;\n    color: var(--ink-muted);\n    padding-left: 8px;\n  }\n  .state-dot {\n    display: inline-flex;\n    align-items: center;\n    gap: 4px;\n  }\n  .state-dot i {\n    width: 7px;\n    height: 7px;\n    border-radius: 50%;\n    display: inline-block;\n  }\n\n  /* Scroll wrapper for Periodic Table */\n  .table-scroll {\n    overflow-x: auto;\n    padding-bottom: 8px;\n    -webkit-overflow-scrolling: touch;\n  }\n\n  /* Classic 18-Column Periodic Table Grid */\n  .ptable {\n    display: grid;\n    grid-template-columns: 24px repeat(18, minmax(54px, 1fr));\n    grid-template-rows: 22px repeat(7, minmax(66px, auto)) 16px repeat(2, minmax(66px, auto));\n    gap: 4px;\n    min-width: 1060px;\n    position: relative;\n  }\n\n  .group-label {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 0.72rem;\n    font-weight: 700;\n    color: var(--ink-muted);\n    letter-spacing: 0.02em;\n    font-variant-numeric: tabular-nums;\n  }\n  .group-label.group-viii {\n    border-bottom: 1.5px solid var(--line-strong);\n    margin: 0 2px;\n    padding-bottom: 1px;\n  }\n  .period-label {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 0.72rem;\n    font-weight: 600;\n    color: var(--ink-faint);\n    font-variant-numeric: tabular-nums;\n  }\n\n  /* Element Tile */\n  .el {\n    position: relative;\n    display: flex;\n    flex-direction: column;\n    justify-content: space-between;\n    padding: 5px 5px 4px;\n    border-radius: 6px;\n    border: 1.25px solid var(--cat-bd);\n    background: var(--cat-bg);\n    color: var(--cat-tx);\n    cursor: pointer;\n    text-align: left;\n    font-family: inherit;\n    transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.18s ease, filter 0.18s ease;\n    min-height: 66px;\n    outline: none;\n  }\n  .el:hover {\n    transform: translateY(-2px);\n    box-shadow: 0 4px 12px rgba(20, 33, 61, 0.14);\n    z-index: 10;\n  }\n  .el:focus-visible {\n    box-shadow: 0 0 0 2.5px var(--focus);\n    z-index: 11;\n  }\n  .el.selected {\n    transform: translateY(-2px);\n    box-shadow: 0 0 0 2.5px var(--ink), 0 6px 16px rgba(20, 33, 61, 0.18);\n    z-index: 12;\n  }\n  .el.dimmed {\n    opacity: 0.16;\n    filter: grayscale(65%);\n  }\n\n  .el-top {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    line-height: 1;\n  }\n  .el-num {\n    font-size: 0.66rem;\n    font-weight: 600;\n    font-variant-numeric: tabular-nums;\n    opacity: 0.85;\n  }\n  .el-phase-dot {\n    width: 6px;\n    height: 6px;\n    border-radius: 50%;\n    flex-shrink: 0;\n  }\n  .phase-solid { background: var(--st-solid); }\n  .phase-liquid { background: var(--st-liquid); }\n  .phase-gas { background: var(--st-gas); }\n  .phase-unknown { background: var(--st-unknown); }\n\n  .el-main {\n    display: flex;\n    align-items: baseline;\n    gap: 4px;\n    line-height: 1.15;\n    min-width: 0;\n    margin: 2px 0;\n  }\n  .el-sym {\n    font-size: 1.18rem;\n    font-weight: 700;\n    line-height: 1.08;\n    letter-spacing: -0.01em;\n    color: var(--ink);\n    flex-shrink: 0;\n  }\n  .el-zh {\n    font-size: 0.82rem;\n    font-weight: 700;\n    color: var(--cat-tx);\n    white-space: nowrap;\n    flex-shrink: 0;\n  }\n  .el-config {\n    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n    font-size: 0.64rem;\n    font-weight: 600;\n    opacity: 0.92;\n    line-height: 1.15;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    letter-spacing: -0.04em;\n  }\n\n  /* Category Color Bindings */\n  .cat-alkali { --cat-bg: var(--c-alkali-bg); --cat-bd: var(--c-alkali-bd); --cat-tx: var(--c-alkali-tx); }\n  .cat-alkaline { --cat-bg: var(--c-alkaline-bg); --cat-bd: var(--c-alkaline-bd); --cat-tx: var(--c-alkaline-tx); }\n  .cat-transition { --cat-bg: var(--c-transition-bg); --cat-bd: var(--c-transition-bd); --cat-tx: var(--c-transition-tx); }\n  .cat-post { --cat-bg: var(--c-post-bg); --cat-bd: var(--c-post-bd); --cat-tx: var(--c-post-tx); }\n  .cat-metalloid { --cat-bg: var(--c-metalloid-bg); --cat-bd: var(--c-metalloid-bd); --cat-tx: var(--c-metalloid-tx); }\n  .cat-nonmetal { --cat-bg: var(--c-nonmetal-bg); --cat-bd: var(--c-nonmetal-bd); --cat-tx: var(--c-nonmetal-tx); }\n  .cat-halogen { --cat-bg: var(--c-halogen-bg); --cat-bd: var(--c-halogen-bd); --cat-tx: var(--c-halogen-tx); }\n  .cat-noble { --cat-bg: var(--c-noble-bg); --cat-bd: var(--c-noble-bd); --cat-tx: var(--c-noble-tx); }\n  .cat-lanthanide { --cat-bg: var(--c-lanthanide-bg); --cat-bd: var(--c-lanthanide-bd); --cat-tx: var(--c-lanthanide-tx); }\n  .cat-actinide { --cat-bg: var(--c-actinide-bg); --cat-bd: var(--c-actinide-bd); --cat-tx: var(--c-actinide-tx); }\n\n  /* Placeholder markers for 57-71 and 89-103 */\n  .el-placeholder {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    border-radius: 6px;\n    border: 1.25px dashed var(--cat-bd);\n    background: var(--cat-bg);\n    color: var(--cat-tx);\n    font-size: 0.68rem;\n    font-weight: 600;\n    cursor: pointer;\n    line-height: 1.3;\n    transition: opacity 0.15s;\n  }\n  .el-placeholder:hover { opacity: 0.85; }\n\n  /* Featured Inspector Panel seated inside the Periodic Table bay (cols 3-12, rows 1-3) */\n  .inspector-bay {\n    grid-column: 4 / 14;\n    grid-row: 2 / 5;\n    margin: 4px 10px 6px;\n    background: var(--surface);\n    border: 1px solid var(--line);\n    border-radius: 10px;\n    padding: 14px 18px;\n    display: grid;\n    grid-template-columns: 118px 1fr;\n    gap: 16px;\n    align-items: center;\n    box-shadow: 0 2px 10px rgba(20, 33, 61, 0.04);\n    overflow: hidden;\n  }\n\n  .hero-tile {\n    width: 118px;\n    height: 132px;\n    border-radius: 8px;\n    border: 2px solid var(--cat-bd);\n    background: var(--cat-bg);\n    color: var(--cat-tx);\n    display: flex;\n    flex-direction: column;\n    justify-content: space-between;\n    padding: 10px 11px;\n    flex-shrink: 0;\n  }\n  .hero-tile-top {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    font-size: 0.9rem;\n    font-weight: 700;\n    font-variant-numeric: tabular-nums;\n  }\n  .hero-tile-sym {\n    font-size: 2.8rem;\n    font-weight: 800;\n    line-height: 1;\n    color: var(--ink);\n    letter-spacing: -0.02em;\n  }\n  .hero-tile-names {\n    display: flex;\n    flex-direction: column;\n    gap: 1px;\n  }\n  .hero-tile-zh {\n    font-size: 1rem;\n    font-weight: 700;\n    color: var(--ink);\n  }\n  .hero-tile-en {\n    font-size: 0.72rem;\n    opacity: 0.85;\n  }\n\n  .inspector-info {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n    min-width: 0;\n  }\n  .inspector-head {\n    display: flex;\n    align-items: baseline;\n    justify-content: space-between;\n    gap: 8px;\n    flex-wrap: wrap;\n    border-bottom: 1px solid var(--line);\n    padding-bottom: 6px;\n  }\n  .inspector-title {\n    font-size: 1.05rem;\n    font-weight: 700;\n    color: var(--ink);\n  }\n  .inspector-cat-pill {\n    font-size: 0.72rem;\n    font-weight: 600;\n    padding: 2px 8px;\n    border-radius: 999px;\n    border: 1px solid var(--cat-bd);\n    background: var(--cat-bg);\n    color: var(--cat-tx);\n  }\n\n  .stats-grid {\n    display: grid;\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: 7px 14px;\n  }\n  .stat {\n    display: flex;\n    flex-direction: column;\n    gap: 1px;\n    min-width: 0;\n  }\n  .stat-label {\n    font-size: 0.68rem;\n    color: var(--ink-faint);\n  }\n  .stat-val {\n    font-size: 0.84rem;\n    font-weight: 600;\n    color: var(--ink);\n    font-variant-numeric: tabular-nums;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n  }\n  .stat-val.config {\n    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n    font-size: 0.76rem;\n    font-weight: 500;\n  }\n  .inspector-badges {\n    display: inline-flex;\n    align-items: center;\n    gap: 6px;\n    flex-shrink: 0;\n  }\n  .lock-btn {\n    display: inline-flex;\n    align-items: center;\n    gap: 4px;\n    padding: 2px 8px;\n    font-size: 0.72rem;\n    font-weight: 600;\n    font-family: inherit;\n    border-radius: 999px;\n    border: 1px solid var(--ink);\n    background: var(--ink);\n    color: #FFFFFF;\n    cursor: pointer;\n    transition: opacity 0.15s, background 0.15s;\n  }\n  .lock-btn:hover { opacity: 0.86; }\n  .lock-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }\n  .lock-btn svg { width: 11px; height: 11px; }\n  .inspector-hint {\n    font-size: 0.72rem;\n    color: var(--ink-faint);\n    margin-top: 2px;\n  }\n\n  /* Compact summary strip below table for mobile or quick comparison */\n  .summary-strip {\n    margin-top: 12px;\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    justify-content: space-between;\n    gap: 10px;\n    font-size: 0.78rem;\n    color: var(--ink-muted);\n    padding-top: 10px;\n    border-top: 1px solid var(--line);\n  }\n\n  .no-match {\n    color: #B42318;\n    font-weight: 600;\n  }\n\n  /* Mobile Inspector Panel (shown under table on narrow screens) */\n  .mobile-inspector {\n    display: none;\n    margin-top: 12px;\n    background: var(--surface);\n    border: 1px solid var(--line);\n    border-radius: 10px;\n    padding: 14px;\n    gap: 14px;\n    grid-template-columns: 96px 1fr;\n    align-items: start;\n  }\n\n  @media (max-width: 900px) {\n    .app { padding: 12px 12px 24px; }\n    .state-legend { margin-left: 0; padding-left: 0; width: 100%; }\n    .mobile-inspector { display: grid; }\n    .mobile-inspector .hero-tile { width: 96px; height: 112px; padding: 8px; }\n    .mobile-inspector .hero-tile-sym { font-size: 2.2rem; }\n    .mobile-inspector .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n  }\n\n  /* Print Stylesheet: clean museum wall chart */\n  @media print {\n    @page { size: A4 landscape; margin: 8mm; }\n    body { background: #FFFFFF; }\n    .app { max-width: none; padding: 0; }\n    .controls, .summary-strip, .mobile-inspector { display: none !important; }\n    .table-scroll { overflow: visible; }\n    .ptable {\n      min-width: 0;\n      width: 100%;\n      grid-template-columns: 18px repeat(18, 1fr);\n      grid-template-rows: 16px repeat(7, 1fr) 10px repeat(2, 1fr);\n      gap: 2.5px;\n    }\n    .el { min-height: 46px; padding: 3px; border-width: 1px; }\n    .el-sym { font-size: 0.9rem; }\n    .el-zh { font-size: 0.66rem; }\n    .el-config { font-size: 0.52rem; }\n    .inspector-bay { box-shadow: none; padding: 8px 12px; }\n    .el, .legend-swatch, .hero-tile, .inspector-cat-pill {\n      -webkit-print-color-adjust: exact;\n      print-color-adjust: exact;\n    }\n  }\n<\/style>\n<\/head>\n<body>\n<div class=\"app\">\n  <header class=\"topbar\">\n    <div class=\"brand\">\n      <h1>元素周期表<\/h1>\n      <span class=\"subtitle\">118种化学元素 · IUPAC标准原子量参考<\/span>\n    <\/div>\n    <div class=\"controls\">\n      <div class=\"search-wrap\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n          <circle cx=\"11\" cy=\"11\" r=\"8\"><\/circle>\n          <path d=\"m21 21-4.3-4.3\"><\/path>\n        <\/svg>\n        <input id=\"searchInput\" class=\"search-input\" type=\"text\" placeholder=\"搜索中文名、符号、序数…\" aria-label=\"搜索元素\" />\n        <button id=\"clearSearch\" class=\"clear-btn\" type=\"button\" title=\"清除搜索\" aria-label=\"清除搜索\">&times;<\/button>\n      <\/div>\n      <div class=\"temp-control\" title=\"拖动滑块查看不同温度下的物态变化\">\n        <span>温度<\/span>\n        <input id=\"tempSlider\" type=\"range\" min=\"0\" max=\"6000\" step=\"1\" value=\"298\" aria-label=\"温度滑块（开尔文）\" />\n        <span id=\"tempReadout\" class=\"temp-readout\">298 K (25°C)<\/span>\n      <\/div>\n      <button id=\"resetBtn\" class=\"btn\" type=\"button\">重置视图<\/button>\n      <button id=\"printBtn\" class=\"btn\" type=\"button\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n          <polyline points=\"6 9 6 2 18 2 18 9\"><\/polyline>\n          <path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"><\/path>\n          <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\"><\/rect>\n        <\/svg>\n        打印\n      <\/button>\n    <\/div>\n  <\/header>\n\n  <nav id=\"legend\" class=\"legend\" aria-label=\"元素类别筛选\"><\/nav>\n\n  <main class=\"table-scroll\">\n    <div id=\"ptable\" class=\"ptable\" role=\"grid\" aria-label=\"元素周期表\">\n      <div id=\"inspectorBay\" class=\"inspector-bay\" aria-live=\"polite\"><\/div>\n    <\/div>\n  <\/main>\n\n  <section id=\"mobileInspector\" class=\"mobile-inspector\" aria-live=\"polite\"><\/section>\n\n  <footer class=\"summary-strip\">\n    <span id=\"matchStatus\">当前显示全部 118 种元素。悬停预览，点击锁定（再点一次或按 Esc 解锁）。<\/span>\n    <span>提示：带括号的原子量为放射性元素最稳定同位素的质量数。<\/span>\n  <\/footer>\n<\/div>\n\n<script>\n(() => {\n  // Categories metadata\n  const CATEGORIES = {\n    alkali:     { label: '碱金属',     bg: '#FEE4E2', bd: '#D92D20' },\n    alkaline:   { label: '碱土金属',   bg: '#FFEDD5', bd: '#DC6803' },\n    transition: { label: '过渡金属',   bg: '#FEF6C7', bd: '#CA8A04' },\n    post:       { label: '后过渡金属', bg: '#E0F2FE', bd: '#0284C7' },\n    metalloid:  { label: '类金属',     bg: '#CCFBF1', bd: '#0D9488' },\n    nonmetal:   { label: '非金属',     bg: '#DCFCE7', bd: '#16A34A' },\n    halogen:    { label: '卤素',       bg: '#E0E7FF', bd: '#4F46E5' },\n    noble:      { label: '稀有气体',   bg: '#F3E8FF', bd: '#9333EA' },\n    lanthanide: { label: '镧系元素',   bg: '#FCE7F3', bd: '#DB2777' },\n    actinide:   { label: '锕系元素',   bg: '#E8EDF3', bd: '#475569' }\n  };\n\n  // [z, sym, zh, en, mass, cat, row, col, meltK, boilK, eneg, config]\n  // meltK / boilK are null when unknown / not reliably measured.\n  // eneg = Pauling electronegativity (null if unassigned).\n  const ELEMENTS = [\n    [1,'H','氢','Hydrogen','1.008','nonmetal',1,1,13.99,20.271,2.20,'1s¹'],\n    [2,'He','氦','Helium','4.0026','noble',1,18,0.95,4.222,null,'1s²'],\n    [3,'Li','锂','Lithium','6.94','alkali',2,1,453.65,1603,0.98,'[He] 2s¹'],\n    [4,'Be','铍','Beryllium','9.0122','alkaline',2,2,1560,2742,1.57,'[He] 2s²'],\n    [5,'B','硼','Boron','10.81','metalloid',2,13,2349,4200,2.04,'[He] 2s² 2p¹'],\n    [6,'C','碳','Carbon','12.011','nonmetal',2,14,3800,4098,2.55,'[He] 2s² 2p²'],\n    [7,'N','氮','Nitrogen','14.007','nonmetal',2,15,63.15,77.355,3.04,'[He] 2s² 2p³'],\n    [8,'O','氧','Oxygen','15.999','nonmetal',2,16,54.36,90.188,3.44,'[He] 2s² 2p⁴'],\n    [9,'F','氟','Fluorine','18.998','halogen',2,17,53.48,85.03,3.98,'[He] 2s² 2p⁵'],\n    [10,'Ne','氖','Neon','20.180','noble',2,18,24.56,27.104,null,'[He] 2s² 2p⁶'],\n    [11,'Na','钠','Sodium','22.990','alkali',3,1,370.944,1156.09,0.93,'[Ne] 3s¹'],\n    [12,'Mg','镁','Magnesium','24.305','alkaline',3,2,923,1363,1.31,'[Ne] 3s²'],\n    [13,'Al','铝','Aluminium','26.982','post',3,13,933.47,2743,1.61,'[Ne] 3s² 3p¹'],\n    [14,'Si','硅','Silicon','28.085','metalloid',3,14,1687,3538,1.90,'[Ne] 3s² 3p²'],\n    [15,'P','磷','Phosphorus','30.974','nonmetal',3,15,317.3,553.7,2.19,'[Ne] 3s² 3p³'],\n    [16,'S','硫','Sulfur','32.06','nonmetal',3,16,388.36,717.8,2.58,'[Ne] 3s² 3p⁴'],\n    [17,'Cl','氯','Chlorine','35.45','halogen',3,17,171.6,239.11,3.16,'[Ne] 3s² 3p⁵'],\n    [18,'Ar','氩','Argon','39.948','noble',3,18,83.81,87.302,null,'[Ne] 3s² 3p⁶'],\n    [19,'K','钾','Potassium','39.098','alkali',4,1,336.7,1032,0.82,'[Ar] 4s¹'],\n    [20,'Ca','钙','Calcium','40.078','alkaline',4,2,1115,1757,1.00,'[Ar] 4s²'],\n    [21,'Sc','钪','Scandium','44.956','transition',4,3,1814,3109,1.36,'[Ar] 3d¹ 4s²'],\n    [22,'Ti','钛','Titanium','47.867','transition',4,4,1941,3560,1.54,'[Ar] 3d² 4s²'],\n    [23,'V','钒','Vanadium','50.942','transition',4,5,2183,3680,1.63,'[Ar] 3d³ 4s²'],\n    [24,'Cr','铬','Chromium','51.996','transition',4,6,2180,2944,1.66,'[Ar] 3d⁵ 4s¹'],\n    [25,'Mn','锰','Manganese','54.938','transition',4,7,1519,2334,1.55,'[Ar] 3d⁵ 4s²'],\n    [26,'Fe','铁','Iron','55.845','transition',4,8,1811,3134,1.83,'[Ar] 3d⁶ 4s²'],\n    [27,'Co','钴','Cobalt','58.933','transition',4,9,1768,3200,1.88,'[Ar] 3d⁷ 4s²'],\n    [28,'Ni','镍','Nickel','58.693','transition',4,10,1728,3003,1.91,'[Ar] 3d⁸ 4s²'],\n    [29,'Cu','铜','Copper','63.546','transition',4,11,1357.77,2835,1.90,'[Ar] 3d¹⁰ 4s¹'],\n    [30,'Zn','锌','Zinc','65.38','transition',4,12,692.68,1180,1.65,'[Ar] 3d¹⁰ 4s²'],\n    [31,'Ga','镓','Gallium','69.723','post',4,13,302.9146,2673,1.81,'[Ar] 3d¹⁰ 4s² 4p¹'],\n    [32,'Ge','锗','Germanium','72.630','metalloid',4,14,1211.4,3106,2.01,'[Ar] 3d¹⁰ 4s² 4p²'],\n    [33,'As','砷','Arsenic','74.922','metalloid',4,15,1090,887,2.18,'[Ar] 3d¹⁰ 4s² 4p³'],\n    [34,'Se','硒','Selenium','78.971','nonmetal',4,16,494,958,2.55,'[Ar] 3d¹⁰ 4s² 4p⁴'],\n    [35,'Br','溴','Bromine','79.904','halogen',4,17,265.8,332.0,2.96,'[Ar] 3d¹⁰ 4s² 4p⁵'],\n    [36,'Kr','氪','Krypton','83.798','noble',4,18,115.78,119.93,3.00,'[Ar] 3d¹⁰ 4s² 4p⁶'],\n    [37,'Rb','铷','Rubidium','85.468','alkali',5,1,312.45,961,0.82,'[Kr] 5s¹'],\n    [38,'Sr','锶','Strontium','87.62','alkaline',5,2,1050,1650,0.95,'[Kr] 5s²'],\n    [39,'Y','钇','Yttrium','88.906','transition',5,3,1799,3203,1.22,'[Kr] 4d¹ 5s²'],\n    [40,'Zr','锆','Zirconium','91.224','transition',5,4,2128,4650,1.33,'[Kr] 4d² 5s²'],\n    [41,'Nb','铌','Niobium','92.906','transition',5,5,2750,5017,1.60,'[Kr] 4d⁴ 5s¹'],\n    [42,'Mo','钼','Molybdenum','95.95','transition',5,6,2896,4912,2.16,'[Kr] 4d⁵ 5s¹'],\n    [43,'Tc','锝','Technetium','(98)','transition',5,7,2430,4538,1.90,'[Kr] 4d⁵ 5s²'],\n    [44,'Ru','钌','Ruthenium','101.07','transition',5,8,2607,4423,2.20,'[Kr] 4d⁷ 5s¹'],\n    [45,'Rh','铑','Rhodium','102.91','transition',5,9,2237,3968,2.28,'[Kr] 4d⁸ 5s¹'],\n    [46,'Pd','钯','Palladium','106.42','transition',5,10,1828.05,3236,2.20,'[Kr] 4d¹⁰'],\n    [47,'Ag','银','Silver','107.87','transition',5,11,1234.93,2435,1.93,'[Kr] 4d¹⁰ 5s¹'],\n    [48,'Cd','镉','Cadmium','112.41','transition',5,12,594.22,1040,1.69,'[Kr] 4d¹⁰ 5s²'],\n    [49,'In','铟','Indium','114.82','post',5,13,429.7485,2345,1.78,'[Kr] 4d¹⁰ 5s² 5p¹'],\n    [50,'Sn','锡','Tin','118.71','post',5,14,505.08,2875,1.96,'[Kr] 4d¹⁰ 5s² 5p²'],\n    [51,'Sb','锑','Antimony','121.76','metalloid',5,15,903.78,1908,2.05,'[Kr] 4d¹⁰ 5s² 5p³'],\n    [52,'Te','碲','Tellurium','127.60','metalloid',5,16,722.66,1261,2.10,'[Kr] 4d¹⁰ 5s² 5p⁴'],\n    [53,'I','碘','Iodine','126.90','halogen',5,17,386.85,457.4,2.66,'[Kr] 4d¹⁰ 5s² 5p⁵'],\n    [54,'Xe','氙','Xenon','131.29','noble',5,18,161.4,165.051,2.60,'[Kr] 4d¹⁰ 5s² 5p⁶'],\n    [55,'Cs','铯','Caesium','132.91','alkali',6,1,301.7,944,0.79,'[Xe] 6s¹'],\n    [56,'Ba','钡','Barium','137.33','alkaline',6,2,1000,2118,0.89,'[Xe] 6s²'],\n    [57,'La','镧','Lanthanum','138.91','lanthanide',9,3,1193,3737,1.10,'[Xe] 5d¹ 6s²'],\n    [58,'Ce','铈','Cerium','140.12','lanthanide',9,4,1068,3716,1.12,'[Xe] 4f¹ 5d¹ 6s²'],\n    [59,'Pr','镨','Praseodymium','140.91','lanthanide',9,5,1208,3793,1.13,'[Xe] 4f³ 6s²'],\n    [60,'Nd','钕','Neodymium','144.24','lanthanide',9,6,1297,3347,1.14,'[Xe] 4f⁴ 6s²'],\n    [61,'Pm','钷','Promethium','(145)','lanthanide',9,7,1315,3273,1.13,'[Xe] 4f⁵ 6s²'],\n    [62,'Sm','钐','Samarium','150.36','lanthanide',9,8,1345,2067,1.17,'[Xe] 4f⁶ 6s²'],\n    [63,'Eu','铕','Europium','151.96','lanthanide',9,9,1099,1802,1.20,'[Xe] 4f⁷ 6s²'],\n    [64,'Gd','钆','Gadolinium','157.25','lanthanide',9,10,1585,3546,1.20,'[Xe] 4f⁷ 5d¹ 6s²'],\n    [65,'Tb','铽','Terbium','158.93','lanthanide',9,11,1629,3503,1.20,'[Xe] 4f⁹ 6s²'],\n    [66,'Dy','镝','Dysprosium','162.50','lanthanide',9,12,1680,2840,1.22,'[Xe] 4f¹⁰ 6s²'],\n    [67,'Ho','钬','Holmium','164.93','lanthanide',9,13,1734,2993,1.23,'[Xe] 4f¹¹ 6s²'],\n    [68,'Er','铒','Erbium','167.26','lanthanide',9,14,1802,3141,1.24,'[Xe] 4f¹² 6s²'],\n    [69,'Tm','铥','Thulium','168.93','lanthanide',9,15,1818,2223,1.25,'[Xe] 4f¹³ 6s²'],\n    [70,'Yb','镱','Ytterbium','173.05','lanthanide',9,16,1097,1469,1.10,'[Xe] 4f¹⁴ 6s²'],\n    [71,'Lu','镥','Lutetium','174.97','lanthanide',9,17,1925,3675,1.27,'[Xe] 4f¹⁴ 5d¹ 6s²'],\n    [72,'Hf','铪','Hafnium','178.49','transition',6,4,2506,4876,1.30,'[Xe] 4f¹⁴ 5d² 6s²'],\n    [73,'Ta','钽','Tantalum','180.95','transition',6,5,3290,5731,1.50,'[Xe] 4f¹⁴ 5d³ 6s²'],\n    [74,'W','钨','Tungsten','183.84','transition',6,6,3695,6203,2.36,'[Xe] 4f¹⁴ 5d⁴ 6s²'],\n    [75,'Re','铼','Rhenium','186.21','transition',6,7,3459,5869,1.90,'[Xe] 4f¹⁴ 5d⁵ 6s²'],\n    [76,'Os','锇','Osmium','190.23','transition',6,8,3306,5285,2.20,'[Xe] 4f¹⁴ 5d⁶ 6s²'],\n    [77,'Ir','铱','Iridium','192.22','transition',6,9,2719,4403,2.20,'[Xe] 4f¹⁴ 5d⁷ 6s²'],\n    [78,'Pt','铂','Platinum','195.08','transition',6,10,2041.4,4098,2.28,'[Xe] 4f¹⁴ 5d⁹ 6s¹'],\n    [79,'Au','金','Gold','196.97','transition',6,11,1337.33,3243,2.54,'[Xe] 4f¹⁴ 5d¹⁰ 6s¹'],\n    [80,'Hg','汞','Mercury','200.59','transition',6,12,234.321,629.88,2.00,'[Xe] 4f¹⁴ 5d¹⁰ 6s²'],\n    [81,'Tl','铊','Thallium','204.38','post',6,13,577,1746,1.62,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹'],\n    [82,'Pb','铅','Lead','207.2','post',6,14,600.61,2022,2.33,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²'],\n    [83,'Bi','铋','Bismuth','208.98','post',6,15,544.7,1837,2.02,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³'],\n    [84,'Po','钋','Polonium','(209)','post',6,16,527,1235,2.00,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴'],\n    [85,'At','砹','Astatine','(210)','halogen',6,17,575,610,2.20,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵'],\n    [86,'Rn','氡','Radon','(222)','noble',6,18,202,211.5,2.20,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶'],\n    [87,'Fr','钫','Francium','(223)','alkali',7,1,300,950,0.70,'[Rn] 7s¹'],\n    [88,'Ra','镭','Radium','(226)','alkaline',7,2,973,2010,0.90,'[Rn] 7s²'],\n    [89,'Ac','锕','Actinium','(227)','actinide',10,3,1323,3471,1.10,'[Rn] 6d¹ 7s²'],\n    [90,'Th','钍','Thorium','232.04','actinide',10,4,2115,5061,1.30,'[Rn] 6d² 7s²'],\n    [91,'Pa','镤','Protactinium','231.04','actinide',10,5,1841,4300,1.50,'[Rn] 5f² 6d¹ 7s²'],\n    [92,'U','铀','Uranium','238.03','actinide',10,6,1405.3,4404,1.38,'[Rn] 5f³ 6d¹ 7s²'],\n    [93,'Np','镎','Neptunium','(237)','actinide',10,7,917,4273,1.36,'[Rn] 5f⁴ 6d¹ 7s²'],\n    [94,'Pu','钚','Plutonium','(244)','actinide',10,8,912.5,3505,1.28,'[Rn] 5f⁶ 7s²'],\n    [95,'Am','镅','Americium','(243)','actinide',10,9,1449,2880,1.30,'[Rn] 5f⁷ 7s²'],\n    [96,'Cm','锔','Curium','(247)','actinide',10,10,1613,3383,1.30,'[Rn] 5f⁷ 6d¹ 7s²'],\n    [97,'Bk','锫','Berkelium','(247)','actinide',10,11,1259,2900,1.30,'[Rn] 5f⁹ 7s²'],\n    [98,'Cf','锎','Californium','(251)','actinide',10,12,1173,1743,1.30,'[Rn] 5f¹⁰ 7s²'],\n    [99,'Es','锿','Einsteinium','(252)','actinide',10,13,1133,1269,1.30,'[Rn] 5f¹¹ 7s²'],\n    [100,'Fm','镄','Fermium','(257)','actinide',10,14,1800,null,1.30,'[Rn] 5f¹² 7s²'],\n    [101,'Md','钔','Mendelevium','(258)','actinide',10,15,1100,null,1.30,'[Rn] 5f¹³ 7s²'],\n    [102,'No','锘','Nobelium','(259)','actinide',10,16,1100,null,1.30,'[Rn] 5f¹⁴ 7s²'],\n    [103,'Lr','铹','Lawrencium','(266)','actinide',10,17,1900,null,1.30,'[Rn] 5f¹⁴ 7s² 7p¹'],\n    [104,'Rf','𬬻','Rutherfordium','(267)','transition',7,4,2400,5800,null,'[Rn] 5f¹⁴ 6d² 7s²'],\n    [105,'Db','𬭊','Dubnium','(268)','transition',7,5,null,null,null,'[Rn] 5f¹⁴ 6d³ 7s²'],\n    [106,'Sg','𬭳','Seaborgium','(269)','transition',7,6,null,null,null,'[Rn] 5f¹⁴ 6d⁴ 7s²'],\n    [107,'Bh','𬭛','Bohrium','(270)','transition',7,7,null,null,null,'[Rn] 5f¹⁴ 6d⁵ 7s²'],\n    [108,'Hs','𬭶','Hassium','(277)','transition',7,8,null,null,null,'[Rn] 5f¹⁴ 6d⁶ 7s²'],\n    [109,'Mt','鿏','Meitnerium','(278)','transition',7,9,null,null,null,'[Rn] 5f¹⁴ 6d⁷ 7s²'],\n    [110,'Ds','𫟼','Darmstadtium','(281)','transition',7,10,null,null,null,'[Rn] 5f¹⁴ 6d⁸ 7s²'],\n    [111,'Rg','𬬭','Roentgenium','(282)','transition',7,11,null,null,null,'[Rn] 5f¹⁴ 6d⁹ 7s²'],\n    [112,'Cn','鿔','Copernicium','(285)','transition',7,12,null,340,null,'[Rn] 5f¹⁴ 6d¹⁰ 7s²'],\n    [113,'Nh','鉨','Nihonium','(286)','post',7,13,700,1430,null,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹'],\n    [114,'Fl','𫓧','Flerovium','(289)','post',7,14,200,380,null,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²'],\n    [115,'Mc','镆','Moscovium','(290)','post',7,15,670,1400,null,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³'],\n    [116,'Lv','𫟷','Livermorium','(293)','post',7,16,709,1085,null,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴'],\n    [117,'Ts','鿬','Tennessine','(294)','halogen',7,17,723,883,null,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵'],\n    [118,'Og','鿫','Oganesson','(294)','noble',7,18,325,450,null,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶']\n  ].map(e => ({\n    z: e[0], sym: e[1], zh: e[2], en: e[3], mass: e[4], cat: e[5],\n    row: e[6], col: e[7], meltK: e[8], boilK: e[9], eneg: e[10], config: e[11]\n  }));\n\n  const state = {\n    activeCat: null,\n    query: '',\n    tempK: 298,\n    selectedZ: 6, // Carbon as rich initial showcase\n    hoveredZ: null,\n    isLocked: false\n  };\n\n  const ptableEl = document.getElementById('ptable');\n  const legendEl = document.getElementById('legend');\n  const bayEl = document.getElementById('inspectorBay');\n  const mobileEl = document.getElementById('mobileInspector');\n  const searchInput = document.getElementById('searchInput');\n  const clearSearchBtn = document.getElementById('clearSearch');\n  const tempSlider = document.getElementById('tempSlider');\n  const tempReadout = document.getElementById('tempReadout');\n  const resetBtn = document.getElementById('resetBtn');\n  const printBtn = document.getElementById('printBtn');\n  const matchStatus = document.getElementById('matchStatus');\n\n  const tileMap = new Map();\n\n  function getPhase(el, tempK) {\n    if (el.meltK === null && el.boilK === null) return 'unknown';\n    if (el.meltK !== null && tempK < el.meltK) return 'solid';\n    if (el.boilK !== null && tempK >= el.boilK) return 'gas';\n    if (el.meltK !== null && el.boilK !== null && tempK >= el.meltK && tempK < el.boilK) return 'liquid';\n    if (el.meltK === null && el.boilK !== null) return tempK >= el.boilK ? 'gas' : 'unknown';\n    return 'unknown';\n  }\n\n  function phaseLabel(phase) {\n    if (phase === 'solid') return '固态';\n    if (phase === 'liquid') return '液态';\n    if (phase === 'gas') return '气态';\n    return '未知';\n  }\n\n  function fmtTemp(k) {\n    if (k === null) return '未知';\n    const c = k - 273.15;\n    return `${Math.round(k)} K (${c >= 0 ? Math.round(c) : Math.round(c)}°C)`;\n  }\n\n  function getPeriodLabel(el) {\n    if (el.z >= 57 && el.z <= 71) return '第 6 周期（镧系）';\n    if (el.z >= 89 && el.z <= 103) return '第 7 周期（锕系）';\n    return `第 ${el.row} 周期`;\n  }\n\n  const GROUP_NAMES = {\n    1: 'IA', 2: 'IIA', 3: 'IIIB', 4: 'IVB', 5: 'VB', 6: 'VIB', 7: 'VIIB',\n    8: 'VIII', 9: 'VIII', 10: 'VIII',\n    11: 'IB', 12: 'IIB', 13: 'IIIA', 14: 'IVA', 15: 'VA', 16: 'VIA', 17: 'VIIA', 18: '0'\n  };\n\n  function getOuterConfig(config) {\n    let out = config.replace(/^\\[[A-Za-z]+\\]\\s*/, '');\n    out = out.replace(/^[45]f¹⁴\\s+/, '');\n    // For p-block elements, omit completely filled inner d¹⁰ subshell so the true outermost s/p shell is shown clearly\n    out = out.replace(/^[3456]d¹⁰\\s+(?=\\d+s)/, '');\n    return out;\n  }\n\n  function getGroupLabel(el) {\n    if (el.z >= 57 && el.z <= 71) return 'IIIB 族（f区）';\n    if (el.z >= 89 && el.z <= 103) return 'IIIB 族（f区）';\n    return `${GROUP_NAMES[el.col]} 族`;\n  }\n\n  function renderLegend() {\n    legendEl.innerHTML = '';\n    Object.entries(CATEGORIES).forEach(([key, meta]) => {\n      const btn = document.createElement('button');\n      btn.type = 'button';\n      btn.className = 'legend-item' + (state.activeCat === key ? ' active' : '');\n      btn.dataset.cat = key;\n      btn.innerHTML = `<span class=\"legend-swatch\" style=\"background:${meta.bg};border-color:${meta.bd};\"><\/span><span>${meta.label}<\/span>`;\n      btn.addEventListener('click', () => {\n        state.activeCat = state.activeCat === key ? null : key;\n        renderLegend();\n        updateTiles();\n      });\n      legendEl.appendChild(btn);\n    });\n\n    const stateLegend = document.createElement('div');\n    stateLegend.className = 'state-legend';\n    stateLegend.innerHTML = `\n      <span class=\"state-dot\"><i class=\"phase-solid\"><\/i>固态<\/span>\n      <span class=\"state-dot\"><i class=\"phase-liquid\"><\/i>液态<\/span>\n      <span class=\"state-dot\"><i class=\"phase-gas\"><\/i>气态<\/span>\n      <span class=\"state-dot\"><i class=\"phase-unknown\"><\/i>未知<\/span>\n    `;\n    legendEl.appendChild(stateLegend);\n  }\n\n  function buildGrid() {\n    // Group headers (IA..VIIIA / 0, with VIII spanning columns 8-10)\n    for (let c = 1; c <= 18; c++) {\n      if (c === 9 || c === 10) continue;\n      const lbl = document.createElement('div');\n      lbl.className = 'group-label' + (c === 8 ? ' group-viii' : '');\n      lbl.style.gridRow = '1';\n      if (c === 8) {\n        lbl.style.gridColumn = '9 / 12';\n        lbl.textContent = 'VIII';\n      } else {\n        lbl.style.gridColumn = String(c + 1);\n        lbl.textContent = GROUP_NAMES[c];\n      }\n      ptableEl.appendChild(lbl);\n    }\n\n    // Period headers (1..7)\n    for (let r = 1; r <= 7; r++) {\n      const lbl = document.createElement('div');\n      lbl.className = 'period-label';\n      lbl.style.gridRow = String(r + 1);\n      lbl.style.gridColumn = '1';\n      lbl.textContent = String(r);\n      ptableEl.appendChild(lbl);\n    }\n\n    // Spacer labels for lanthanide / actinide rows\n    const lnLbl = document.createElement('div');\n    lnLbl.className = 'period-label';\n    lnLbl.style.gridRow = '10';\n    lnLbl.style.gridColumn = '1 / 4';\n    lnLbl.style.justifyContent = 'flex-end';\n    lnLbl.style.paddingRight = '8px';\n    lnLbl.textContent = '镧系 57–71';\n    ptableEl.appendChild(lnLbl);\n\n    const acLbl = document.createElement('div');\n    acLbl.className = 'period-label';\n    acLbl.style.gridRow = '11';\n    acLbl.style.gridColumn = '1 / 4';\n    acLbl.style.justifyContent = 'flex-end';\n    acLbl.style.paddingRight = '8px';\n    acLbl.textContent = '锕系 89–103';\n    ptableEl.appendChild(acLbl);\n\n    // Placeholders in main table\n    const pLn = document.createElement('button');\n    pLn.type = 'button';\n    pLn.className = 'el-placeholder cat-lanthanide';\n    pLn.style.gridRow = '7';\n    pLn.style.gridColumn = '4';\n    pLn.innerHTML = '<span>57–71<\/span><span>镧系<\/span>';\n    pLn.addEventListener('click', () => {\n      state.activeCat = state.activeCat === 'lanthanide' ? null : 'lanthanide';\n      renderLegend();\n      updateTiles();\n    });\n    ptableEl.appendChild(pLn);\n\n    const pAc = document.createElement('button');\n    pAc.type = 'button';\n    pAc.className = 'el-placeholder cat-actinide';\n    pAc.style.gridRow = '8';\n    pAc.style.gridColumn = '4';\n    pAc.innerHTML = '<span>89–103<\/span><span>锕系<\/span>';\n    pAc.addEventListener('click', () => {\n      state.activeCat = state.activeCat === 'actinide' ? null : 'actinide';\n      renderLegend();\n      updateTiles();\n    });\n    ptableEl.appendChild(pAc);\n\n    // Elements\n    ELEMENTS.forEach(el => {\n      const btn = document.createElement('button');\n      btn.type = 'button';\n      btn.className = `el cat-${el.cat}`;\n      btn.style.gridRow = String(el.row + 1);\n      btn.style.gridColumn = String(el.col + 1);\n      btn.dataset.z = String(el.z);\n      const outerCfg = getOuterConfig(el.config);\n      btn.setAttribute('aria-label', `${el.z} ${el.en} ${el.zh} (${el.sym})`);\n      btn.innerHTML = `\n        <div class=\"el-top\">\n          <span class=\"el-num\">${el.z}<\/span>\n          <span class=\"el-phase-dot phase-solid\"><\/span>\n        <\/div>\n        <div class=\"el-main\" title=\"${el.sym} ${el.zh}\">\n          <span class=\"el-sym\">${el.sym}<\/span>\n          <span class=\"el-zh\">${el.zh}<\/span>\n        <\/div>\n        <div class=\"el-config\" title=\"最外层电子排布：${outerCfg}\">${outerCfg}<\/div>\n      `;\n\n      btn.addEventListener('mouseenter', () => {\n        if (state.isLocked) return;\n        state.hoveredZ = el.z;\n        renderInspector();\n      });\n      btn.addEventListener('mouseleave', () => {\n        if (state.isLocked) return;\n        state.hoveredZ = null;\n        renderInspector();\n      });\n      btn.addEventListener('click', () => {\n        if (state.isLocked && state.selectedZ === el.z) {\n          state.isLocked = false;\n          state.hoveredZ = el.z;\n        } else {\n          state.selectedZ = el.z;\n          state.isLocked = true;\n          state.hoveredZ = null;\n        }\n        updateTiles();\n        renderInspector();\n      });\n\n      ptableEl.appendChild(btn);\n      tileMap.set(el.z, btn);\n    });\n  }\n\n  function matchesFilter(el) {\n    if (state.activeCat && el.cat !== state.activeCat) return false;\n    const q = state.query.trim().toLowerCase();\n    if (!q) return true;\n    return (\n      String(el.z) === q ||\n      String(el.z).includes(q) ||\n      el.sym.toLowerCase().includes(q) ||\n      el.zh.includes(q) ||\n      el.en.toLowerCase().includes(q)\n    );\n  }\n\n  function updateTiles() {\n    let matched = 0;\n    ELEMENTS.forEach(el => {\n      const node = tileMap.get(el.z);\n      const ok = matchesFilter(el);\n      if (ok) matched++;\n      node.classList.toggle('dimmed', !ok);\n      node.classList.toggle('selected', state.isLocked && el.z === state.selectedZ);\n\n      const dot = node.querySelector('.el-phase-dot');\n      const phase = getPhase(el, state.tempK);\n      dot.className = `el-phase-dot phase-${phase}`;\n      dot.title = `当前温度下物态：${phaseLabel(phase)}`;\n    });\n\n    if (matched === 0) {\n      matchStatus.innerHTML = `<span class=\"no-match\">未找到匹配元素<\/span>，请尝试清除搜索词或类别筛选。`;\n    } else if (state.activeCat || state.query.trim()) {\n      const catText = state.activeCat ? `（${CATEGORIES[state.activeCat].label}）` : '';\n      matchStatus.textContent = `筛选匹配 ${matched} / 118 种元素${catText}。`;\n    } else {\n      matchStatus.textContent = `当前显示全部 118 种元素。悬停预览，点击锁定（再点一次或按 Esc 解锁）。`;\n    }\n  }\n\n  function inspectorHTML(el) {\n    const cat = CATEGORIES[el.cat];\n    const phase = getPhase(el, state.tempK);\n    const locked = state.isLocked;\n    const lockButtonHTML = locked\n      ? `<button type=\"button\" class=\"lock-btn\" data-action=\"unlock\" title=\"点击或按 Esc 解锁，恢复悬停预览\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n            <rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\" ry=\"2\"><\/rect>\n            <path d=\"M7 11V7a5 5 0 0 1 10 0v4\"><\/path>\n          <\/svg>\n          已锁定 · 解锁\n        <\/button>`\n      : '';\n    return `\n      <div class=\"hero-tile cat-${el.cat}\">\n        <div class=\"hero-tile-top\">\n          <span>${el.z}<\/span>\n          <span class=\"el-phase-dot phase-${phase}\" style=\"width:9px;height:9px;\" title=\"${phaseLabel(phase)}\"><\/span>\n        <\/div>\n        <div class=\"hero-tile-sym\">${el.sym}<\/div>\n        <div class=\"hero-tile-names\">\n          <div class=\"hero-tile-en\">${el.en}<\/div>\n          <div class=\"hero-tile-zh\">${el.zh}<\/div>\n        <\/div>\n      <\/div>\n      <div class=\"inspector-info\">\n        <div class=\"inspector-head\">\n          <div class=\"inspector-title\">${el.en}（${el.zh}） · ${el.mass}<\/div>\n          <div class=\"inspector-badges\">\n            ${lockButtonHTML}\n            <span class=\"inspector-cat-pill cat-${el.cat}\">${cat.label}<\/span>\n          <\/div>\n        <\/div>\n        <div class=\"stats-grid\">\n          <div class=\"stat\">\n            <span class=\"stat-label\">位置<\/span>\n            <span class=\"stat-val\">${getPeriodLabel(el)} · ${getGroupLabel(el)}<\/span>\n          <\/div>\n          <div class=\"stat\">\n            <span class=\"stat-label\">${Math.round(state.tempK)} K 物态<\/span>\n            <span class=\"stat-val\">${phaseLabel(phase)}<\/span>\n          <\/div>\n          <div class=\"stat\">\n            <span class=\"stat-label\">电负性（鲍林）<\/span>\n            <span class=\"stat-val\">${el.eneg !== null ? el.eneg.toFixed(2) : '—'}<\/span>\n          <\/div>\n          <div class=\"stat\">\n            <span class=\"stat-label\">熔点<\/span>\n            <span class=\"stat-val\">${fmtTemp(el.meltK)}<\/span>\n          <\/div>\n          <div class=\"stat\">\n            <span class=\"stat-label\">沸点<\/span>\n            <span class=\"stat-val\">${fmtTemp(el.boilK)}<\/span>\n          <\/div>\n          <div class=\"stat\">\n            <span class=\"stat-label\">电子排布<\/span>\n            <span class=\"stat-val config\" title=\"${el.config}\">${el.config}<\/span>\n          <\/div>\n        <\/div>\n        <div class=\"inspector-hint\">${locked ? '已锁定当前元素（悬停其他元素不会覆盖）· 再次点击该元素、点上方「解锁」或按 Esc 恢复预览' : '预览模式 · 悬停切换查看，点击任意元素锁定详情'}<\/div>\n      <\/div>\n    `;\n  }\n\n  function unlockInspector() {\n    if (!state.isLocked) return;\n    state.isLocked = false;\n    state.hoveredZ = null;\n    updateTiles();\n    renderInspector();\n  }\n\n  function renderInspector() {\n    const z = (!state.isLocked && state.hoveredZ !== null) ? state.hoveredZ : state.selectedZ;\n    const el = ELEMENTS.find(e => e.z === z) || ELEMENTS[5];\n    const html = inspectorHTML(el);\n    bayEl.innerHTML = html;\n    mobileEl.innerHTML = html;\n    [bayEl, mobileEl].forEach(container => {\n      const unlockBtn = container.querySelector('[data-action=\"unlock\"]');\n      if (unlockBtn) unlockBtn.addEventListener('click', unlockInspector);\n    });\n  }\n\n  function updateTempLabel() {\n    const c = Math.round(state.tempK - 273.15);\n    tempReadout.textContent = `${state.tempK} K (${c}°C)`;\n  }\n\n  // Event Listeners\n  searchInput.addEventListener('input', () => {\n    state.query = searchInput.value;\n    clearSearchBtn.classList.toggle('visible', state.query.length > 0);\n    updateTiles();\n  });\n\n  clearSearchBtn.addEventListener('click', () => {\n    state.query = '';\n    searchInput.value = '';\n    clearSearchBtn.classList.remove('visible');\n    searchInput.focus();\n    updateTiles();\n  });\n\n  tempSlider.addEventListener('input', () => {\n    state.tempK = Number(tempSlider.value);\n    updateTempLabel();\n    updateTiles();\n    renderInspector();\n  });\n\n  document.addEventListener('keydown', (e) => {\n    if (e.key === 'Escape' && state.isLocked) {\n      unlockInspector();\n    }\n  });\n\n  resetBtn.addEventListener('click', () => {\n    state.activeCat = null;\n    state.query = '';\n    state.tempK = 298;\n    state.selectedZ = 6;\n    state.hoveredZ = null;\n    state.isLocked = false;\n    searchInput.value = '';\n    clearSearchBtn.classList.remove('visible');\n    tempSlider.value = '298';\n    updateTempLabel();\n    renderLegend();\n    updateTiles();\n    renderInspector();\n  });\n\n  printBtn.addEventListener('click', () => {\n    window.print();\n  });\n\n  // Init\n  renderLegend();\n  buildGrid();\n  updateTempLabel();\n  updateTiles();\n  renderInspector();\n})();\n<\/script>\n<\/body>\n<\/html>"</script>
+  <script>
+    (() => {
+      const win = document.getElementById('ptableWin');
+      const toggleBtn = document.getElementById('ptableToggleBtn');
+      const minBtn = document.getElementById('ptableMinBtn');
+      const maxBtn = document.getElementById('ptableMaxBtn');
+      const closeBtn = document.getElementById('ptableCloseBtn');
+      const dragBar = document.getElementById('ptableDragBar');
+      const frame = document.getElementById('ptableFrame');
+      const dataEl = document.getElementById('ptable-data');
+      if (!win || !toggleBtn || !frame || !dataEl) return;
+
+      let loaded = false;
+      function ensureLoaded() {
+        if (loaded) return;
+        loaded = true;
+        frame.srcdoc = JSON.parse(dataEl.textContent);
+      }
+
+      function setOpen(open) {
+        if (open) {
+          ensureLoaded();
+          win.classList.remove('hidden');
+          win.classList.remove('minimized');
+          minBtn.textContent = '—';
+        } else {
+          win.classList.add('hidden');
+        }
+        toggleBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        setOpen(win.classList.contains('hidden'));
+      });
+      closeBtn.addEventListener('click', () => setOpen(false));
+      minBtn.addEventListener('click', () => {
+        const minimized = win.classList.toggle('minimized');
+        if (minimized) win.classList.remove('maximized');
+        minBtn.textContent = minimized ? '▢' : '—';
+        maxBtn.textContent = win.classList.contains('maximized') ? '❐' : '□';
+      });
+      maxBtn.addEventListener('click', () => {
+        win.classList.remove('minimized');
+        minBtn.textContent = '—';
+        const maximized = win.classList.toggle('maximized');
+        maxBtn.textContent = maximized ? '❐' : '□';
+      });
+
+      // Drag by title bar (desktop)
+      let dragState = null;
+      dragBar.addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        if (window.innerWidth <= 720 || win.classList.contains('maximized')) return;
+        const rect = win.getBoundingClientRect();
+        dragState = {
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          originLeft: rect.left,
+          originTop: rect.top
+        };
+        win.style.left = rect.left + 'px';
+        win.style.top = rect.top + 'px';
+        win.style.right = 'auto';
+        win.style.bottom = 'auto';
+        frame.style.pointerEvents = 'none';
+        dragBar.setPointerCapture(e.pointerId);
+      });
+      dragBar.addEventListener('pointermove', e => {
+        if (!dragState || e.pointerId !== dragState.pointerId) return;
+        const dx = e.clientX - dragState.startX;
+        const dy = e.clientY - dragState.startY;
+        const maxLeft = Math.max(0, window.innerWidth - 120);
+        const maxTop = Math.max(0, window.innerHeight - 48);
+        const nextLeft = Math.min(maxLeft, Math.max(0, dragState.originLeft + dx));
+        const nextTop = Math.min(maxTop, Math.max(0, dragState.originTop + dy));
+        win.style.left = nextLeft + 'px';
+        win.style.top = nextTop + 'px';
+      });
+      function endDrag(e) {
+        if (!dragState || (e && e.pointerId !== dragState.pointerId)) return;
+        frame.style.pointerEvents = '';
+        dragState = null;
+      }
+      dragBar.addEventListener('pointerup', endDrag);
+      dragBar.addEventListener('pointercancel', endDrag);
+    })();
+  </script>
+<script src="../help.js?v=20261229-1" data-guide="chemistry"></script></body>
 </html>
